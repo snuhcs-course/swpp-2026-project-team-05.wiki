@@ -1,4 +1,4 @@
-# Date: YYYY-MM-DD (Final Proposal 완료)
+## Date: YYYY-MM-DD (Final Proposal 완료)
 
 ### 👤 name (PM & General)
 * ✅ Yesterday: (e.g., Final Project Proposal (P1) 초안 정리 및 제출 준비)
@@ -6,7 +6,7 @@
 * ⚠️ Blockers: (e.g., 없음)
 
 ***
-# Date: YYYY-MM-DD (Final Proposal 완료)
+## Date: YYYY-MM-DD (Final Proposal 완료)
 
 ### 👤 name (PM & General)
 * ✅ Yesterday: (e.g., Final Project Proposal (P1) 초안 정리 및 제출 준비)

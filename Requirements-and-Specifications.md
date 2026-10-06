@@ -19,7 +19,7 @@ Version | Date | Summary of changes
 
 <p><span>FrameLESS provides the original passages and source links behind its comparisons so readers can assess each result in context. It does not claim that every event will have articles presenting opposing views.</span></p></body></html><!--EndFragment-->
 </body>
-</html># 1. Document Revision History
+</html>
 
 | Version | Date | Summary of changes |
 | --- | --- | --- |

@@ -10,20 +10,11 @@
 * [6. Non-Functional Requirements]()
 * [7. User Interface Requirements]()
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1><span>1. Document Revision History</span></h1>
-Version | Date | Summary of changes
--- | -- | --
-0.1 | October 6, 2026 | Added the project abstract, target customers, and competitive landscape.
-
-<p><span>FrameLESS provides the original passages and source links behind its comparisons so readers can assess each result in context. It does not claim that every event will have articles presenting opposing views.</span></p></body></html><!--EndFragment-->
-</body>
-</html>
+# 1. Document Revision History
 
 | Version | Date | Summary of changes |
 | --- | --- | --- |
-| 0.1 | October 6, 2026 | Added the project abstract, target customers, and competitive landscape. |
+| 0.1 | October 6, 2026 | Added the project abstract and made demo of FrameLESS. |
 
 # 2. Project Abstract
 

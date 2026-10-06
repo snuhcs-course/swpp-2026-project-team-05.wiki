@@ -68,7 +68,7 @@ sequenceDiagram
     participant LLM as Gemini
 
     App->>API: POST /api/analyze {url, max_related: 3}
-    API->>API: Validate body, URL, config; acquire analysis slot
+    API->>API: Validate body, URL, config, then acquire analysis slot
     API->>Web: Fetch input article HTML
     API->>LLM: Extract core event + genre
     API->>LLM: Label sentences and extract claims (batches of 12 sentences)
@@ -82,7 +82,7 @@ sequenceDiagram
         API->>API: Retrieve candidate sentences per source claim (local ranking)
         API->>LLM: Match source claims to retrieved sentences
     end
-    API->>API: Verify quotes against original text; build sentence comparisons
+    API->>API: Verify quotes against original text, then build sentence comparisons
     API-->>App: 200 JSON + X-Analysis-ID header
 ```
 

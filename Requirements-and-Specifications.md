@@ -28,9 +28,9 @@ A typical user has just read an article about a contested statement, public deci
 
 # 4. Competitive Landscape
 
-**NAVER News** helps readers discover articles from many publishers and provides related-news results and links to original articles. Readers can use it to find more coverage, but they must compare the wording and claims across articles themselves. [[NAVER News search service description](https://help.naver.com/service/5603/contents/19109?lang=ko)](https://help.naver.com/service/5603/contents/19109?lang=ko), [[related-news feature](https://help.naver.com/service/5603/bookmark/19113?osType=COMMONOS)](https://help.naver.com/service/5603/bookmark/19113?osType=COMMONOS)
+**NAVER News** helps readers discover articles from many publishers and provides related-news results and links to original articles. Readers can use it to find more coverage, but they must compare the wording and claims across articles themselves.
 
-**Ground News** groups coverage of a story and helps readers compare sources, including their political-bias ratings and summaries of how outlets cover an issue. FrameLESS focuses on a claim in the article selected by the user and the original passages in other articles that address that claim. [[Ground News product overview](https://ground.news/about)](https://ground.news/about), [[Bias Comparison feature](https://help.ground.news/en/articles/3189505)](https://help.ground.news/en/articles/3189505)
+**Ground News** groups coverage of a story and helps readers compare sources, including their political-bias ratings and summaries of how outlets cover an issue. FrameLESS focuses on a claim in the article selected by the user and the original passages in other articles that address that claim. 
 
 | Capability | NAVER News | Ground News | FrameLESS |
 | --- | :---: | :---: | :---: |

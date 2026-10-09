@@ -52,7 +52,7 @@ sequenceDiagram
     autonumber
     participant App as Android app
     participant API as Django API
-    participant Web as Publisher websites
+    participant Web as News article websites
     participant Naver as NAVER News Search
     participant LLM as Gemini
     App->>API: POST /api/analyze {url, max_related: 3}

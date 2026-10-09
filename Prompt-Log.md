@@ -1,4 +1,6 @@
-# Iteration 1 – Prompt Log
+# Prompt Log
+
+## Iteration 1
 
 Back to: [AI Collaboration Report](AI-Collaboration-Report)
 
@@ -170,3 +172,6 @@ Source: [`docs/ai-collaboration/iteration-1/seungmin.md`](https://github.com/snu
 
 ### [김승민, 10-09] Design Documentation revision
 - **Prompt:** [김승민: was AI used for 2a69f7a, 73a8870, 43b7da5? If so, add the prompt]
+
+
+## Iteration 2

@@ -69,7 +69,7 @@ sequenceDiagram
         API->>API: Retrieve passages for source claims
         API->>LLM: Classify corresponding passages
     end
-    API->>API: Check references and verbatim quotes; assemble result
+    API->>API: Check references and verbatim quotes, then assemble result
     API-->>App: JSON result + X-Analysis-ID
 ```
 

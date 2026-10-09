@@ -13,6 +13,7 @@
 | --- | --- | --- |
 | Rev.1.0 | 2026-10-06 | Initial architecture, analysis design, API, data models, and prototype report |
 | Rev.1.1 | 2026-10-09 | Aligned claims with the Iteration 1 code and requirements; separated design, testing, and status; condensed repeated details |
+| Rev.1.2 | 2026-10-09 | Clarified the NFR-02 timing target and made comparison-methodology research the first post-Iteration 1 priority |
 
 # 2. System Design
 
@@ -72,7 +73,7 @@ sequenceDiagram
     API-->>App: JSON result + X-Analysis-ID
 ```
 
-The source analysis uses one event call and one claim-extraction call per 12 source sentences. Same-event screening uses one call per fetched batch, and claim matching uses one call per selected related article. Thus model calls grow with article length and the number of candidate batches; news-site downloads and retries add further delay. `vercel.json` configures a 300-second maximum function duration; Android has a 600-second read timeout. The 120-second NFR-02 target still needs measurement (Section 3).
+The source analysis uses one event call and one claim-extraction call per 12 source sentences. Same-event screening uses one call per fetched batch, and claim matching uses one call per selected related article. Thus model calls grow with article length and the number of candidate batches; news-site downloads and retries add further delay. `vercel.json` configures a 300-second maximum function duration; Android has a 600-second read timeout. NFR-02 requires at least eight of ten prepared article requests to reach a terminal state within 120 seconds. A comparison, insufficient-coverage result, or retryable error all count as terminal states. No ten-run timing record exists yet, so compliance is unknown; successful comparisons must be reported separately from errors (Section 3).
 
 ## 2.4. Analysis and Evidence Validation
 
@@ -220,11 +221,11 @@ Testing separates automated API/model-adapter checks, app-to-live-server checks,
 | API validation, errors, request IDs, URL rules, Gemini adapter | Run `.venv/bin/python manage.py test` with mocked external calls | **19 tests passed on 2026-10-09.** No live NAVER/Gemini or Android rendering is covered. |
 | FR-01, FR-03, FR-04, FR-06; NFR-01, NFR-03, NFR-06, NFR-07, NFR-09 | On emulator and Galaxy S23, submit valid/invalid URLs, open comparison cards and linked pages, inspect wording and crashes | Record ≤1 s feedback (NFR-01), ten consecutive crash-free runs (NFR-03), and a source title or publisher plus link on 100% of displayed items (NFR-06). Verify whether links reach publisher originals as FR-04 requires. Device/build results are not yet recorded. |
 | FR-02 and FR-05: insufficient coverage | Test responses with 0, 1, and at least 2 related articles; inspect dedicated state and recovery | **Not met by current UI.** Add the state, then record cases. |
-| NFR-02: completion time | Run ten prepared public URLs; time submit-to-terminal state; count successful comparisons, insufficient coverage, and retryable errors separately | Not yet measured against the 80%-within-120-s target. Error completion must not be presented as analysis success. |
+| NFR-02: completion time | Run ten prepared public URLs; time submit-to-terminal state; count successful comparisons, insufficient coverage, and retryable errors separately | At least 8/10 attempts must reach one of those terminal states within 120 seconds. No ten-run measurement exists yet. A fast retryable error counts for this timing target, but not as a successful comparison. |
 | NFR-04 and NFR-05: retrieval and comparison quality | For five events, two reviewers independently label same-event articles and whether displayed passages address the same claim; record counts, agreement, and disagreement resolution | Targets: ≥80% of retrieved articles cover the same event (NFR-04), ≥70% of displayed groups address the same claim or issue (NFR-05). Measurements are pending. Sample missed correspondences separately; NFR-05 does not measure recall. |
 | NFR-08 and deployment | Check HTTPS, no API keys in APK/repository, server configuration, and one live analysis | `/api/health` checks configured keys only; it is not a live dependency test. |
 
-Include successful and unsuccessful examples, editorial and straight-news inputs, multiple publishers, and cases with limited same-event coverage. Reviewers should inspect original sentences and links, not only model labels. Report each percentage's denominator.
+Include successful and unsuccessful examples, editorial and straight-news inputs, multiple publishers, and cases with limited same-event coverage. Reviewers should inspect original sentences and links, not only model labels. Agree on the comparison-methodology rubric before labeling the five-event benchmark; revise the evaluation procedure with the requirements if that methodology changes. Report each percentage's denominator.
 
 # 4. Iteration 1 Status and Next Steps
 
@@ -245,8 +246,10 @@ The Final Proposal anticipated broader claim clustering and entailment checks. I
 
 ## 4.2. Priorities After Iteration 1
 
-1. **Close requirement gaps and record quality.** Add the insufficient-coverage screen and recovery action, distinguish no related articles from no matching claims, and collect device, latency, and five-event evaluation results from Section 3.
-2. **Strengthen the public API.** Replace internal configuration messages in client responses, block private-network DNS targets for fetched URLs, choose authentication or persistent rate limiting, and consider an app-facing response without article bodies and diagnostic traces.
-3. **Improve comparison coverage and usability.** Evaluate missed passages and publisher diversity, then consider share-sheet import, input-article highlighting, clearer `not_found_in` treatment, and related-only claims.
-4. **Choose a long-request strategy from measurements.** If NFR-02 or cost measurements justify it, evaluate caching or asynchronous jobs. Jobs need a durable store and an execution/queue mechanism, retries, expiry, progress states, and access control; a database alone is insufficient. Caching needs expiry and invalidation rules for changed articles and analysis versions.
-5. **Design persistent features separately.** An archive or recommendations require decisions about retention, identity, access, and privacy. Add design patterns and a database model when those components are designed or implemented.
+The current comparison pipeline is an Iteration 1 baseline, not the final analysis methodology. The team first needs to research and agree on how news articles should be compared. That decision may change the retrieval process, LLM calls, result categories, API response, UI, and parts of the requirements. The priorities below therefore describe an order of work rather than a fixed implementation plan.
+
+1. **Define the comparison methodology.** Review relevant approaches and manually compare representative Korean news articles. Decide what constitutes the same event, what unit to compare (for example, claims, sentences, or issues), how to distinguish agreement from rebuttal or interpretation, what counts as sufficient source evidence, and how to handle content absent from the input article. Record concrete examples and a review rubric that the team can apply consistently.
+2. **Revise and implement the analysis pipeline around that decision.** Once the methodology is agreed, revisit article selection, source-claim extraction, passage retrieval, Gemini prompts and relation labels, validation rules, and result assembly. Update the API and Android presentation where the new comparison result requires it. The scope of these changes should be set after the methodology discussion, not assumed from the current pipeline.
+3. **Evaluate the revised comparison and complete the user flow.** Build the five-event review set using the agreed rubric, inspect missed and incorrect comparisons, and record NFR-04/NFR-05 results. Then resolve the insufficient-coverage state, distinguish missing related articles from missing claim matches, and verify source links and recovery behavior against the requirements.
+4. **Protect the shared API while work continues.** Replace internal configuration messages shown to users, block private-network DNS targets for fetched URLs, and choose authentication or persistent rate limiting before broader use. These safeguards can proceed alongside methodology work.
+5. **Optimize after the method and its quality are stable.** Measure NFR-02 completion times and API/model cost, then decide whether caching, asynchronous jobs, or other backend changes are justified. These options should not determine the comparison method. Archive, recommendations, and other persistent features need separate decisions about retention, identity, access, and privacy.

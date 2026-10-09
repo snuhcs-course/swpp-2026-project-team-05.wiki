@@ -1,9 +1,9 @@
 # Project: FrameLESS
 
-## Iteration 1 (2026-09-26 ~ 2026-10-09)
+## Iteration 1
 
 - Written by: 도서영 | Contributors: 도서영, 이진솔, 허준서, 김승민
-- Tools used: Claude (claude.ai) — 도서영 · ChatGPT / Codex — 이진솔 · Codex — 허준서 · Codex (GPT-6 Sol) — 김승민
+- Tools used: Claude (claude.ai) — 도서영 · ChatGPT / Codex — 이진솔 · Codex, Claude Code — 허준서 · Codex (GPT-6 Sol) — 김승민
 
 ### 1. Where AI Was Used
 
@@ -11,14 +11,19 @@
 - **Django API and Android connection** ([`f62b037`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/f62b037), [`3ba9096`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/3ba9096)) and **Vercel deployment and diagnostics** ([`47670a8`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/47670a8), [`bb812a6`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/bb812a6), [`fc0de10`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/fc0de10)): Codex (김승민).
 - **Android comparison UI** ([`77a769e`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/77a769e)) and **Requirements & Specifications** (FR/NFR/UI): ChatGPT / Codex (이진솔).
 - **Design Documentation Rev.1.0 draft**, **TA meeting slide text**, and **Daily Standup log prompt**: Claude (도서영).
-- **Not delegated:** analysis rules and labels (허준서), client–server architecture (김승민), Iteration 2 scope. Claude had read-only repo access and never pushed.
-- **AI markers:** Iteration 1 has no in-code comments or `Co-Authored-By` trailers (all 40 commits checked). [CONFIRM: markers added on DATE] From Iteration 2, every AI-generated block is marked.
+- **Checking the Design Documentation against the code** and drafting his own contribution notes: Claude Code (허준서).
+- **Not delegated:** analysis rules and labels (허준서); client–server architecture (김승민); whether a claim is true, neutral, or sufficiently supported (이진솔); Iteration 2 scope. Claude had read-only repo access and never pushed.
+- **AI markers:** Iteration 1 has no in-code comments or `Co-Authored-By` trailers (all 40 commits checked). From Iteration 2, every AI-generated block is marked.
 
 ### 2. Prompt History
 
 [이진솔] "내가 해야할건 다음 이부분만: - Functional Requirements - Non-functional Requirements - UI Requirements 현재 코드랑 ui 등 같이 봐가면서 해"
 
-Every recorded prompt is in **[Iteration 1 – Prompt Log](Iteration-1-–-Prompt-Log)**. 도서영's Claude, 허준서's and 김승민's Codex prompts were not saved and are reconstructed summaries, marked as such.
+[김승민] "ui연결도 해줘 너가 이것저것 실험해보면서" → Android–API connection ([`3ba9096`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/3ba9096))
+
+[김승민] "vercel쓰는거능 어떄/" → Vercel deployment ([`47670a8`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/47670a8))
+
+Every recorded prompt is in **[Iteration 1 – Prompt Log](Iteration-1-–-Prompt-Log)**. 도서영's Claude and 허준서's Codex prompts were not saved and are reconstructed summaries, marked as such. 김승민's two prompts above are his original wording, kept in the first version of his notes ([`8c5ae57`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/8c5ae57)); his other prompts are reconstructed.
 
 ### 3. What AI Did Well
 
@@ -37,12 +42,12 @@ Every recorded prompt is in **[Iteration 1 – Prompt Log](Iteration-1-–-Promp
 ### 5. Prompt Revisions
 
 - **Standup prompt (도서영).** Before: "이거를 매번 다른 LLM을 이용해서 meeting log를 작성할 거 같아. 따라서 이를 위한 LLM prompt를 작성해줘." After: "근데 혹시 이거를 사람별로 하는 게 아니라, '프론트엔드 / 백엔드 / LLM 기능'으로 작성할 수 있어 ?" then "…team-16/wiki/Daily-Standup-Meeting-Log 이렇게 매우 간단하게 작성하면 될 거 같아". Why: a concrete example page fixed the format faster than describing it.
-- Other members did not keep before/after pairs this iteration. [CONFIRM with 이진솔, 허준서, 김승민]
+- 이진솔 did not retain a reliable before/after pair and did not reconstruct one.
 
 ### 6. Manual Fixes and Why
 
-- **"consensus facts" → "reported by multiple sources"** (이진솔, Requirements): the system cannot decide what is factually agreed, so the wording was changed by hand.
-- **Retry call for unmatched claims removed** ([`fc0de10`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/fc0de10)): stage timing logs showed it slowed every request; the team decided to drop it rather than prompt for a faster version. [CONFIRM: whether the code change was written by hand]
+- **"consensus facts" / "what actually happened" → "reported by multiple sources"** (이진솔, Requirements and UI copy): the wording implied the system can decide factual truth or neutrality, which is a product decision, so it was changed by hand rather than re-prompted.
+- **Retry call for unmatched claims removed** ([`fc0de10`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/fc0de10)): stage timing logs showed it slowed every request; the team decided to drop it rather than prompt for a faster version.
 - **Render abandoned** (김승민): its sleep behavior did not fit team testing, so the deployment target was changed by a human decision, not by further prompting.
 - **Wiki publishing stayed manual** (도서영): the draft had 18 open items only the team could confirm.
 
@@ -50,3 +55,4 @@ Every recorded prompt is in **[Iteration 1 – Prompt Log](Iteration-1-–-Promp
 
 - Record prompts when they are sent, and mark AI-generated code with comments or `Co-Authored-By` trailers from the first commit.
 - State deployment requirements (key handling, timeouts, number of model calls) and the latest source of truth in the first prompt.
+- Add unit tests with mocked NAVER and Gemini calls for the AI-generated pipeline files, which had none in Iteration 1.

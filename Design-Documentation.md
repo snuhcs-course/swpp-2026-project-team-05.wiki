@@ -2,7 +2,7 @@
 
 ## Table of contents
 
-* [[1. Document Revision History](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#1-document-revision-history)]
+* [1. Document Revision History](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#1-document-revision-history)
 * [[2. System Design](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#2-system-design)](#2-system-design)
   * [[2.1. System Architecture](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#21-system-architecture)](#21-system-architecture)
   * [[2.2. Components and Technologies](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#22-components-and-technologies)](#22-components-and-technologies)

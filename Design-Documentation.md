@@ -2,254 +2,342 @@
 
 ## Table of contents
 
-* [1. Document Revision History](#1-document-revision-history)
-* [2. System Design](#2-system-design)
-* [3. Testing Plan](#3-testing-plan)
-* [4. Iteration 1 Status and Next Steps](#4-iteration-1-status-and-next-steps)
+* [[1. Document Revision History](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#1-document-revision-history)](#1-document-revision-history)
+* [[2. System Design](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#2-system-design)](#2-system-design)
+  * [[2.1. System Architecture](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#21-system-architecture)](#21-system-architecture)
+  * [[2.2. Components and Technologies](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#22-components-and-technologies)](#22-components-and-technologies)
+  * [[2.3. Main Request Flow and Latency](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#23-main-request-flow-and-latency)](#23-main-request-flow-and-latency)
+  * [[2.4. Comparison Method](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#24-comparison-method)](#24-comparison-method)
+  * [[2.5. Evidence Validation and Partial Results](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#25-evidence-validation-and-partial-results)](#25-evidence-validation-and-partial-results)
+  * [[2.6. Data Models and API](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#26-data-models-and-api)](#26-data-models-and-api)
+  * [[2.7. Android App](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#27-android-app)](#27-android-app)
+  * [[2.8. Design Decisions and Neutrality](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#28-design-decisions-and-neutrality)](#28-design-decisions-and-neutrality)
+  * [[2.9. Security and Privacy](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#29-security-and-privacy)](#29-security-and-privacy)
+* [[3. Iteration 2 Status and Next Steps](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#3-iteration-2-status-and-next-steps)](#3-iteration-2-status-and-next-steps)
+* [[4. Design Patterns](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#4-design-patterns)](#4-design-patterns)
+* [[Appendix. Iteration 1 Design (History)](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#appendix-iteration-1-design-history)](#appendix-iteration-1-design-history)
+
+Testing plans and results are in the separate **Testing Documentation** page.
 
 # 1. Document Revision History
 
 | Version | Date | Description |
 | --- | --- | --- |
 | Rev.1.0 | 2026-10-06 | Initial architecture, analysis design, API, data models, and prototype report |
-| Rev.1.1 | 2026-10-09 | Aligned claims with the Iteration 1 code and requirements; separated design, testing, and status; condensed repeated details |
-| Rev.1.2 | 2026-10-09 | Clarified the NFR-02 timing target and made comparison-methodology research the first post-Iteration 1 priority |
+| Rev.1.1 | 2026-10-09 | Aligned claims with the Iteration 1 code and requirements; separated design, testing, and status |
+| Rev.1.2 | 2026-10-09 | Clarified the NFR-02 timing target; made comparison-methodology research the first priority |
+| Rev.2.0 | 2026-10-21 | Replaced the Iteration 1 flow with the full-text Reader pipeline (v2): rubric-based comparison (A–G, I1), search fallbacks, OpenRouter model routing, shared PostgreSQL result cache, MVVM Android app, partial-result states. Moved testing to the Testing Documentation. Kept Iteration 1 as an appendix |
+
+This revision describes code revision [`[92d9668](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/92d9668)`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/92d9668) (`main`, 2026-10-21).
 
 # 2. System Design
 
 ## 2.1. System Architecture
 
-FrameLESS is an Android app backed by a Django API deployed as a Vercel function in the Seoul region (`icn1`). The app submits a Korean news article URL and renders the comparison returned by the server. The server downloads article pages, discovers candidates with NAVER API HUB News Search, and calls Gemini for structured analysis. Search results may lead to NAVER-hosted pages or publishers' sites; the downloaded page supplies the text used as evidence. API credentials remain on the server. Iteration 1 has no accounts, database, result history, or persistent cache; each analysis runs in one request.
+FrameLESS is an Android app backed by a Django API deployed as a Vercel function in the Seoul region (`icn1`). The user submits a Korean news article URL. The server downloads the article, finds other articles about the same event, and returns the **extracted text** of the input article with sentence-level links to corresponding sentences in up to three related articles. Where a wording difference is verified, the link carries an A–G category from the team's comparison rubric. Source content that the verified comparison set does not cover can carry an I1 ★.
+
+The system keeps a client-server structure. All model calls, search calls, and API keys stay on the server. A short-lived PostgreSQL cache (Supabase, Seoul) lets Vercel instances reuse a finished result for the same URL and settings.
 
 ```mermaid
 flowchart LR
-    APP["Android app<br/>Kotlin · Jetpack Compose"] -->|"HTTPS / JSON<br/>POST /api/analyze"| API["Django API<br/>Vercel · icn1"]
-    API -->|"Result + X-Analysis-ID"| APP
-    API --> PIPE["Article analysis pipeline"]
-    PIPE -->|"News search"| NAVER["NAVER API HUB"]
-    PIPE -->|"Article HTML"| ARTICLES["News article websites"]
-    PIPE -->|"Structured analysis"| GEMINI["Google Gemini API"]
+    APP["Android app<br/>Kotlin · Compose · MVVM"] -->|"HTTPS / JSON<br/>POST /api/analyze"| API["Django API<br/>Vercel · icn1"]
+    API -->|"Reader result<br/>X-Analysis-ID"| APP
+    API <-->|"result cache<br/>5 min / 1 min"| DB[("PostgreSQL<br/>Supabase")]
+    API --> PIPE["v2 analysis pipeline"]
+    PIPE -->|"news search"| NAVER["NAVER API HUB"]
+    PIPE -->|"fallback search"| WEB["OpenRouter Exa ·<br/>Google grounded search"]
+    PIPE -->|"article HTML"| SITES["News article websites"]
+    PIPE -->|"structured JSON calls"| LLM["Gemini via OpenRouter"]
 ```
 
-## 2.2. Components
+## 2.2. Components and Technologies
 
 | Component | Responsibility | Main code |
 | --- | --- | --- |
-| Android UI | URL input, loading and error states, comparison cards, source links | `MainActivity.kt` |
-| Android API adapter | HTTP request, error handling, server-to-display model mapping | `AnalysisApi.kt` |
-| Django API | Request validation, response codes, one analysis slot per process, request ID | `server/views.py` |
-| Retrieval | Public-URL checks, HTML extraction, NAVER discovery, same-event screening | `server/analysis/article_fetch.py`, `article_search.py` |
-| Analysis | Event and claim extraction, passage retrieval, cross-article matching | `server/analysis/llm_analysis.py` |
-| Model and diagnostics | Gemini adapter, structured-output request, retries, stage logs | `server/analysis/model_client.py`, `diagnostics.py` |
+| Android UI | URL import, loading, Reader screen, legacy comparison screen | `ui/FrameLESSApp.kt`, `ui/screens/*` |
+| Android state | Screen state, user actions, request lifecycle | `ui/viewmodel/AnalysisViewModel.kt`, `ui/state/AnalysisUiState.kt` |
+| Android data | HTTP request, response parsing, offset validation | `data/AnalysisApi.kt`, `data/AnalysisModels.kt` |
+| Django API | Request validation, cache lookup, one analysis slot per process, error mapping, request ID | `server/views.py` |
+| Result cache | Store and reuse final API responses for a short time | `server/result_cache.py`, `server/models.py` |
+| Pipeline orchestrator | Stage order, time budget, partial-failure policy, safe logs | `server/analysis/v2/pipeline.py` |
+| Retrieval | Public-URL checks, body extraction, search with fallbacks | `v2/article_fetch.py`, `v2/article_input.py`, `v2/article_search.py` |
+| Candidate selection | Rank candidates from metadata, verify same event from full bodies, choose displayed articles | `v2/llm_analysis.py`, `v2/comparison_selection.py`, `v2/display_selection.py` |
+| Reader analysis | Source content units, full-text alignment, A–G review, I1 absence review | `server/analysis/reader_analysis.py` |
+| Response contract | Convert results to UTF-16 offsets and the Android response | `server/analysis/reader_contract.py`, `server/analysis/v2_adapter.py` |
+| Rubric (I1–I5 cards) | Article-level information-difference analysis used by the legacy comparison screen | `v2/rubric_analysis.py` |
+| Model client | OpenRouter / Gemini JSON clients, schema requests, retries, metrics | `v2/model_client.py` |
 
-The client uses Kotlin, Jetpack Compose, `HttpURLConnection`, and `org.json`. The backend uses Django 5.2, `trafilatura`, and `google-genai`; Gemini defaults to `gemini-3.1-flash-lite` unless `GEMINI_MODEL` is set. There is no ORM or database in the current request path.
+**Technologies.** Android: Kotlin, Jetpack Compose, Material 3, `ViewModel`, `HttpURLConnection`, `org.json`. Server: Python, Django 5.2, `trafilatura` and `lxml` (extraction), `jsonschema` (output validation), `psycopg` (PostgreSQL), `google-genai`. Models: `google/gemini-3.8-flash` for semantic judgments and `google/gemini-3.1-flash-lite` for metadata ranking, through OpenRouter. Direct Gemini is used only when OpenRouter is not configured. Models can be overridden by environment variables. CI: GitHub Actions runs Django tests with a coverage gate, Android JVM tests, lint, and an APK build on pull requests.
+
+`FRAMELESS_PIPELINE=v2` is the default. The Iteration 1 pipeline (`v1`) remains only to reproduce Iteration 1 locally. The server refuses `v1` in production, because its fetch path does not pin checked public IP addresses.
 
 ## 2.3. Main Request Flow and Latency
 
-One comparison is one synchronous `POST /api/analyze` request. The Android app requests at most three related articles, so a result contains at most four articles including the input article.
+One analysis is still one synchronous `POST /api/analyze` request.
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant App as Android app
     participant API as Django API
-    participant Web as News article websites
-    participant Naver as NAVER News Search
-    participant LLM as Gemini
+    participant DB as Result cache
+    participant Web as Article websites
+    participant Search as NAVER and fallbacks
+    participant LLM as Gemini via OpenRouter
     App->>API: POST /api/analyze {url, max_related: 3}
-    API->>API: Validate request and acquire analysis slot
-    API->>Web: Fetch input article
-    API->>LLM: Extract event, sentence roles, and source claims
-    API->>Naver: Search for candidate article URLs
-    loop Until three same-event articles are found or candidates end
-        API->>Web: Fetch candidate articles
-        API->>LLM: Screen candidates for the same event
+    API->>DB: Look up URL and settings key
+    alt cache hit
+        DB-->>API: Stored result
+        API-->>App: JSON result, X-Analysis-Cache HIT
+    else cache miss
+        API->>API: Acquire analysis slot
+        API->>Web: Fetch and segment input article
+        API->>LLM: Source event and search plan
+        API->>Search: Candidate metadata (NAVER first)
+        API->>LLM: Rank candidates from metadata
+        loop Up to four verifications at a time
+            API->>Web: Fetch candidate body
+            API->>LLM: Same event, mention, or different event
+        end
+        API->>API: Select up to three displayed articles
+        API->>LLM: Source content units, then full-text alignment per article
+        API->>LLM: A–G review of verified pairs and I1 absence review
+        API->>API: Validate quotes and offsets, build Reader response
+        API->>DB: Save success (5 min) or partial (1 min)
+        API-->>App: JSON result, X-Analysis-ID
     end
-    loop Each selected related article
-        API->>API: Retrieve passages for source claims
-        API->>LLM: Classify corresponding passages
-    end
-    API->>API: Check references and verbatim quotes, then assemble result
-    API-->>App: JSON result + X-Analysis-ID
 ```
 
-The source analysis uses one event call and one claim-extraction call per 12 source sentences. Same-event screening uses one call per fetched batch, and claim matching uses one call per selected related article. Thus model calls grow with article length and the number of candidate batches; news-site downloads and retries add further delay. `vercel.json` configures a 300-second maximum function duration; Android has a 600-second read timeout. NFR-02 requires at least eight of ten prepared article requests to reach a terminal state within 120 seconds. A comparison, insufficient-coverage result, or retryable error all count as terminal states. No ten-run timing record exists yet, so compliance is unknown; successful comparisons must be reported separately from errors (Section 3).
+**Time budget.** An uncached analysis has a soft deadline of 240 seconds inside Vercel's 300-second function limit. Stages reserve time for later stages, and slow verification calls are detached at the cutoff. A deadline cannot cancel a network call or SDK retry that has already started. Android uses a 600-second read timeout.
 
-## 2.4. Analysis and Evidence Validation
+**Concurrency changes for latency.** Source analysis overlaps with candidate verification. Candidate bodies are prefetched, up to four verification calls run at once, and the three displayed articles are aligned concurrently.
 
-| Stage | Current method | Main limitation |
+**Measured latency.** NFR-02 requires at least 8 of 10 prepared requests to reach a terminal state within 120 seconds. Single production requests recorded by the team during Iteration 2 took between about 119 and 245 seconds of server time (see the Testing Documentation for the runs and conditions). A ten-run measurement does not exist yet, so NFR-02 is **not shown to be met**. The cache only helps repeated requests for the same URL within its lifetime. It does not shorten the first analysis.
+
+## 2.4. Comparison Method
+
+Iteration 2 replaced the Iteration 1 claim-to-passage matching with a method based on the team's comparison rubric (criteria table v0.2, rubric version `0.2.1` in code). The rubric defines differences between outlets as **information differences** (I1–I5: inclusion and omission, placement, background, speculation, voice selection) and **expression differences** (A–G: reporting verbs, naming of statements, action predicates, degree modifiers, evaluative modifiers, one-sided terms, modality). The current Reader path uses **A–G and I1**. I2–I5 are implemented in `rubric_analysis.py` for the legacy comparison screen but are not shown in the Reader.
+
+| Stage | Method | Main limitation |
 | --- | --- | --- |
-| Fetch input article | Reject malformed or local-looking URLs; fetch up to 4 MB of HTML; extract main text with `trafilatura` | Some news pages block downloads or do not yield extractable text |
-| Analyze input article | Gemini identifies an event and genre, then labels sentences and extracts claims in batches of 12 | Generated event and claim wording can be inaccurate even if an evidence quote exists |
-| Find related coverage | Search NAVER with title/event keywords; deduplicate and keep up to 20 candidates | Search ranking may favor one publisher or return another event on the same topic |
-| Screen candidates | Fetch in small batches (five or six, depending on `max_related`); Gemini excludes different or uncertain events | Conservative screening may leave fewer than three related articles |
-| Compare claims | Rank passages locally; Gemini labels `same`, `opposes`, or `different_interpretation` | Different wording may cause a valid passage to be missed; related-only claims are not found |
-| Assemble response | Check indices and require verbatim evidence quotes in referenced sentences | Quote provenance does not establish truth or correct interpretation |
+| Input article | Validate URL; fetch HTML; extract body with publisher-specific layout handling (NAVER, YTN, Yonhap, The Fact) or the general extractor; record sentence and paragraph offsets | The text is the extracted body, not the publisher's exact layout. Some pages block downloads |
+| Event and search plan | Model reads title and lead; writes the central event and search queries; quotes are checked against the source | The generated event wording can still be inaccurate |
+| Discovery | NAVER News Search (one retry on transient errors). If NAVER fails or returns nothing usable, OpenRouter Exa web search and, if enabled, Google grounded search nominate URLs from structured citations | Search results are candidates only. Ranking may favor some publishers |
+| Candidate verification | Rank by metadata, then read each candidate's full body. Classify as same event, incidental mention, different event, or uncertain. Refill from remaining candidates when needed | Conservative screening may leave fewer than three articles |
+| Displayed articles | Choose at most three independent same-event articles | — |
+| Source content units | Classify the event scope of **every** source sentence. Split central-event sentences and directly connected supporting sentences (circumstances, evidence, consequences, reactions) into content units | Unit boundaries are model judgments |
+| Full-text alignment | For each displayed article, scan the whole extracted body for each unit: `same`, `refutes`, `reframes`, `related_only`, `absent`, `uncertain` | The model can assign a wrong relation |
+| A–G review | Only verified `same` / `reframes` pairs are reviewed for wording differences. Neutral reporting verbs (for example 말했다, 설명했다) are not marked as A | Category meaning needs human evaluation |
+| I1 ★ | A source unit gets ★ only when at least two independent comparison articles were fully reviewed and a separate absence review succeeded. `same`, `refutes`, and `reframes` all count as "covered" | Absence is relative to the displayed comparison set, not all news coverage |
 
-Gemini calls request JSON output constrained by a task-specific schema. The server parses JSON, checks that the top-level value is an object, and applies task-specific checks to important fields, indices, and quotes. It does not run a separate, complete server-side JSON Schema validation pass. Article text is presented to the model as data with an instruction not to follow instructions inside it. This is a mitigation, not a guarantee against prompt injection.
+## 2.5. Evidence Validation and Partial Results
 
-Sentence roles (`event_report`, `attributed_statement`, `support`, `evaluation`, `context`) describe a sentence's function. Claim kinds distinguish a reporter's statement, an attributed speaker, and an editorial position. Regex-based wording markers for hedging, denial, evaluation, and intensity are computed as review candidates; they are not bias verdicts and are not displayed in the current app.
+**Validation.** Every model response is validated against a local JSON Schema (`jsonschema`). Quotes must exist at the stated offsets of the extracted body, and sentence and unit references must be in range. Truncated model output is retried in smaller batches; items that still fail are kept as `unverified` and are never turned into an I1 absence. Search snippets and model-written text are never accepted as article evidence. Article text is passed to the model as data, with an instruction to ignore instructions inside it. This reduces, but does not remove, prompt-injection risk.
 
-## 2.5. Data Models and API
+**Result states.** The response distinguishes a finished "no match" from unfinished work.
 
-Iteration 1 has no database model. The principal models are the server response and the Android display objects.
+| Field | Values |
+| --- | --- |
+| `execution_status` | `success`, `partial`, `failed` |
+| `comparison_status` | `available`, `no_matches` (search and verification ran but found nothing), `unavailable`, `not_requested` |
+| `reader.coverage` | e.g. `all_source_sentences_reviewed` |
+| `reader.i1_status` | e.g. `complete`, `partial`, `withheld`, `not_computed` |
+
+**Failure policy.**
+
+| Failure | Behavior |
+| --- | --- |
+| Input article fetch or source analysis | Request fails (no evidence base) |
+| Some search queries or candidate fetches | Keep verified results; mark `partial` |
+| Source content units | Keep verified articles; withhold highlights and ★ |
+| Alignment of one related article | Withhold that article; keep the others; exclude it from the I1 denominator |
+| A–G review | Keep verified pairs; withhold unverified markers |
+| I1 absence review | No ★; record incomplete `i1_status` |
+| Android contract conversion | Return a fixed error code instead of an invalid success |
+
+## 2.6. Data Models and API
+
+**Database model.** `CachedAnalysis` (`frameless_cached_analysis` table) is the first persistent model.
+
+| Field | Meaning |
+| --- | --- |
+| `key` (PK) | SHA-256 of URL, `max_related`, a fingerprint of the server analysis code, model settings, and search settings |
+| `source_url` | Requested article URL |
+| `result` | Final API response (JSON) |
+| `execution_status` | `success` or `partial` |
+| `created_at`, `expires_at` | Expiry: 5 minutes for `success`, 1 minute for `partial`. Expired rows are deleted on write |
+
+Only responses whose `comparison_status` is `available` or `no_matches` are stored. Any change to the analysis code or model settings produces a new key. If the database is not configured or fails, the analysis runs without the cache.
+
+**Response model (simplified).**
 
 ```mermaid
 classDiagram
     class AnalysisResponse {
-        source_analysis: SourceAnalysis
-        related_articles: Article[]
-        comparison: Comparison
+        source_analysis
+        related_articles
+        comparison
+        analysis_status: AnalysisStatus
+        reader: Reader
+        rubric
     }
-    class SourceAnalysis {
+    class AnalysisStatus {
+        execution_status: string
+        comparison_status: string
+    }
+    class Reader {
+        version: string
+        offset_unit: utf16
+        coverage: string
+        i1_status: string
+        source_article: ReaderArticle
+        related_articles: ReaderArticle[]
+        pairs: Pair[]
+        highlights: Highlight[]
+        i1_stars: I1Star[]
+        article_failures
+        warnings
+    }
+    class ReaderArticle {
+        article_id: string
         title: string
-        core_event: string
-        claims: Claim[]
+        url: string
+        publisher: string
+        body: string
+        sentences: Sentence[]
     }
-    class Issue {
-        issue: string
-        members: IssueMember[]
-        not_found_in: NotFound[]
+    class Highlight {
+        source_sentence_id: string
+        categories: string[]
+        pairs: Pair[]
     }
-    class IssueMember {
+    class Pair {
+        pair_id: string
         article_index: int
-        relation_to_source: string
-        evidence: Evidence
+        relation: string
+        source_span: Span
+        related_span: Span
+        expression_differences: ExpressionDifference[]
     }
-    class AnalysisResult {
-        coreEvent: String
-        relatedArticleCount: Int
-        claims: List~ClaimPreview~
+    class I1Star {
+        source_sentence_id: string
+        unit_ids: string[]
+        source_span: Span
+        checked_article_count: int
+        label: string
     }
-    class ClaimPreview {
-        type: ClaimType
-        passages: List~SourcePassage~
-    }
-    AnalysisResponse --> SourceAnalysis
-    AnalysisResponse --> Article
-    AnalysisResponse --> Comparison
-    SourceAnalysis --> Claim
-    Claim --> Evidence
-    Comparison --> Issue
-    Issue --> IssueMember
-    IssueMember --> Evidence
-    AnalysisResult --> ClaimPreview
-    ClaimPreview --> SourcePassage
-    AnalysisResponse ..> AnalysisResult: mapped by AnalysisApi
+    AnalysisResponse --> AnalysisStatus
+    AnalysisResponse --> Reader
+    Reader --> ReaderArticle
+    Reader --> Pair
+    Reader --> Highlight
+    Reader --> I1Star
+    Highlight --> Pair
 ```
 
-| Server response field | Meaning | Used by current app? |
-| --- | --- | --- |
-| `source_analysis` | Input title, URL, generated event, sentences, claims, evidence | Title, URL, event, and claim evidence |
-| `related_articles` | Same-event articles selected for comparison | Count |
-| `comparison.issues` | Per-source-claim members, relations, and evidence | `same` → `SHARED`; `opposes` / `different_interpretation` → `DIFFERENT` |
-| `comparison.issues[].not_found_in` | Related articles with no match among retrieved passages | Not displayed yet |
-| `candidates`, `screened`, `comparison.retrieval` | Search and retrieval traces for debugging/evaluation | Not displayed |
+`pairs` holds every verified sentence pair. `highlights` groups only the pairs that have a verified A–G difference, by source sentence. Each I1 ★ carries the number of checked articles in its label (for example "이번 비교 기사 2건에서는 확인되지 않음"). All offsets in `reader` are zero-based, end-exclusive **UTF-16** offsets into the extracted `body` of the same article, so Android can use them directly. `source_analysis`, `comparison`, and `rubric` are kept for the legacy comparison screen, so the response is larger than the Reader needs. A Reader-only response could drop them later. An article `url` is the address the server downloaded; for NAVER search results this can be a NAVER-hosted page rather than the publisher's original, so the original-link criterion (FR-04) still needs checking. The Android models mirror this structure (`ReaderResult`, `ReaderArticle`, `ReaderPair`, `ReaderHighlight`, `ReaderI1Star`, `AnalysisStatus`).
 
-The API currently returns full article bodies and diagnostic fields although the app uses only part of the response. A future app-facing response can omit unused text and keep evaluation traces separately. `article_index` is 0 for the input article and 1–3 for related articles.
-
-**Base URL:** `https://frameless-team05-api.vercel.app`; Gradle's `BACKEND_BASE_URL` can override it for local development. Iteration 1 has no authentication. Requests and responses use JSON over HTTPS.
+**API.** Base URL `https://frameless-team05-api.vercel.app`. No authentication. JSON over HTTPS.
 
 | Endpoint | Request | Response |
 | --- | --- | --- |
-| `GET /api/health` | None | `200` with `status`, `analysis_ready`, and `missing_configuration`. This checks configured keys, not live connectivity or successful analysis. |
-| `POST /api/analyze` | `{"url": string, "max_related": int}`; `max_related` is 1–3, default 3 | `200` analysis response with `X-Analysis-ID`; errors handled inside this view use `{"error":{"code":"...","message":"..."}}` |
+| `GET /api/health` | — | `status`, `analysis_ready`, `missing_configuration`. Checks configured keys only, not live dependencies |
+| `POST /api/analyze` | `{"url": string, "max_related": 1–3}` (default 3) | `200` with the response above, `X-Analysis-ID`, and `X-Analysis-Cache: HIT/MISS` when the cache is enabled |
 
-| Status | Main error codes | Meaning |
+| Status | Error codes | Meaning |
 | --- | --- | --- |
 | 400 / 413 / 415 | `invalid_json`, `invalid_request`, `invalid_url`, `invalid_max_related`, `request_too_large`, `invalid_content_type` | Invalid request |
-| 405 | — | Wrong HTTP method; returned by Django's method decorator rather than the JSON error helper |
-| 429 | `busy` | Analysis slot occupied in the same server process; `Retry-After: 30` |
-| 502 | `analysis_failed` | Retrieval or analysis failed |
-| 503 | `analysis_unavailable`, `missing_configuration` | Gemini remained unavailable after retries, or required keys are missing; only `analysis_unavailable` has `Retry-After: 30` |
+| 429 | `busy` | Analysis slot occupied in this process (`Retry-After: 30`) |
+| 502 / 503 | `analysis_failed`, `comparison_unavailable`, `invalid_analysis_result`, and pipeline error codes | Analysis, comparison, or response conversion failed. Returned as 503 with `Retry-After: 30` when the failure is retryable, otherwise 502 |
+| 503 | `analysis_unavailable`, `missing_configuration`, `invalid_pipeline_config` | Model unavailable after retries, or server configuration problem |
 
-## 2.6. Android UI and Failure Handling
+## 2.7. Android App
 
-`MainActivity` hosts the Compose screens and holds an `AppScreen` state machine. The request runs from a `LaunchedEffect` using `AnalysisApi` on `Dispatchers.IO`. Loading messages change after 4 and 12 seconds; they are timer-based text, not pipeline progress.
+The app was split from a single `MainActivity` into an MVVM structure. `AnalysisViewModel` owns the URL, validation, request, and selection state. `AnalysisUiState` has four states.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> INPUT
-    INPUT --> LOADING: valid URL
-    INPUT --> INPUT: invalid URL
-    LOADING --> OVERVIEW: 200 response
-    LOADING --> INPUT: request error
-    OVERVIEW --> CLAIM_DETAIL: select card
-    CLAIM_DETAIL --> OVERVIEW: back
-    OVERVIEW --> INPUT: new article
+    [*] --> Idle
+    Idle --> Idle: invalid URL
+    Idle --> Loading: valid URL
+    Loading --> Success: 200 response
+    Loading --> Error: request error
+    Loading --> Idle: back
+    Error --> Loading: retry
+    Success --> Idle: new article
 ```
 
-The overview shows the input article, generated event, related-article count, and shared/different comparison cards. Detail shows the input quote first, quotes from other articles, and links to the URLs the server used to fetch them. A NAVER-hosted page may be linked instead of the publisher's original URL, so the original-link acceptance criteria need verification. An empty category has a section-level message. The dedicated no-related-coverage state required by FR-02 and FR-05 is **not implemented**: any successful response, including one with zero or one related article, opens the overview. The server records `not_found_in`, but the app does not show that per-source absence.
+On `Success`, `FrameLESSApp` shows **ReaderScreen** when the response contains `reader`, and the legacy **ComparisonScreen** otherwise.
 
-Connection failures, timeouts, unreadable responses, and server errors return the user to input with a message. Gemini retries HTTP 500/502/503/504 up to three attempts. A related candidate that cannot be downloaded is skipped after trying NAVER's link and original link. Successful and handled-error responses from the analysis view carry `X-Analysis-ID`; the app logs it in Android Logcat, and server stage logs use the same ID. The current `missing_configuration` response exposes environment-variable names to the app; replace this with a user-facing message before wider release.
+| Screen | Content |
+| --- | --- |
+| Import | URL field, validation and server error messages |
+| Loading | Step messages while the request runs (timer-based, not real pipeline progress) |
+| Reader | Extracted input article. Only sentences with a verified A–G difference are highlighted and tappable (pairs without a difference stay in `reader.pairs` and are not shown as targets). I1 ★ appears at the end of the source sentence and opens its evidence when tapped. Tapping a highlighted sentence opens a bottom sheet focused on the corresponding sentence in a related article, with the relation and A–G category names. The sheet can be expanded to read the full related article, and swiped to move between related articles. Original-article links. `ReaderStatusNotice` explains partial results by failed stage (search, candidate fetch, alignment, ★ review) |
+| Comparison (legacy) | Issue groups, source evidence cards, I1–I5 rubric sections, and a "no result" screen |
 
-## 2.7. Design Decisions and Neutrality
+## 2.8. Design Decisions and Neutrality
 
 | Decision | Reason and trade-off |
 | --- | --- |
-| Analyze on the server | Gemini and NAVER keys stay outside the APK; prompts/models can change without an app release. The app depends on network/server availability. |
-| Use one synchronous request without a database | It simplified Iteration 1. Long analyses can approach the function limit; there is no history or real progress reporting. |
-| Use NAVER for discovery and downloaded pages for evidence | Search results supply URLs, usually trying NAVER's `link` before `originallink`; quoted evidence comes from whichever article page was downloaded. A source quote is traceable but not an independent fact check. |
-| Split analysis into structured calls and retrieve passages locally | Intermediate references can be checked and prompts stay bounded. Passage ranking and screening can miss valid comparisons. |
-| Avoid outlet and truth verdicts | The app links to source sentences instead of assigning correctness or political scores. Applying fixed rules to every outlet does not itself prove unbiased results. |
+| Compare the full text of the input article, not only extracted claims | Users read the article they chose. Iteration 1 missed content outside the extracted claims. More model calls are needed |
+| Use the team's rubric (A–G, I1) instead of free relation labels | The rubric has defined categories and judgment questions, so results can be reviewed consistently. It is still applied by a model and needs human evaluation |
+| Show I1 ★ only with at least two independent fully reviewed articles | One article is not enough to say content is uncommon. Fewer ★ are shown |
+| Show at most three related articles | Bounds model calls and time. Reduces coverage |
+| NAVER first, structured web search as fallback | Keeps working during NAVER outages. Only downloaded bodies count as evidence |
+| Two model tiers through OpenRouter | A stronger model for semantic judgments and a lighter model for metadata ranking. Adds a provider dependency |
+| Keep partial results visible | A search or review failure must not look like "no coverage". The UI is more complex |
+| Short-lived shared cache instead of a full history store | Removes repeated cost and delay for the same URL across serverless instances without designing retention for an archive. Does not speed up new URLs |
+| Keep one synchronous request | Simpler client and server. Long analyses approach the function limit and there is no real progress |
 
-Neutrality is an **evaluation goal supported by transparent procedures**, not a property guaranteed by the model. FrameLESS does not fact-check claims or infer outlet political leaning.
+Neutrality is defined by procedure and evaluated by measurement, not guaranteed by the model. FrameLESS does not judge truth, assign political leaning, or compute bias scores.
 
-| Component | Criterion and current mechanism | Known limitation |
+| Component | Criterion and mechanism | Known limitation |
 | --- | --- | --- |
-| Event and article selection | Compare only the same concrete action, target, and time; do not supply outlet leaning to the event classifier | NAVER ranking can favor particular publishers; uncertain matches are excluded, lowering coverage |
-| Claim extraction and attribution | Require a quote in the source sentence; distinguish reporter, quoted speaker, and editorial voice | A quote's existence does not establish that the generated claim or attribution is semantically correct |
-| Sentence and wording labels | Roles describe sentence function; lexical markers are review candidates and are not shown as bias scores | Regex rules miss context, especially negation and uncertainty |
-| Cross-article matching | Use fixed relation labels and check that each cited quote belongs to a retrieved sentence | Local retrieval can miss passages; the model can still assign the wrong relation |
-| Presentation | Show source-linked passages and avoid right/wrong or political-score verdicts | The current app omits per-source `not_found_in` information, and links may open NAVER-hosted pages |
+| Article selection | Same concrete event, verified from full bodies. Outlet leaning is not an input | Search ranking can favor some publishers |
+| Content units | Every source sentence is classified, not only the ones a model selects | Unit boundaries are model judgments |
+| Alignment | Fixed relation set over the whole related body. Each pair must cite verifiable text | Wrong relations remain possible |
+| Expression (A–G) | Defined categories with judgment questions. Only verified pairs. Neutral reporting verbs excluded from A | Baseline choice and one-sided-term (F) criteria are still open in the rubric |
+| Absence (I1) | Two or more independent articles and a separate absence review. Rebuttal counts as coverage | Relative to the displayed set only |
+| Presentation | Categories and evidence only. No right/wrong labels, outlet scores, or political colors | Visual design of target and polarity is still open |
 
-Section 3 describes how the team will measure same-event precision and comparison quality. Applying one procedure to all outlets is a safeguard; measured outcomes are still needed to identify systematic differences.
+## 2.9. Security and Privacy
 
-## 2.8. Security and Privacy
+* `OPENROUTER_API_KEY`, `GOOGLE_API_KEY`/`GEMINI_API_KEY`, NAVER credentials, `DATABASE_URL`, and `DJANGO_SECRET_KEY` exist only as server environment variables. They are not in the repository or the APK.
+* **SSRF.** The server rejects local names, IP literals, credentials, custom ports, and non-HTTP(S) URLs, including at redirects. It now resolves the host, requires every resolved address to be a public IP, and connects directly to the checked address. User article URLs do not use the system HTTP proxy. Redirects from the NAVER search API are blocked so the credentials are not forwarded.
+* **Cache contents.** The cache stores the final response, which includes extracted article text, for up to five minutes. It does not store prompts or model transcripts. The database is a Supabase project in Seoul with the Data API disabled.
+* **Logs.** Logs contain request IDs, stages, error codes, durations, call counts, and token usage. They do not contain article text, prompts, model responses, keys, or tracebacks.
+* **Open risk.** `/api/analyze` is public. The analysis slot protects one process only, and there is no shared rate limit or authentication.
+* **Open risk.** The `missing_configuration` error message lists server environment-variable names. Replace it with a user-facing message before wider release.
 
-* `GOOGLE_API_KEY` or `GEMINI_API_KEY`, NAVER credentials, and `DJANGO_SECRET_KEY` are server environment variables. `.vercelignore` excludes local `.env` files, and the Android app does not include these credentials.
-* The server rejects localhost, `.local`/`.internal` names, literal IP addresses, embedded credentials, custom ports, and non-HTTP(S) URLs, including at redirects. HTML responses are limited to 4 MB. **Remaining SSRF risk:** the check does not validate the IP address to which an allowed-looking domain resolves.
-* Iteration 1 has no accounts and does not persist analysis results. Article text is sent to Gemini for processing, and article URLs are requested from NAVER-hosted or publisher sites. Structured stage logs are designed to omit article text, prompts, and credentials.
-* `/api/analyze` is public and has no persistent, cross-instance rate limit. Its analysis-slot semaphore protects only one server process. Authentication or rate limiting is needed to control model usage before wider release.
+# 3. Iteration 2 Status and Next Steps
 
-# 3. Testing Plan
+| Area | Status at `92d9668` |
+| --- | --- |
+| Comparison methodology | Rubric v0.2 adopted; A–G and I1 implemented in the Reader. Several rubric items remain proposals (see the rubric specification) |
+| Full-text Reader (server and Android) | Implemented |
+| Search fallbacks and candidate verification | Implemented |
+| Partial-result states | Implemented in API and UI |
+| Shared result cache | Implemented (PR #56, 2026-10-21) |
+| Android MVVM refactor and CI | Implemented |
+| Insufficient-coverage behavior (FR-02 / FR-05) | **Open**: a "no result" screen exists in the legacy screen. The team must decide whether a one-article Reader result is a limited comparison or insufficient coverage |
+| NFR-02 latency | **Not met in observed runs**; ten-run measurement pending |
+| NFR-04 / NFR-05 human evaluation | **Pending** |
+| Rate limiting / authentication | **Not implemented** |
+| Share-sheet import, archive, recommendations | Not implemented |
 
-Testing separates automated API/model-adapter checks, app-to-live-server checks, and human review of comparison quality. A passing API test does not establish that live NAVER/Gemini calls or Android rendering work. For each manual run, record article URL, date, app/build version, device, completion time, related-article count, outcome, and `X-Analysis-ID` when available; do not copy article bodies into the test log.
+**Planned next.**
 
-| Target | Verification method | Current evidence / next record |
-| --- | --- | --- |
-| API validation, errors, request IDs, URL rules, Gemini adapter | Run `.venv/bin/python manage.py test` with mocked external calls | **19 tests passed on 2026-10-09.** No live NAVER/Gemini or Android rendering is covered. |
-| FR-01, FR-03, FR-04, FR-06; NFR-01, NFR-03, NFR-06, NFR-07, NFR-09 | On emulator and Galaxy S23, submit valid/invalid URLs, open comparison cards and linked pages, inspect wording and crashes | Record ≤1 s feedback (NFR-01), ten consecutive crash-free runs (NFR-03), and a source title or publisher plus link on 100% of displayed items (NFR-06). Verify whether links reach publisher originals as FR-04 requires. Device/build results are not yet recorded. |
-| FR-02 and FR-05: insufficient coverage | Test responses with 0, 1, and at least 2 related articles; inspect dedicated state and recovery | **Not met by current UI.** Add the state, then record cases. |
-| NFR-02: completion time | Run ten prepared public URLs; time submit-to-terminal state; count successful comparisons, insufficient coverage, and retryable errors separately | At least 8/10 attempts must reach one of those terminal states within 120 seconds. No ten-run measurement exists yet. A fast retryable error counts for this timing target, but not as a successful comparison. |
-| NFR-04 and NFR-05: retrieval and comparison quality | For five events, two reviewers independently label same-event articles and whether displayed passages address the same claim; record counts, agreement, and disagreement resolution | Targets: ≥80% of retrieved articles cover the same event (NFR-04), ≥70% of displayed groups address the same claim or issue (NFR-05). Measurements are pending. Sample missed correspondences separately; NFR-05 does not measure recall. |
-| NFR-08 and deployment | Check HTTPS, no API keys in APK/repository, server configuration, and one live analysis | `/api/health` checks configured keys only; it is not a live dependency test. |
+1. Run the five-event human review with the rubric (NFR-04, NFR-05) and record agreement.
+2. Decide FR-02 / FR-05 and NFR-02 with the Requirements owner, then align the app and tests.
+3. Reduce first-request latency: measure stage times over ten runs before changing the design (for example, an asynchronous job API with real progress).
+4. Add a shared rate limit before wider use.
+5. Decide whether the I2–I5 legacy screen stays or is removed.
 
-Include successful and unsuccessful examples, editorial and straight-news inputs, multiple publishers, and cases with limited same-event coverage. Reviewers should inspect original sentences and links, not only model labels. Agree on the comparison-methodology rubric before labeling the five-event benchmark; revise the evaluation procedure with the requirements if that methodology changes. Report each percentage's denominator.
+# 4. Design Patterns
 
-# 4. Iteration 1 Status and Next Steps
+To be documented in Iteration 5.
 
-## 4.1. Prototype Status
+# Appendix. Iteration 1 Design (History)
 
-| Area | Iteration 1 status | Limitation or change from Final Proposal |
-| --- | --- | --- |
-| URL article import | Implemented | Android share-sheet import is not implemented. |
-| NAVER discovery and same-event screening | Implemented | Screening was added because keyword results can cover a different event; NFR-04 precision is unmeasured. |
-| Claims and cross-article comparison | Implemented for input-article claims | Full clustering of related articles and separate entailment verification were replaced by input-claim-to-retrieved-passage matching; related-only claims are omitted. |
-| Source-linked comparison UI | Implemented for matched claims | Two groups (`same` and `opposes`/`different_interpretation`); per-source `not_found_in` is not displayed. |
-| Insufficient-coverage UI | Incomplete | The FR-02/FR-05 state is absent; zero or one related article opens the ordinary overview. |
-| Framing cues and highlighting | Data partly computed; UI not implemented | Lexical markers need review before display; input-article highlighting is absent. |
-| Shared backend and diagnostics | Vercel deployment and request/stage tracing implemented | Analysis is synchronous; public API needs usage protection. |
-| Archive, recommendations, perspective tracker | Not implemented | Outside Iteration 1; retention and ownership need design before persistence. |
-
-The Final Proposal anticipated broader claim clustering and entailment checks. Iteration 1 compares each claim extracted from the user-chosen article against passages from up to three same-event articles. This reduces model calls and permits verbatim quote checks, while losing comparisons based solely on claims omitted by the input article. The result is an evidence-oriented prototype, not a claim-verification or outlet-neutrality classifier.
-
-## 4.2. Priorities After Iteration 1
-
-The current comparison pipeline is an Iteration 1 baseline, not the final analysis methodology. The team first needs to research and agree on how news articles should be compared. That decision may change the retrieval process, LLM calls, result categories, API response, UI, and parts of the requirements. The priorities below therefore describe an order of work rather than a fixed implementation plan.
-
-1. **Define the comparison methodology.** Review relevant approaches and manually compare representative Korean news articles. Decide what constitutes the same event, what unit to compare (for example, claims, sentences, or issues), how to distinguish agreement from rebuttal or interpretation, what counts as sufficient source evidence, and how to handle content absent from the input article. Record concrete examples and a review rubric that the team can apply consistently.
-2. **Revise and implement the analysis pipeline around that decision.** Once the methodology is agreed, revisit article selection, source-claim extraction, passage retrieval, Gemini prompts and relation labels, validation rules, and result assembly. Update the API and Android presentation where the new comparison result requires it. The scope of these changes should be set after the methodology discussion, not assumed from the current pipeline.
-3. **Evaluate the revised comparison and complete the user flow.** Build the five-event review set using the agreed rubric, inspect missed and incorrect comparisons, and record NFR-04/NFR-05 results. Then resolve the insufficient-coverage state, distinguish missing related articles from missing claim matches, and verify source links and recovery behavior against the requirements.
-4. **Protect the shared API while work continues.** Replace internal configuration messages shown to users, block private-network DNS targets for fetched URLs, and choose authentication or persistent rate limiting before broader use. These safeguards can proceed alongside methodology work.
-5. **Optimize after the method and its quality are stable.** Measure NFR-02 completion times and API/model cost, then decide whether caching, asynchronous jobs, or other backend changes are justified. These options should not determine the comparison method. Archive, recommendations, and other persistent features need separate decisions about retention, identity, access, and privacy.
+Iteration 1 (Rev.1.2) used one synchronous request with no database. The server extracted claims from the input article, retrieved passages from up to three same-event articles by local keyword ranking, and labelled each match `same`, `opposes`, or `different_interpretation`. The app showed claim cards in two groups. Iteration 2 changed this because comparison was limited to extracted claims, related-only content was lost, and the relation labels had no shared rubric. The full Rev.1.2 text is available in this page's revision history.

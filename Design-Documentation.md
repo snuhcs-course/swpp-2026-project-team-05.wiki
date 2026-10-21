@@ -3,19 +3,19 @@
 ## Table of contents
 
 * [1. Document Revision History](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#1-document-revision-history)
-* [[2. System Design](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#2-system-design)](#2-system-design)
-  * [[2.1. System Architecture](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#21-system-architecture)](#21-system-architecture)
-  * [[2.2. Components and Technologies](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#22-components-and-technologies)](#22-components-and-technologies)
-  * [[2.3. Main Request Flow and Latency](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#23-main-request-flow-and-latency)](#23-main-request-flow-and-latency)
-  * [[2.4. Comparison Method](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#24-comparison-method)](#24-comparison-method)
-  * [[2.5. Evidence Validation and Partial Results](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#25-evidence-validation-and-partial-results)](#25-evidence-validation-and-partial-results)
-  * [[2.6. Data Models and API](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#26-data-models-and-api)](#26-data-models-and-api)
-  * [[2.7. Android App](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#27-android-app)](#27-android-app)
-  * [[2.8. Design Decisions and Neutrality](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#28-design-decisions-and-neutrality)](#28-design-decisions-and-neutrality)
-  * [[2.9. Security and Privacy](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#29-security-and-privacy)](#29-security-and-privacy)
-* [[3. Iteration 2 Status and Next Steps](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#3-iteration-2-status-and-next-steps)](#3-iteration-2-status-and-next-steps)
-* [[4. Design Patterns](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#4-design-patterns)](#4-design-patterns)
-* [[Appendix. Iteration 1 Design (History)](https://claude.ai/chat/e47b6405-d8a2-4e62-a635-39420bf38218#appendix-iteration-1-design-history)](#appendix-iteration-1-design-history)
+* [2. System Design](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#2-system-design)
+  * [2.1. System Architecture](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#21-system-architecture)
+  * [2.2. Components and Technologies](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#22-components-and-technologies)
+  * [2.3. Main Request Flow and Latency](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#23-main-request-flow-and-latency)
+  * [2.4. Comparison Method](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#24-comparison-method)
+  * [2.5. Evidence Validation and Partial Results](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#25-evidence-validation-and-partial-results)
+  * [2.6. Data Models and API](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#26-data-models-and-api)
+  * [2.7. Android App](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#27-android-app)](#27-android-app)
+  * [2.8. Design Decisions and Neutrality](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#28-design-decisions-and-neutrality)
+  * [2.9. Security and Privacy](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#29-security-and-privacy)
+* [3. Iteration 2 Status and Next Steps](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#3-iteration-2-status-and-next-steps)
+* [4. Design Patterns](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#4-design-patterns)
+* [Appendix. Iteration 1 Design (History)](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#appendix-iteration-1-design-history)
 
 Testing plans and results are in the separate **Testing Documentation** page.
 

@@ -1,196 +1,409 @@
-# Project: FrameLESS
+<h1 data-pm-slice="1 1 []"><span>Project: FrameLESS</span></h1><h2><span>Table of Contents</span></h2><ul data-spread="false"><li><p><a href="#1-document-revision-history"><span>1. Document Revision History</span></a></p></li><li><p><a href="#2-project-abstract"><span>2. Project Abstract</span></a></p></li><li><p><a href="#3-customer"><span>3. Customer</span></a></p></li><li><p><a href="#4-competitive-landscape"><span>4. Competitive Landscape</span></a></p></li><li><p><a href="#5-functional-requirements"><span>5. Functional Requirements</span></a></p></li><li><p><a href="#6-non-functional-requirements"><span>6. Non-Functional Requirements</span></a></p></li><li><p><a href="#7-user-interface-requirements"><span>7. User Interface Requirements</span></a></p></li></ul><h1><span>1. Document Revision History</span></h1>
+Version | Date | Summary of Changes
+-- | -- | --
+0.1 | October 6, 2026 | Added the initial project abstract and Iteration 1 prototype requirements.
+0.2 | October 21, 2026 | Updated the document for the Iteration 2 integrated application: authentication and analysis history, Reader-based A–G expression comparison, I1 evidence/withhold behavior, updated UI flow, and measurable evidence-quality requirements.
 
-## Table of contents
+<h2><span>Current Iteration 2 Screens</span></h2><p><span>&lt;!-- Drag the current login screenshot here. --&gt;</span></p><p><strong><span>Figure 1. Login.</span></strong><br><span>A registered user signs in before accessing article comparison and their recent analysis history.</span></p><p><span>&lt;!-- Drag the current Home / recent-analysis screenshot here. --&gt;</span></p><p><strong><span>Figure 2. Home and Recent Analyses.</span></strong><br><span>The user can paste a public Korean news article URL to begin comparison or reopen a previous result from the recent-analysis list.</span></p><p><span>&lt;!-- Drag the current Reader screenshot showing “별표 판정을 보류했어요” here. --&gt;</span></p><p><strong><span>Figure 3. Reader — Withheld I1 Mark.</span></strong><br><span>When the required evidence is insufficient, FrameLESS withholds the I1 star and explicitly explains that an absent mark does not mean that no difference exists.</span></p><p><span>&lt;!-- Drag the current Reader screenshot showing the purple [C] highlight here. --&gt;</span></p><p><strong><span>Figure 4. Reader — A–G Expression Difference.</span></strong><br><span>A source passage with a supported expression difference is highlighted and labeled with its A–G mark. The reader can select the mark to inspect the related article.</span></p><p><span>&lt;!-- Drag the current “다른 기사” bottom-sheet screenshot here. --&gt;</span></p><p><strong><span>Figure 5. Source-Linked Comparison Sheet.</span></strong><br><span>After selecting an A–G mark, the reader can inspect the related article title, explanation category, highlighted passage, and original-source link.</span></p>Project: FrameLESS
 
-* [1. Document Revision History]()
-* [2. Project Abstract]()
-* [3. Customer]()
-* [4. Competitive Landscape]()
-* [5. Functional Requirements]()
-* [6. Non-Functional Requirements]()
-* [7. User Interface Requirements]()
+Table of Contents
 
-# 1. Document Revision History
+[1. Document Revision History](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Requirements-and-Specifications/_edit#1-document-revision-history)
 
-| Version | Date | Summary of changes |
-| --- | --- | --- |
-| 0.1 | October 6, 2026 | Added the project abstract and made demo of FrameLESS. |
+[2. Project Abstract](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Requirements-and-Specifications/_edit#2-project-abstract)
 
-# 2. Project Abstract
+[3. Customer](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Requirements-and-Specifications/_edit#3-customer)
 
-FrameLESS is an Android application that helps readers compare how different news articles report the same event. A user enters the URL of a news article, and the application finds related coverage, checks whether the articles concern the same event, and connects claims in the input article to relevant passages in other articles. It presents claims that other sources also report and passages that offer a rebuttal or a different interpretation, alongside the original wording and links to the source articles. This allows readers to inspect the evidence and context themselves. FrameLESS does not determine which article is correct or assign a political label to an outlet; its purpose is to make similarities and differences in reporting easier to examine.
+[4. Competitive Landscape](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Requirements-and-Specifications/_edit#4-competitive-landscape)
 
-# 3. Customer
+[5. Functional Requirements](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Requirements-and-Specifications/_edit#5-functional-requirements)
 
-The general target audience is people who read Korean online news and want to understand an event beyond a single article. Our primary customers are university students and young professionals in their 20s and 30s who follow political or social issues but have limited time to search for and compare several reports manually.
+[6. Non-Functional Requirements](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Requirements-and-Specifications/_edit#6-non-functional-requirements)
 
-A typical user has just read an article about a contested statement, public decision, or social event. They want to know which parts other sources also report and whether another article describes the same point differently. By starting with the article URL the user already has, FrameLESS helps them compare relevant original passages and open the source articles for further context.
+[7. User Interface Requirements](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Requirements-and-Specifications/_edit#7-user-interface-requirements)
 
-# 4. Competitive Landscape
+1. Document Revision History
 
-**NAVER News** helps readers discover articles from many publishers and provides related-news results and links to original articles. Readers can use it to find more coverage, but they must compare the wording and claims across articles themselves.
+Version
 
-**Ground News** groups coverage of a story and helps readers compare sources, including their political-bias ratings and summaries of how outlets cover an issue. FrameLESS focuses on a claim in the article selected by the user and the original passages in other articles that address that claim. 
+Date
 
-| Capability | NAVER News | Ground News | FrameLESS |
-| --- | :---: | :---: | :---: |
-| Find coverage from multiple publishers | O | O | O |
-| Show related coverage for an event | O | O | O |
-| Present outlet-level political-bias ratings | X | O | X |
-| Connect a claim in the selected article to corresponding original passages in other articles | X | X | O |
-| Distinguish matching reports from rebuttals or different interpretations of a claim | X | X | O |
+Summary of Changes
 
-FrameLESS provides the original passages and source links behind its comparisons so readers can assess each result in context. It does not claim that every event will have articles presenting opposing views.
+0.1
 
-# 5. Functional Requirements
+October 6, 2026
 
-### Iteration 1 Scope
+Added the initial project abstract and Iteration 1 prototype requirements.
 
-FrameLESS is an article-first Android prototype, not an administrator-curated news feed. In Iteration 1, a user submits a public Korean news article URL, the system retrieves coverage of the same event, and the user inspects source-linked comparison results. Account management, personal archives, topic recommendations, and political-leaning visualization are outside the scope of this iteration.
+0.2
 
-### User Stories and Acceptance Criteria
+October 21, 2026
 
-#### FR-01. Submit an article for comparison
+Updated the document for the Iteration 2 integrated application: authentication and analysis history, Reader-based A–G expression comparison, I1 evidence/withhold behavior, updated UI flow, and measurable evidence-quality requirements.
 
-**User story.** As a news reader, I want to submit a Korean news article URL, so that I can start a comparison from an article I am already reading.
+2. Project Abstract
 
-**Acceptance criteria.**
+FrameLESS is an Android application for readers who want to inspect how multiple Korean news articles describe the same event. After signing in, a user can submit a public news article URL or reopen a previous analysis from their history. The system retrieves related coverage, verifies candidate articles against the input event, and presents the result in a source-linked Reader.
 
-- Given that I enter a valid public news article URL, when I select **Compare this article**, then the app starts one analysis request and shows the analysis-loading screen.
-- Given that the URL field is empty or invalid, when I select **Compare this article**, then the app shows an inline validation message and does not start an analysis request.
+Rather than deciding which article is true, false, or politically neutral, FrameLESS displays only comparison results with traceable evidence. The Reader can highlight A–G expression differences between matched passages and may display an I1 star for a specific source passage only when the required comparison evidence is available. Each displayed mark can be opened to inspect the relevant passage from another article, its explanation, and the original article link. When comparison evidence is incomplete, the system withholds the corresponding mark and tells the reader that an absent mark does not mean that no difference exists.
 
-#### FR-02. Retrieve same-event coverage
+The service is article-first rather than a curator-selected news feed. Its goal is to help users move from one article they already encountered to a transparent, evidence-oriented comparison of related reporting.
 
-**User story.** As a news reader, I want FrameLESS to retrieve other articles about the same event, so that I can compare how the event is reported beyond the input article.
+3. Customer
 
-**Acceptance criteria.**
+The general target audience is Korean online-news readers who want more context than a single article can provide. Our primary users are university students and other readers in their 20s and 30s who regularly encounter political or social news online and want a practical way to inspect how the same event is described elsewhere.
 
-- Given that relevant coverage is available, when the analysis is completed, then the result screen displays the input article, the detected event, and the retrieved comparison result.
-- Given that fewer than two related articles can be retrieved, when the analysis is completed, then the app shows the no-related-coverage state instead of presenting a multi-source comparison as if it were available.
+A typical user has read an article about a contested statement, public decision, or social event and wonders whether another outlet used different wording, emphasized a different detail, or discussed the same content differently. Searching for related articles manually and comparing long passages is time-consuming. FrameLESS starts from the article URL the user already has and connects selected passages to source-linked evidence from related coverage.
 
-#### FR-03. Show evidence-oriented comparison categories
+Returning users can also reopen their previous analyses from the recent-analysis list instead of repeating the same search.
 
-**User story.** As a news reader, I want to distinguish reporting that appears across multiple sources from reporting that is rebutted or interpreted differently, so that I can identify where coverage aligns and where it differs.
+4. Competitive Landscape
 
-**Acceptance criteria.**
+NAVER News helps readers discover articles from many publishers and provides related-news results and original article links. However, readers must manually determine which passages correspond and how the wording differs.
 
-- Given that the system finds comparable claims or sentences, when the comparison result is displayed, then it groups them into **reported by multiple sources** and **rebutted or interpreted differently**.
-- Given that a comparison item is displayed, when I read its label and description, then the interface does not declare an outlet, claim, or interpretation to be “correct,” “incorrect,” or politically “neutral.”
+Ground News groups coverage of a story and provides outlet-level context, including political-bias labels and summaries. FrameLESS does not assign a political label to an outlet. Instead, it begins with a reader-selected article and focuses on sentence-level, source-linked comparison of specific passages.
 
-#### FR-04. Inspect source-linked sentences
+Capability
 
-**User story.** As a news reader, I want to open the source sentences behind a comparison item, so that I can verify the comparison in the original reporting context.
+NAVER News
 
-**Acceptance criteria.**
+Ground News
 
-- Given that I select a comparison card, when the sentence-comparison screen opens, then I can see the relevant sentence from the input article and corresponding sentence(s) from other sources.
-- Given that I select **Open original article** for a displayed source, when the link is opened, then the app directs me to that source’s original article URL.
+FrameLESS
 
-#### FR-05. Handle insufficient coverage clearly
+Find coverage from multiple publishers
 
-**User story.** As a news reader, I want to know when there is not enough same-event coverage to compare, so that I do not mistake missing evidence for a conclusion about an article.
+O
 
-**Acceptance criteria.**
+O
 
-- Given that related coverage is unavailable or insufficient, when the result screen is shown, then the app explains that a multi-source comparison could not be prepared.
-- Given that I am in the no-related-coverage state, when I select **New article**, then the app returns me to the article-input screen.
+O
 
-#### FR-06. Recover from analysis failures
+Show related coverage for an event
 
-**User story.** As a news reader, I want a clear recovery path when retrieval or analysis fails, so that I can try again without being left on a loading screen.
+O
 
-**Acceptance criteria.**
+O
 
-- Given that the server returns a retrieval or analysis error, when the request ends, then the loading state stops and the app shows a concise error message without exposing internal implementation details.
-- Given that an analysis error is displayed, when I edit the URL or enter another article and submit it again, then I can start a new analysis request.
+O
 
-# 6. Non-Functional Requirements
+Start from a reader-provided article URL
 
-### Quality Attributes and Measurable Targets
+X
 
-| ID | Requirement | Verification Method |
-|---|---|---|
-| NFR-01 | The app shall display input validation feedback or the loading state within **1 second** after the user submits a URL. | Manual timing on the emulator and Galaxy S23. |
-| NFR-02 | For at least **80% of 10 attempts** using prepared, publicly accessible article URLs, the app shall reach a terminal state—comparison result, no-related-coverage result, or retryable error—within **120 seconds**. | Record start and terminal-state times during prototype testing. |
-| NFR-03 | During **10 consecutive test runs**, the Android app shall complete without a crash. | Run the prepared test cases on the emulator and Galaxy S23. |
-| NFR-04 | In a manually reviewed set of **five events**, at least **80%** of retrieved related articles shall be judged by two team members to cover the same event as the input article. | Two reviewers independently label retrieved articles as same-event or not; compare the agreement and resulting precision. |
-| NFR-05 | In the same test set, at least **70%** of displayed comparison groups shall be judged by two team members to contain source sentences that genuinely address the same claim or issue. | Two reviewers inspect the displayed source sentences and record agreement. |
-| NFR-06 | **100%** of displayed comparison items shall provide a source title or publisher and an original-article link. | Inspect every displayed item in the five-event test set. |
-| NFR-07 | The interface shall not use a final label such as “correct,” “incorrect,” “true,” “false,” or a political-bias score for an outlet or claim. It shall present source-linked comparison evidence instead. | UI text review before each release. |
-| NFR-08 | The production API shall use HTTPS, and API credentials for external news retrieval and LLM analysis shall remain on the server rather than in the Android client. Iteration 1 requires no user account or persistent personal profile. | Review deployed API URL, client repository, and server configuration. |
-| NFR-09 | The MVP shall run on the Android emulator used for development and on the team’s Galaxy S23 test device. | Execute the end-to-end flow on both environments. |
+X
 
-# 7. User Interface Requirements
+O
 
-### UI Scope and Principles
+Show outlet-level political-bias labels
 
-The Iteration 1 interface supports one focused, article-first journey. FrameLESS does not ask users to browse an administrator-selected feed. Instead, it starts with an article the user has already chosen and makes the evidence behind the comparison visible through original source sentences and links.
+X
 
-The UI uses evidence-oriented language. “Reported by multiple sources” means that the system found corresponding sentences in multiple retrieved articles. “Rebutted or interpreted differently” describes a difference in reported wording or interpretation; it does not mean that FrameLESS has decided which source is correct.
+O
 
-### Core User Flow
+X
 
-```mermaid
+Connect a displayed difference to matched original passages
+
+X
+
+X
+
+O
+
+Explain a sentence-level expression difference
+
+X
+
+X
+
+O
+
+Withhold a mark when comparison evidence is insufficient
+
+X
+
+X
+
+O
+
+FrameLESS does not claim that every event has clearly different coverage. It displays a difference only when the required evidence is available and otherwise makes the limitation visible to the user.
+
+5. Functional Requirements
+
+Current Scope — Iteration 2
+
+FrameLESS remains an article-first Android application, not an administrator-curated news feed. In the current scope, a registered user signs in, starts a new analysis from a public Korean news article URL or reopens a previous analysis, and inspects source-linked Reader results.
+
+The core experience is the Reader: A–G marks indicate supported expression differences between matched passages, while an I1 star is displayed only for a specific source passage when the required comparison evidence is available. Topic recommendation, outlet political-label visualization, and a general news feed are outside the current scope.
+
+User Stories and Acceptance Criteria
+
+FR-01. Sign in and access recent analyses
+
+User story. As a registered user, I want to sign in and view my recent analyses, so that I can continue reading from previous work on any session.
+
+Acceptance criteria.
+
+AC-01. Given that I enter valid account credentials, when I select Log in, then the app opens the home screen with the article-input field and my recent analyses.
+
+AC-02. Given that my credentials are invalid, when I select Log in, then the app remains on the login screen and shows a concise error message without exposing internal server details.
+
+FR-02. Submit a new article for comparison
+
+User story. As a news reader, I want to submit a public Korean news article URL, so that I can start a comparison from an article I am already reading.
+
+Acceptance criteria.
+
+AC-01. Given that I enter a valid public article URL, when I select Compare, then the app starts one analysis request and shows a loading state.
+
+AC-02. Given that the URL field is empty or invalid, when I select Compare, then the app shows inline validation feedback and does not start an analysis request.
+
+FR-03. Read an evidence-oriented comparison result
+
+User story. As a news reader, I want to read the original input article with visible comparison marks, so that I can identify which parts have source-linked comparison evidence.
+
+Acceptance criteria.
+
+AC-01. Given that the analysis returns a supported A–G expression difference, when the Reader opens, then the relevant source passage is highlighted and shows its A–G mark.
+
+AC-02. Given that no supported A–G difference is available for an article, when the Reader opens, then the app clearly states that no A–G difference is displayed for that analysis.
+
+AC-03. Given that the user is reading a result, when they select Open original article, then the app opens the input article’s original URL.
+
+FR-04. Handle I1 evidence and withheld marks carefully
+
+User story. As a news reader, I want FrameLESS to make its evidence limits visible, so that I do not mistake an unverified absence for a conclusion.
+
+Acceptance criteria.
+
+AC-01. Given that the system has a verified I1 item, a valid source span, and one or more checked comparison articles, when the Reader opens, then the app displays a selectable star next to the relevant source passage.
+
+AC-02. Given that the evidence required for an I1 mark is incomplete, when the Reader opens, then the app withholds the star and explains that an absent mark does not mean that no difference exists.
+
+FR-05. Inspect source-linked comparison evidence
+
+User story. As a news reader, I want to open the source passages behind an A–G or I1 mark, so that I can assess the comparison in its original reporting context.
+
+Acceptance criteria.
+
+AC-01. Given that I select an A–G mark, when the comparison sheet opens, then I can see the related article title, expression-difference category, relevant highlighted passage, and original article link.
+
+AC-02. Given that I select a displayed I1 star, when its detail sheet opens, then I can see the marked source content and the number of checked comparison articles.
+
+AC-03. Given that I select a source link, when the action is completed, then the app opens the corresponding original article URL.
+
+FR-06. Reopen a previous analysis
+
+User story. As a returning reader, I want to reopen a recent analysis, so that I can revisit its Reader result without entering the article URL again.
+
+Acceptance criteria.
+
+AC-01. Given that I have previous analyses, when I open the home screen, then the app displays a recent-analysis list with the article title, source, time, and result status.
+
+AC-02. Given that I select a recent-analysis card, when the saved result is available, then the app opens the corresponding Reader result.
+
+FR-07. Recover from partial or failed analysis safely
+
+User story. As a news reader, I want clear feedback when analysis is partial or unavailable, so that I can understand the limitation and start another article if necessary.
+
+Acceptance criteria.
+
+AC-01. Given that an analysis produces only partial evidence, when the Reader opens, then the app labels the result as partial or withheld and does not present missing marks as a conclusion.
+
+AC-02. Given that retrieval or analysis fails, when the request ends, then the loading state stops and the app provides a concise retry path or New article action.
+
+6. Non-Functional Requirements
+
+Quality Attributes and Measurable Targets
+
+ID
+
+Requirement
+
+Verification Method
+
+NFR-01
+
+The app shall display input-validation feedback or an analysis-loading state within 1 second after a user submits a URL.
+
+Manual timing on the emulator and Galaxy S23.
+
+NFR-02
+
+For at least 80% of 10 attempts using prepared, publicly accessible article URLs, the app shall reach a terminal state—Reader result, partial/withheld result, or retryable error—within 120 seconds.
+
+Record request start and terminal-state times.
+
+NFR-03
+
+During 10 consecutive test runs, the Android app shall complete without a crash.
+
+Run prepared test cases on the emulator and Galaxy S23.
+
+NFR-04
+
+In a manually reviewed set of five events, at least 80% of retrieved comparison candidates shall be judged by two team members to cover the same event as the input article.
+
+Two reviewers independently label candidate articles and record the resulting precision.
+
+NFR-05
+
+100% of displayed A–G marks shall link to a valid source passage and a related comparison passage.
+
+Inspect every displayed A–G mark in the five-event test set.
+
+NFR-06
+
+100% of displayed I1 stars shall contain a valid marked source span, non-empty source evidence, and a checked-comparison-article count of at least one.
+
+Inspect each displayed I1 item in the test set.
+
+NFR-07
+
+100% of displayed comparison items shall provide an article title and an original-article link.
+
+Inspect every displayed comparison item in the five-event test set.
+
+NFR-08
+
+The interface shall not label an outlet or claim as “correct,” “incorrect,” “true,” “false,” or politically biased. It shall present source-linked evidence and uncertainty states instead.
+
+UI copy review before each release.
+
+NFR-09
+
+The production API shall use HTTPS. External news-retrieval and LLM credentials shall remain on the server rather than in the Android client. Authenticated analysis history shall be accessible only after account authentication.
+
+Review deployed API URL, Android repository, and authenticated-session behavior.
+
+NFR-10
+
+The MVP shall run on the development Android emulator and the team’s Galaxy S23 test device.
+
+Execute the end-to-end flow on both environments.
+
+7. User Interface Requirements
+
+UI Scope and Principles
+
+The current interface supports an article-first journey with account-based analysis history. FrameLESS does not ask users to browse an administrator-selected news feed. Instead, users sign in, enter an article URL or reopen a previous analysis, and inspect source-linked evidence in the Reader.
+
+The interface uses evidence-oriented language.
+
+A–G expression difference: a supported difference in wording between matched passages. It is not a political-bias score or a statement that one article is correct.
+
+I1 star: a limited observation about a specific marked source passage in the checked comparison set. It is displayed only when the required evidence is available.
+
+Withheld mark: an evidence condition was not satisfied. It does not mean that no reporting difference exists.
+
+Partial result: the system presents only the verified portion of the available result and makes the limitation visible.
+
+Core User Flow
+
 flowchart TD
-    A["Article URL input"] --> B{"Valid URL?"}
-    B -- "No" --> C["Inline validation message"]
-    C --> A
-    B -- "Yes" --> D["Analysis loading"]
-    D --> E{"Analysis outcome"}
-    E -- "Comparison available" --> F["Comparison result"]
-    F --> G["Sentence comparison"]
-    G --> F
-    E -- "Insufficient coverage" --> H["No-related-coverage state"]
-    E -- "Analysis unavailable" --> I["Inline error on input screen"]
-    H --> A
-    I --> A
-```
+    A["Open FrameLESS"] --> B{"Signed in?"}
+    B -- "No" --> C["Log in"]
+    C -- "Invalid credentials" --> D["Inline login message"]
+    D --> C
+    C -- "Success" --> E["Home: URL input and recent analyses"]
+    B -- "Yes" --> E
 
-### Screens and Interactions
+    E --> F["Paste public article URL"]
+    E --> G["Open recent analysis"]
+    F --> H{"Valid URL?"}
+    H -- "No" --> I["Inline URL validation"]
+    I --> F
+    H -- "Yes" --> J["Analysis loading"]
+    J --> K{"Analysis outcome"}
 
-| Screen | Main elements and user actions | Resulting transition or error handling |
-|---|---|---|
-| **1. Article URL Input** | News article URL field and **Compare this article** button. The screen also explains that FrameLESS does not determine which outlet is right. | A valid URL starts analysis. An empty or invalid URL remains on this screen with inline feedback. |
-| **2. Analysis Loading** | Clear progress message: FrameLESS is finding coverage of the same event. | The app proceeds to a comparison result, no-related-coverage state, or retryable error state. |
-| **3. Comparison Result** | Input-article card, detected-event card, **reported by multiple sources** cards, and **rebutted or interpreted differently** cards. The user can select **New article** or open the input article. | Selecting a comparison card opens the sentence-comparison screen. Selecting **New article** returns to the input screen. |
-| **4. Sentence Comparison** | The selected comparison item, the relevant input-article sentence, corresponding sentences from other sources, and an **Open original article** action for each source. | Opening a source launches its original URL. **Back** returns to the comparison result. |
-| **5. No Related Coverage** | The input article and detected event remain visible, along with a clear explanation that enough same-event coverage was not found. | **New article** returns the user to the input screen. The app does not infer bias or correctness from unavailable coverage. |
-| **6. Retryable Analysis Error** | The input screen displays a concise red inline message after an unavailable or failed analysis request. | The user may edit the URL or submit another article; the app does not remain indefinitely on the loading screen. |
+    K -- "Reader or partial result" --> L["Reader"]
+    K -- "Retryable error" --> M["Error and New article"]
+    M --> E
+    G --> L
 
-### MVP Prototype Screens
+    L --> N["Tap A–G or I1 mark"]
+    N --> O["Source-linked comparison sheet"]
+    O --> L
+    L --> E
 
-<img width="368" height="804" alt="스크린샷 2026-10-06 오전 10 52 31" src="https://github.com/user-attachments/assets/8dab7138-008b-4071-b6a0-7969425e33f7" />
+Screens and Interactions
+
+Screen
+
+Main elements and user actions
+
+Resulting transition or error handling
+
+1. Login
+
+User ID field, password field, and Log in button.
+
+Valid credentials open Home. Invalid credentials show a concise inline message and remain on Login.
+
+2. Home and Recent Analyses
+
+Article URL field, Compare button, recent-analysis cards, and refresh action.
+
+A valid URL starts analysis. Selecting a history card opens its saved Reader result. An invalid URL shows inline feedback.
+
+3. Analysis Loading
+
+A clear progress message while FrameLESS searches related coverage and prepares Reader data.
+
+The app proceeds to a Reader result, partial/withheld result, or retryable error.
+
+4. Reader
+
+Input article title, original-source link, original article text, A–G highlights, optional I1 stars, and New article action.
+
+Selecting a highlighted A–G passage or I1 star opens source-linked evidence. A withheld or absent mark is explained rather than interpreted as “no difference.”
+
+5. Source-Linked Comparison Sheet
+
+Related article title, original-source link, evidence category, explanation, and highlighted passage from the related article.
+
+Opening the original-source link launches the article URL. Dismissing the sheet returns to Reader.
+
+6. Partial, Withheld, or Retryable State
+
+A concise explanation of incomplete comparison evidence, withheld I1 marks, or request failure.
+
+The user can return to Home or start another article. The app never treats unavailable evidence as proof that no difference exists.
+
+Current Iteration 2 Screens
+
+<img width="383" height="593" alt="스크린샷 2026-10-21 오후 4 11 21" src="https://github.com/user-attachments/assets/502539c2-e06e-4666-a298-a08bd0576979" />
 
 
-**Figure 1. Article URL Input.**  
-The user pastes a Korean news article URL and selects **Compare this article** to start the article-first comparison flow.
+Figure 1. Login.
+A registered user signs in before accessing article comparison and their recent analysis history.
+
+<img width="365" height="599" alt="스크린샷 2026-10-21 오후 4 11 29" src="https://github.com/user-attachments/assets/0a708aaa-688a-43f2-a722-79d7b9f22efc" />
 
 
-<img width="369" height="803" alt="스크린샷 2026-10-06 오전 10 52 56" src="https://github.com/user-attachments/assets/b04c4445-23ef-46b6-b0f0-353653b4544f" />
+Figure 2. Home and Recent Analyses.
+The user can paste a public Korean news article URL to begin comparison or reopen a previous result from the recent-analysis list.
 
-**Figure 2. Analysis Loading.**  
-The app informs the user that it is finding coverage of the same event and preparing comparison results.
-
-<img width="373" height="805" alt="스크린샷 2026-10-06 오전 10 56 31" src="https://github.com/user-attachments/assets/323324ba-3263-4884-84d2-c36d5a685b09" />
+<img width="377" height="593" alt="스크린샷 2026-10-21 오후 4 11 39" src="https://github.com/user-attachments/assets/5c578e55-5c64-4d82-961e-090d6690a329" />
 
 
-**Figure 3a. Comparison Result — Overview.**  
-The result shows the comparison-base article, the detected event, and the beginning of reporting that appears across multiple sources.
+Figure 3. Reader — Withheld I1 Mark.
 
-<img width="322" height="707" alt="스크린샷 2026-10-06 오전 10 56 46" src="https://github.com/user-attachments/assets/0666a1bc-48e4-485d-9ce5-82f881599674" />
+When the required evidence is insufficient, FrameLESS withholds the I1 star and explicitly explains that an absent mark does not mean that no difference exists.
 
-
-**Figure 3b. Comparison Result — Multiple-Source Reporting.**  
-The user can scroll through multiple comparison cards and select one to inspect the linked original sentences.
-
-<img width="279" height="596" alt="스크린샷 2026-10-06 오전 11 17 50" src="https://github.com/user-attachments/assets/76fb0c5f-1651-4bb9-90fe-dd0ee90e797c" />
+<img width="385" height="595" alt="스크린샷 2026-10-21 오후 4 11 47" src="https://github.com/user-attachments/assets/cb905d01-07f7-4ce7-b3fb-ffc5962b50dc" />
 
 
-**Figure 4. Sentence Comparison and Source Links.**  
-After selecting a comparison card, the user sees the relevant input-article sentence and matching sentences from other sources. Each source provides an action to open its original article.
+Figure 4. Reader — A–G Expression Difference.
 
-<img width="375" height="805" alt="스크린샷 2026-10-06 오전 10 53 30" src="https://github.com/user-attachments/assets/3210456e-9316-4ca1-8760-fde66b4e39a9" />
+A source passage with a supported expression difference is highlighted and labeled with its A–G mark. The reader can select the mark to inspect the related article.
+
+<img width="389" height="596" alt="스크린샷 2026-10-21 오후 4 11 56" src="https://github.com/user-attachments/assets/5c5e18d7-a54a-421a-ae85-bb85a67ad6ae" />
 
 
-**Figure 5. No Related Coverage.**  
-When FrameLESS cannot retrieve enough same-event coverage, it explicitly shows the limitation and asks the user to try another article rather than presenting an unsupported comparison.
+
+Figure 5. Source-Linked Comparison Sheet.
+
+After selecting an A–G mark, the reader can inspect the related article title, explanation category, highlighted passage, and original-source link.

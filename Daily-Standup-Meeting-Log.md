@@ -1,5 +1,7 @@
 ## Date: 2026-09-15 (18:58-21:06 · 프로젝트 주제 브레인스토밍)
 
+**참석자:** 도서영, 김승민, 이진솔, 허준서<br>**안건·정리:** 프로젝트 주제를 비교해 뉴스 편향 비교를 우선 검토하고, 최종 주제와 AI 기능의 평가 기준은 더 논의하기로 함.
+
 ### 🎨 Frontend (-)
 - 논의 없음
 
@@ -25,6 +27,8 @@
 ---
 
 ## Date: 2026-09-22 (Revised proposal & task breakdown)
+
+**참석자:** 도서영, 김승민, 이진솔, 허준서<br>**안건·정리:** Revised proposal과 task breakdown을 구체화하고, Iteration 1은 9/25–10/9에 진행하며 도서영을 PM으로 정함.
 
 ### 🎨 Frontend (도서영, 이진솔)
 - ✅ Yesterday: 없음
@@ -60,6 +64,8 @@
 
 ## Date: 2026-09-29 (Iteration 1 역할 분배)
 
+**참석자:** 도서영, 김승민, 이진솔, 허준서<br>**안건·정리:** 역할을 나누고 MVP를 URL 입력 → 관련 기사 2~3개 → claim 비교로 정함. 사용자 계정은 범위에서 제외하고 개인 branch 작업 후 main에 통합하기로 함.
+
 ### 🎨 Frontend (이진솔)
 - ✅ Yesterday: 없음 (역할 첫 배정)
 - 🔧 Today: UI 담당 확정
@@ -91,6 +97,8 @@
 ---
 
 ## Date: 2026-10-05 (Working demo 점검 & 문서 분담)
+
+**참석자:** 도서영, 김승민, 이진솔, 허준서<br>**안건·정리:** demo 실행과 Iteration 1 제출물을 점검하고 문서 담당·마감을 나눔. URL별 결과 차이와 응답 지연 문제는 남아 있음.
 
 ### 🎨 Frontend (이진솔)
 - ✅ Yesterday: UI 구현, 단독 동작 확인
@@ -127,23 +135,25 @@
 
 ## Date: 2026-10-13 (19:17-22:12 · Iteration 2 방향 및 작업 분담)
 
+**참석자:** 도서영, 김승민, 이진솔, 허준서<br>**안건·정리:** rubric·UI·LLM·통합 담당과 마감일을 정하고, 10/18 중간 점검과 demo를 준비하기로 함.
+
 ### 🎨 Frontend (이진솔)
-- ✅ Yesterday: Iteration 1 UI 구현 및 단독 동작 확인 (이전 로그 기준)
+- 📎 이전 로그: Iteration 1 UI 구현 및 단독 동작 확인 (10/5 기록)
 - 🔧 Today: 모바일 기사 비교 UI를 swipe/card 흐름으로 구체화
 - ⚠️ Blockers: URL별 결과 차이·관련 기사 미표시 문제 해결 여부 미확인 (지속)
 
 ### 🛠️ Backend (김승민)
-- ✅ Yesterday: Backend/API 연동 및 UI 연결 (이전 로그 기준)
+- 📎 이전 로그: Backend/API 연동 및 UI 연결 (10/5 기록)
 - 🔧 Today: UI·LLM 작업을 받아 10/18까지 통합
 - ⚠️ Blockers: 관련 기사 검색 누락·응답 지연 문제 해결 여부 미확인 (지속)
 
 ### 🤖 LLM (허준서, 도서영)
-- ✅ Yesterday: LLM pipeline과 prompt 초안 (이전 로그 기준)
+- 📎 이전 로그: LLM pipeline과 prompt 초안 (10/5 기록)
 - 🔧 Today: Claude 분석 prototype을 바탕으로 정보 포함·누락과 framing/표현 차이를 나눠 보는 rubric 설계
 - ⚠️ Blockers: 반박·다른 해석을 찾는 문제 지속; 분석 기준과 UI 연결 방식 미확정
 
 ### 📋 General (김승민, 도서영)
-- ✅ Yesterday: Iteration 1 마감 작업 진행 (완료 여부 미확인)
+- 📎 이전 로그: Iteration 1 마감 작업 진행; 완료 여부는 확인되지 않음
 - 🔧 Today: rubric—도서영(10/15), UI—이진솔·LLM—허준서(10/17), 통합—김승민(10/18)으로 분담
 - 🔧 Today: 10/18 저녁 중간 점검, 중간 발표용 demo 준비
 - ⚠️ Blockers: 발표에서 web prototype과 Android app 중 무엇을 시연할지 미확정 (?)
@@ -151,6 +161,8 @@
 ---
 
 ## Date: 2026-10-18 (21:27-22:52 · Iteration 2 demo 및 중간 발표 준비)
+
+**참석자:** 도서영, 김승민, 이진솔, 허준서<br>**안건·정리:** 10/19까지 발표 자료와 demo video를 마무리하기로 함. 시연할 기사와 결과의 안정성은 추가 확인이 필요함.
 
 ### 🎨 Frontend (이진솔)
 - ✅ Yesterday: 모바일 UI branch 공유; 기사 비교 화면과 source/원문 연결 추가
@@ -176,6 +188,8 @@
 ---
 
 ## Date: 2026-10-20 (20:29-20:51 · 발표 준비 및 구현 현황 점검)
+
+**참석자:** 도서영, 김승민, 이진솔, 허준서<br>**안건·정리:** schedule·demo·Git·testing·문서 업데이트 담당을 정하고, 10/21 수업 전까지 발표 자료를 마무리하기로 함. branch 정리와 code review 절차는 남은 과제로 확인함.
 
 ### 🎨 Frontend (이진솔)
 - ✅ Yesterday: 기사 전문 보기, 좌우 기사 탐색, 문장 highlight 및 해당 기사에만 있는 문장 표시 추가

@@ -124,3 +124,77 @@
 - ⚠️ Blockers: README에 demo 영상 첨부 방식 미정
 
 ---
+
+## Date: 2026-10-13 (19:17-22:12 · Iteration 2 방향 및 작업 분담)
+
+### 🎨 Frontend (이진솔)
+- ✅ Yesterday: Iteration 1 UI 구현 및 단독 동작 확인 (이전 로그 기준)
+- 🔧 Today: 모바일 기사 비교 UI를 swipe/card 흐름으로 구체화
+- ⚠️ Blockers: URL별 결과 차이·관련 기사 미표시 문제 해결 여부 미확인 (지속)
+
+### 🛠️ Backend (김승민)
+- ✅ Yesterday: Backend/API 연동 및 UI 연결 (이전 로그 기준)
+- 🔧 Today: UI·LLM 작업을 받아 10/18까지 통합
+- ⚠️ Blockers: 관련 기사 검색 누락·응답 지연 문제 해결 여부 미확인 (지속)
+
+### 🤖 LLM (허준서, 도서영)
+- ✅ Yesterday: LLM pipeline과 prompt 초안 (이전 로그 기준)
+- 🔧 Today: Claude 분석 prototype을 바탕으로 정보 포함·누락과 framing/표현 차이를 나눠 보는 rubric 설계
+- ⚠️ Blockers: 반박·다른 해석을 찾는 문제 지속; 분석 기준과 UI 연결 방식 미확정
+
+### 📋 General (김승민, 도서영)
+- ✅ Yesterday: Iteration 1 마감 작업 진행 (완료 여부 미확인)
+- 🔧 Today: rubric—도서영(10/15), UI—이진솔·LLM—허준서(10/17), 통합—김승민(10/18)으로 분담
+- 🔧 Today: 10/18 저녁 중간 점검, 중간 발표용 demo 준비
+- ⚠️ Blockers: 발표에서 web prototype과 Android app 중 무엇을 시연할지 미확정 (?)
+
+---
+
+## Date: 2026-10-18 (21:27-22:52 · Iteration 2 demo 및 중간 발표 준비)
+
+### 🎨 Frontend (이진솔)
+- ✅ Yesterday: 모바일 UI branch 공유; 기사 비교 화면과 source/원문 연결 추가
+- 🔧 Today: 기사 전문, 차이점 highlight 및 문장별 설명을 연결
+- ⚠️ Blockers: rubric 결과를 비교 카드와 원문 화면에 어떻게 나눠 보여줄지 추가 조정 필요
+
+### 🛠️ Backend (김승민)
+- ✅ Yesterday: UI·LLM 변경을 merge하고 demo 실행 확인
+- 🔧 Today: 잘못 표시되는 분석 결과를 확인하고 발표용 demo를 안정화
+- ⚠️ Blockers: 일부 기사에서 관련 기사/분석 결과가 기대와 다름 (지속)
+
+### 🤖 LLM (허준서, 도서영)
+- ✅ Yesterday: I1–I5 정보 구성 차이, A–G 표현 차이를 담은 rubric 및 LLM v2 branch 공유
+- 🔧 Today: 관련 기사들에서 정보 포함·누락과 표현 차이를 분석해 UI에 전달
+- ⚠️ Blockers: 관련 기사 선택 기준과 rubric 결과의 일관성 미확정
+
+### 📋 General (김승민, 도서영)
+- ✅ Yesterday: Iteration 2 UI·LLM 결과를 발표에 반영할 준비
+- 🔧 Today: WIP slide 초안 공유, 남은 slide 분담; 10/19 제출용으로 김승민은 demo video와 PM summary 정리
+- 🔧 Today: demo에서 쓸 기사와 결과 확인
+- ⚠️ Blockers: 안정적으로 재현되는 demo 사례 미확인 (?)
+
+---
+
+## Date: 2026-10-20 (20:29-20:51 · 발표 준비 및 구현 현황 점검)
+
+### 🎨 Frontend (이진솔)
+- ✅ Yesterday: 기사 전문 보기, 좌우 기사 탐색, 문장 highlight 및 해당 기사에만 있는 문장 표시 추가
+- 🔧 Today: 발표용 화면 흐름과 live demo 확인
+
+### 🛠️ Backend (김승민)
+- ✅ Yesterday: 현재 구현과 demo 실행 확인
+- 🔧 Today: 약 2분 걸리는 demo 시간을 기능을 유지하며 줄이는 방안 검토
+- ⚠️ Blockers: 응답 시간 개선 필요
+
+### 🤖 LLM (허준서, 도서영)
+- ✅ Yesterday: LLM v2 branch 통합 (10/18 회의 기준)
+- 🔧 Today: 여러 기사로 결과를 반복 확인·수정하고 기존 testing 내용을 발표에서 설명
+- ⚠️ Blockers: 별도 code review는 진행하지 않음
+
+### 📋 General (김승민, 도서영)
+- ✅ Yesterday: 발표 slide와 script 초안 준비
+- 🔧 Today: schedule 리뷰—허준서, demo·Git·testing—김승민, 문서 업데이트—이진솔·도서영으로 분담
+- 🔧 Today: 수업 전(10/21 15:30 전)까지 발표 자료 마무리
+- ⚠️ Blockers: Git branch 약 55개 정리 필요; code review 절차 미정
+
+---

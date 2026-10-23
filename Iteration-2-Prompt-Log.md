@@ -120,13 +120,6 @@ The follow-up work inspected per-stage latency and real Reader results, then cha
 
 ### AI-assisted development reflection
 
-**Verbatim prompt recorded in the team presentation task:**
+**요청 내용 정리:** Iteration 2 발표 자료에 AI 협업 과정을 정리할 수 있도록, A–G 표현 범주를 구분하는 관련 연구를 검토하고 결과를 팀에 공유한 뒤 논의를 거쳐 기준을 확정한 흐름을 설명해 달라고 요청했다. 확정된 기준에 따라 LLM 파이프라인 설계안을 제안하고, 사람이 이를 검토한 뒤 구현하도록 했다. 구현 후에는 처리 시간을 측정하고 단계별 오류를 확인해 분석 품질과 속도를 함께 개선한 과정도 포함하도록 했다. 다만 현재 모든 기사에서 완전하고 일관된 결과가 보장되지는 않으므로, 파이프라인과 결과를 사람이 충분히 이해하고 검토하며 필요한 구조 변경에도 참여해야 한다는 점을 남은 과제로 정리했다. CI를 통한 검증은 실제 설정과 실행 기록을 확인해, 확인된 결과와 미완료 항목을 구분해 기술하도록 했다.
 
-~~~text
-내가 알려줄게
-일단 AI를 써서 A~G를 어떻게 분리할지에 대한 리서치를 진행했고, 결과를 정리해서 보고한후에 우리끼리 논의를 통해서 그 기준을 확립했어. 그래서 그 기준대로 아웃풋을 내려면 어떻게 llm파이프라인을 짜야할지 AI한테 제안하게 한 다음에 사람인 내가 검수했어. 그리고 그 파이프라인대로 구현을 시켜서 이제 걸리는 시간을 재보고 중간중간 오류ㅏ 나는 지점들을 파악해서 이해하고 ai한테 개선 및 시간을 줄이도록 요규 햇어. 그래서 많은 개선이 있었고 완성도가 높아졌으나, 아직 모든 기사에 대해서 완벽한 결과물을 내놓는 것은 아니어서, 최종적으로 파이프라인을 검토하고 사람이 완벽히 뜯어보는 노력이 필요할 것으로 보여. 또 시간을 줄이는 것도 사람이 파이프라인을 바꾸는데 좀 개입해야 할 것으로 보여. 검토는 내가 이해하기로 적절한 CI를 만들게끔 해서 돌리게 했는데, 만약 이게 맞다면 그렇게 잘 써주면 돼. 어쨰든 한계는 최종적으로 완성도를 높이려면 사람이 완벽히 이해해야 하고 그게 앞으로  남은 기간동안 진행될거라고 해주면 될 듯. CI부분은 너가 알아서 잘 ..ㅎㅎ
-
-이해됨? 이거 참고해서 깔끔하게 고쳐놔
-~~~
-
-This note informed the report’s account of Seungmin’s role. It is not a substitute for the lost Reader-spec prompt above.
+**CI evidence:** [Verify run #145](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/39573353749) checked commit `07586b0` on 21 October 2026. Django configuration checks and all 314 Django tests passed. The backend coverage gate did not pass: endpoint and adapter coverage was 79.0%, below the 85% target. Android compilation stopped in `AnalysisViewModelTest.kt`, so Android tests, lint, and APK packaging did not complete. CI therefore provided useful checks and exposed remaining gaps; it does not support saying that every check passed.

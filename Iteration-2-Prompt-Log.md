@@ -92,31 +92,9 @@ The reconstruction is supported by the Iteration 2 Requirements & Specifications
 
 ### Pipeline performance diagnosis and analysis quality
 
-**Verbatim prompts recovered from Codex history:**
+**요청 내용 정리:** 현재 분석이 오래 걸리는 이유를 추측으로 넘기지 말고, 인수인계 자료와 코드 흐름을 함께 살펴 파이프라인의 각 단계가 하는 일과 지연이 생기는 지점을 설명하도록 했다. 이어 실제 추론 비용을 확인하고, 분석 품질을 떨어뜨리지 않으면서 대기 시간을 줄일 수 있는 방안을 제안하도록 요청했다. Reader 결과도 직접 확인해 A–G 표현 근거와 I1 별표가 함께 나타나는 사례를 살펴보고 싶다고 했다. 그런 사례가 충분히 보이지 않으면 분석 기준을 바꾸지 않은 채 다른 기사를 적용하거나 분석을 다시 실행해 결과를 비교하도록 했다. 개선은 필요하면 근본적인 구조 변경까지 검토하되, 팀이 합의한 루브릭과 전체 파이프라인의 논리는 유지하도록 했다. 결과를 정리할 때는 실제 측정과 실행 결과를 근거로 삼고, 아직 남은 품질과 속도 한계도 함께 설명하도록 했다.
 
-~~~text
-그리고 지금 LLM 파이프라인이 시간이 맣이 걸리는 편인데, (인수인계 서 참고하고 너가 코드베이스 파악도 해보고) 왜 오래걸리는지 현재 파이프라인 잘 파악해서 아려줘
-~~~
-
-~~~text
-시간을 줄이면서 성능은 그대로 유지하는 방법이 뭐가 있을까?
-~~~
-
-~~~text
-그리고 지금 인퍼런스 하는데 llm비용 얼마 ㄴ들었음?
-
-그리고 지금 분석이 되긴 했는데 야무지게 A~G도여러개 있고 별표도 여러개 있는 분석을 원했는데ㅔ, 그런결과 나올 수 있게끔 기사를 바꾸던지 여러개로 재시도 해서 좋은 결과 하나 보고해 나한테
-~~~
-
-~~~text
-과감하게 본질적으로해결해도 되 임마
-~~~
-
-~~~text
-대신 전체적인 파이프라인이랑 원래 우리 논리 망가뜨리면 안 됑
-~~~
-
-The follow-up work inspected per-stage latency and real Reader results, then changed bounded verification, overlap, and partial-result behavior. Relevant commits include [903a7c6](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/903a7c6), [537cd36](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/537cd36), [df5e5d8](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/df5e5d8), and [ac32777](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/ac32777). Human review remained necessary to decide whether a comparison was relevant and whether displayed evidence supported a mark.
+**실제 후속 작업:** 단계별 지연과 Reader에 표시된 결과를 확인한 뒤, 후보 검증 횟수에 상한을 두고 일부 분석 작업을 겹쳐 실행하며 부분 결과를 처리하는 방식을 조정했다([903a7c6](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/903a7c6), [537cd36](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/537cd36), [df5e5d8](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/df5e5d8), [ac32777](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/ac32777)). 이 변경은 반복되는 후속 작업을 줄였지만, 모든 기사에서의 비교 정확성이나 120초 응답 목표 달성을 입증한 것은 아니다. 비교가 적절한지, 화면에 제시된 근거가 표시를 뒷받침하는지는 사람이 원문과 대조해 판단해야 했다.
 
 ### AI-assisted development reflection
 

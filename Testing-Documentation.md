@@ -12,6 +12,7 @@
 | 1.1 | 2026-10-23 | Added requirement-to-evidence status, separated the demo recording from the manual integration run, and clarified the planned work for later iterations. |
 | 1.2 | 2026-10-23 | Mapped the functional acceptance criteria to the evidence recorded for Iteration 2. |
 | 1.3 | 2026-10-23 | Clarified follow-up work for Iteration 3 and streamlined evidence-status notes. |
+| 1.4 | 2026-10-23 | Removed speculative plans beyond Iteration 3. |
 
 FrameLESS helps readers compare extracted text from articles about the same event. Iteration 2 testing covered the analysis API, deterministic parts of the retrieval and comparison pipeline, and the Android Reader. Automated tests check software behavior and failure handling; they do not establish the semantic accuracy of AI-generated comparisons.
 
@@ -171,22 +172,12 @@ Use five source-backed events. For each, preserve the input article, retrieved c
 
 Not run in Iteration 2. The source-backed human evaluation is planned for Iteration 3; no semantic-accuracy result is claimed here.
 
-## 4. Acceptance Testing - Iterations 3 and 4 Plan
+## 4. Acceptance Testing - Iteration 3 Plan
 
 ### 4.1 Plan
 
-In Iteration 3, walk through FR-01 to FR-07 using valid and invalid URLs, sign-in, recent-history reopening, A-G and I1 evidence sheets, partial responses, and retryable failures. Record expected and observed outcomes, device, build/API revisions, and defects. Repeat the accepted scenarios against the release candidate in Iteration 4.
+Walk through FR-01 to FR-07 using valid and invalid URLs, sign-in, recent-history reopening, A–G and I1 evidence sheets, partial responses, and retryable failures. Record expected and observed outcomes, device, build/API revisions, and defects.
 
 ### 4.2 Results
 
-Not run in Iteration 2. Acceptance results belong to the scheduled Iteration 3/4 activity and are not represented as completed.
-
-## 5. Alpha and Beta Testing - Iteration 5 Plan
-
-### 5.1 Plan
-
-When the feature set is stable, ask readers who did not build the app to complete the article-submit, comparison-inspection, source-link, and previous-analysis tasks. Observe whether they understand partial results and the limited scope of an I1 star. Record task completion, points of confusion, and actionable defects; avoid asking participants to judge outlets as true, false, or politically biased.
-
-### 5.2 Results
-
-Not run in Iteration 2. Alpha/beta observations and any resulting changes belong to Iteration 5.
+Not run in Iteration 2; planned for Iteration 3.

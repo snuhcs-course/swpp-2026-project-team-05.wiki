@@ -23,7 +23,7 @@
 
 [김승민] "vercel쓰는거능 어떄/" → Vercel deployment ([`47670a8`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/47670a8))
 
-Every recorded prompt is in **[Iteration 1 – Prompt Log](Iteration-1-–-Prompt-Log)**. 도서영's Claude and 허준서's Codex prompts were not saved and are reconstructed summaries, marked as such. 김승민's two prompts above are his original wording, kept in the first version of his notes ([`8c5ae57`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/8c5ae57)); his other prompts are reconstructed.
+Every recorded prompt is in **[Iteration 1 – Prompt Log](Iteration-1-Prompt-Log)**. 도서영's Claude and 허준서's Codex prompts were not saved and are reconstructed summaries, marked as such. 김승민's two prompts above are his original wording, kept in the first version of his notes ([`8c5ae57`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/8c5ae57)); his other prompts are reconstructed.
 
 ### 3. What AI Did Well
 

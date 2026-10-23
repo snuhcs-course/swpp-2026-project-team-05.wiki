@@ -17,6 +17,7 @@
 | 0.1 | October 6, 2026 | Added the initial project abstract and Iteration 1 prototype requirements. |
 | 0.2 | October 21, 2026 | Updated the document for the Iteration 2 integrated application: authentication and analysis history, Reader-based A–G expression comparison, I1 evidence/withhold behavior, updated UI flow, and measurable evidence-quality requirements. |
 | 0.3 | October 23, 2026 | Refined the Iteration 2 evidence conditions and specified which article page opens from a comparison result. |
+| 0.4 | October 23, 2026 | Defined the comparison-set independence rule and linked measurable requirement targets to their recorded Iteration 2 evidence status. |
 
 # 2. Project Abstract
 
@@ -99,6 +100,8 @@ The core experience is the Reader: A–G marks indicate supported expression dif
 - **AC-01.** Given that the system has a verified I1 item, a valid source span, and at least two independent comparison articles that have been fully reviewed, when the separate absence review is complete, then the app displays a selectable star next to the relevant source passage.
 - **AC-02.** Given that the evidence required for an I1 mark is incomplete, when the Reader opens, then the app withholds the star and explains that an absent mark does not mean that no difference exists.
 
+**Comparison-set rule.** For I1, an independent comparison article is a separately fetched and fully reviewed report text after the input article and near-duplicate copies have been removed from the comparison set. Candidate selection prefers verified reports from other publishers when available. If discovery verifies no external publisher, same-publisher reports may remain as a fallback; therefore, “independent” does not guarantee editorial independence in every result. The I1 statement is limited to the distinct, reviewed texts shown for that analysis, not all coverage of the event.
+
 ### FR-05. Inspect source-linked comparison evidence
 
 **User story.** As a news reader, I want to open the source passages behind an A–G or I1 mark, so that I can assess the comparison in its original reporting context.
@@ -131,14 +134,16 @@ The core experience is the Reader: A–G marks indicate supported expression dif
 
 ## Quality Attributes and Measurable Targets
 
+The targets below are requirements, not claims that they were all met during Iteration 2. Recorded outcomes and unverified items are listed in the separate Testing Documentation.
+
 | ID | Requirement | Verification Method |
 | --- | --- | --- |
 | NFR-01 | The app shall display input-validation feedback or an analysis-loading state within **1 second** after a user submits a URL. | Manual timing on the emulator and Galaxy S23. |
 | NFR-02 | For at least **80% of 10 attempts** using prepared, publicly accessible article URLs, the app shall reach a terminal state—Reader result, partial/withheld result, or retryable error—within **120 seconds**. | Record request start and terminal-state times. |
 | NFR-03 | During **10 consecutive test runs**, the Android app shall complete without a crash. | Run prepared test cases on the emulator and Galaxy S23. |
-| NFR-04 | In a manually reviewed set of **five events**, at least **80%** of retrieved comparison candidates shall be judged by two team members to cover the same event as the input article. | Two reviewers independently label candidate articles and record the resulting precision. |
+| NFR-04 | In a manually reviewed set of **five events**, at least **80%** of retrieved comparison candidates shall be judged to cover the same event as the input article. | Two reviewers independently label every candidate; report the fraction both reviewers accept as same-event and record disagreements. |
 | NFR-05 | **100%** of displayed A–G marks shall link to a valid source passage and a related comparison passage. | Inspect every displayed A–G mark in the five-event test set. |
-| NFR-06 | **100%** of displayed I1 stars shall contain a valid marked source span, non-empty source evidence, and evidence from at least two independent, fully reviewed comparison articles. | Inspect each displayed I1 item and confirm the count and independence of the checked articles. |
+| NFR-06 | **100%** of displayed I1 stars shall contain a valid marked source span, non-empty source evidence, and evidence from at least two distinct, fully reviewed comparison texts under the comparison-set rule above. | Inspect every displayed I1 item, its source span, the reviewed comparison texts, and the duplicate-group count. |
 | NFR-07 | **100%** of displayed comparison items shall provide an article title and a link to the article page used for the comparison. | Inspect every displayed comparison item in the five-event test set. |
 | NFR-08 | The interface shall not label an outlet or claim as “correct,” “incorrect,” “true,” “false,” or politically biased. It shall present source-linked evidence and uncertainty states instead. | UI copy review before each release. |
 | NFR-09 | The production API shall use HTTPS. External news-retrieval and LLM credentials shall remain on the server rather than in the Android client. Authenticated analysis history shall be accessible only after account authentication. | Review deployed API URL, Android repository, and authenticated-session behavior. |

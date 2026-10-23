@@ -1,6 +1,4 @@
-# Prompt Log
-
-## Iteration 1
+# Iteration 1 – Prompt Log
 
 Back to: [AI Collaboration Report](AI-Collaboration-Report)
 
@@ -71,7 +69,7 @@ Outcome legend: ✅ used as is · ✏️ used with edits · ❌ discarded · �
 
 ---
 
-## Pre-iteration (proposal phase, 09-16 ~ 09-25) — [TEAM: include in report or not]
+## Pre-iteration (proposal phase, 09-16–09-25)
 
 ### [도서영, 09-16 ~ 09-22] Topic, proposal draft, prototype
 - **Prompts (selected):**
@@ -103,7 +101,7 @@ Outcome legend: ✅ used as is · ✏️ used with edits · ❌ discarded · �
 
 ---
 
-## 이진솔 (ChatGPT / Codex, model not recorded)
+## 이진솔 (ChatGPT / Codex)
 Source: [`docs/ai-collaboration/iteration-1/jinsol.md`](https://github.com/snuhcs-course/swpp-2026-project-team-05/blob/docs/ai-report-jinsol/docs/ai-collaboration/iteration-1/jinsol.md) ([`2927c63`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/2927c63)). Only the prompt below was retained; deleted or unrecorded prompts were not reconstructed.
 
 ### [이진솔] Requirements and UI specification
@@ -172,6 +170,3 @@ Source: [`docs/ai-collaboration/iteration-1/seungmin.md`](https://github.com/snu
 
 ### [김승민, 10-09] Design Documentation revision
 - **Prompt:** [김승민: was AI used for 2a69f7a, 73a8870, 43b7da5? If so, add the prompt]
-
-
-## Iteration 2

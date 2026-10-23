@@ -1,6 +1,6 @@
-# FrameLESS Testing Documentation — Iteration 2
+# FrameLESS Testing Documentation - Iteration 2
 
-**Updated:** 22 October 2026 (KST)
+**Updated:** 23 October 2026 (KST)
 
 **Latest CI revision reviewed:** [07586b0](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/07586b0f4a78ef08580379666e2abed60743c80d)
 
@@ -8,48 +8,43 @@
 
 | Version | Date | Key changes |
 | --- | --- | --- |
-| 1.0 | 2026-10-22 | Initial Iteration 2 page covering test responsibility and schedule, the unit and integration test plan and results, and testing activities planned for later iterations. |
+| 1.0 | 2026-10-22 | Initial Iteration 2 test plan and recorded results. |
+| 1.1 | 2026-10-23 | Added requirement-to-evidence status, separated the demo recording from the manual integration run, and clarified the planned work for later iterations. |
+| 1.2 | 2026-10-23 | Mapped the functional acceptance criteria to the evidence recorded for Iteration 2. |
+| 1.3 | 2026-10-23 | Clarified follow-up work for Iteration 3 and streamlined evidence-status notes. |
 
-FrameLESS helps readers compare extracted text from articles about the same event. Testing focuses on the analysis API and response contract, the multi-stage retrieval and comparison pipeline, and the Android reader. Automated tests check deterministic behavior and failure handling. They do not establish that an AI-generated comparison is journalistically correct.
+FrameLESS helps readers compare extracted text from articles about the same event. Iteration 2 testing covered the analysis API, deterministic parts of the retrieval and comparison pipeline, and the Android Reader. Automated tests check software behavior and failure handling; they do not establish the semantic accuracy of AI-generated comparisons.
 
-## 1. Test Responsibility & Schedule (Iteration 2)
-
-### 1.1 Responsibilities and schedule
+## 1. Test Responsibility and Schedule
 
 | When | Responsible role | Action |
 | --- | --- | --- |
 | Each feature pull request | Contributor | Add or update regression tests and run focused checks. |
-| Pull-request review | Reviewer | Check that assertions reflect intended behavior and review relevant CI evidence. |
-| Before Iteration 2 close | Release integrator | Run the full workflow on the final revision and record the commit, results, and remaining gaps. |
-| Final demo walkthrough | App/backend owners | Record the tested app and backend revisions, date, observed behavior, and limitations. |
+| Pull-request review | Reviewer | Check that assertions reflect intended behavior and review the CI result. |
+| Before iteration close | Release integrator | Record the final revision, full-workflow result, and remaining gaps. |
+| Demo walkthrough | App and backend owners | Record the app/backend revisions, date, observed behavior, and limitations. |
 
-Names are omitted because individual test owners were not confirmed in the available team record.
+Test cases are retained when they protect a requirement, API contract, failure mode, or fixed regression. Cases at different boundaries are kept when they protect distinct behavior. Coverage reports which production lines ran; it does not measure test quality.
 
-### 1.2 Test quality and result reporting
-
-Tests are kept when they protect a requirement, contract, failure mode, or fixed regression. Overlapping cases should be consolidated only when they assert the same behavior at the same boundary. Coverage shows which production lines ran; it does not measure semantic accuracy or user value. Automated results and live integration observations are reported separately.
-
-## 2. Unit & Integration Testing (Iteration 2)
+## 2. Unit and Integration Testing - Iteration 2
 
 ### 2.1 Plan
 
-#### Scope and test types
-
 | Test activity | What it checks | Main test areas |
 | --- | --- | --- |
-| Backend automated tests | URL and request validation, API responses, article extraction, search and model-client boundaries, comparison selection, evidence alignment, and recovery from timeouts or partial failures. External services are replaced by controlled responses for repeatable runs. | `tests/test_api.py`, `tests/test_model_client.py`, `tests/test_v2_*.py`, and `tests/test_reader_analysis.py` |
-| Coverage-gate tests | Whether the coverage checker rejects incomplete reports and enforces configured thresholds. | `ci/test_check_coverage.py` |
-| Android host tests | JSON parsing, response/span validation, comparison grouping, evidence provenance, status presentation, and ViewModel loading, retry, cancellation, and stale-result behavior. JUnit 4 and Robolectric run these on the JVM. | `android/app/src/test/` |
-| Cross-language contract test | Whether Android can parse a representative response produced by the backend adapter. | Python adapter fixture and `V2AdapterGoldenTest.kt` |
-| Manual integration smoke | Whether a real API response can reach the Android reader and support its core passage-navigation interactions. | One dated production-backed emulator walkthrough, reported in Results; this is not a substitute for automated coverage or AI evaluation. |
+| Backend automated tests | Request validation, API responses, article extraction, search/model-client boundaries, comparison selection, evidence alignment, and partial-failure handling. External services use controlled responses for repeatable checks. | `tests/test_api.py`, `tests/test_model_client.py`, `tests/test_v2_*.py`, `tests/test_reader_analysis.py` |
+| Coverage-gate tests | Rejection of incomplete coverage reports and enforcement of configured thresholds. | `ci/test_check_coverage.py` |
+| Android host tests | JSON parsing, response/span validation, evidence provenance, result states, loading, retry, cancellation, and stale-result behavior. | `android/app/src/test/` with JUnit 4 and Robolectric |
+| Cross-language contract test | Parsing of a representative backend response by Android. | Python adapter fixture and `V2AdapterGoldenTest.kt` |
+| Manual integration walkthrough | A real API response reaches the Android Reader and supports passage navigation. | Dated emulator walkthrough; kept separate from automated and semantic-quality results. |
 
-The current source contains 314 Django test cases, 4 coverage-gate tests, and 56 Android `@Test` methods. These counts describe individual scenarios, not distinct features or proof of quality. Different tests may cover separate boundaries in the same flow, such as API input validation, pipeline validation, and network egress. The review did not identify a clear duplicate that could safely be removed.
+The source at the reviewed revision contains 314 Django test cases, 4 coverage-gate tests, and 56 declared Android `@Test` methods. These counts are not passing-result counts: the latest CI run stopped compiling the Android test source before any Android test executed.
 
-#### Environment and repeatable commands
+### 2.2 Environment and repeatable commands
 
-GitHub Actions runs on Ubuntu 24.04 for pull requests to `main` and pushes to `main`. The backend job uses Python 3.12 and coverage.py 7.16.2. The Android job uses Temurin JDK 21, Android SDK platform 37, and the repository Gradle wrapper. Offline unit and contract tests do not need live model or search credentials.
+GitHub Actions runs on Ubuntu 24.04. The backend job uses Python 3.12 and coverage.py 7.16.2. The Android job uses Temurin JDK 21, Android SDK platform 37, and the Gradle wrapper. Offline tests do not require live model or search credentials.
 
-Run the backend checks from the repository root:
+Run backend checks from the repository root:
 
 ```sh
 python -m pip install -r requirements.txt 'coverage==7.16.2'
@@ -60,7 +55,7 @@ python -m coverage json -o coverage.json
 python ci/check_coverage.py python coverage.json
 ```
 
-Run the Android host tests, lint, and debug build from `android/`, then check coverage from the repository root:
+Run Android host tests, lint, and a debug build from `android/`, then check coverage from the repository root:
 
 ```sh
 ./gradlew :app:jacocoDebugUnitTestReport :app:lintDebug :app:assembleDebug --no-daemon
@@ -69,85 +64,129 @@ python ci/check_coverage.py android \
   android/app/build/reports/jacoco/jacocoDebugUnitTestReport/jacocoDebugUnitTestReport.xml
 ```
 
-#### Coverage goals
+### 2.3 Coverage goals
 
 | Production code group | CI line-coverage goal |
 | --- | ---: |
-| Django endpoint + v2 adapter | ≥85% |
-| v2 analysis package | ≥65% |
-| Reader analysis + response contract | ≥65% |
-| Android data | ≥80% |
-| Android presentation state | ≥85% |
-| Android ViewModel | ≥60% |
-| Android Compose views and theme | Tracked; no CI threshold yet |
+| Django endpoint and v2 adapter | >=85% |
+| v2 analysis package | >=65% |
+| Reader analysis and response contract | >=65% |
+| Android data | >=80% |
+| Android presentation state | >=85% |
+| Android ViewModel | >=60% |
+| Android Compose views and theme | Tracked; no CI threshold |
 
-Coverage is measured against production lines in the named groups. It does not measure semantic accuracy, user experience, or the usefulness of every test. Compose screens are not driven by device tests in the current workflow.
+Coverage is measured against production lines in the named groups. Compose screens are not driven by device tests in the current workflow.
 
-### 2.2 Results
+### 2.4 Results
 
-#### 2.2.1 Latest GitHub Actions run
+#### Latest GitHub Actions run
 
-[Verify run #145](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/39573353749) checked commit `07586b0` on 21 October 2026. The Django job and Android job did not both pass.
+[Verify run #145](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/39573353749) checked commit `07586b0` on 21 October 2026.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Django configuration check | Pass | `python manage.py check` reported no issues. |
-| Coverage-gate regression tests | **4 passed** | `python -m unittest discover -s ci -p 'test_*.py'` completed successfully. |
-| Django test suite | **314 passed, 0 failed** in 34.3 seconds | `python -m coverage run --branch --source=server manage.py test --verbosity 1` completed with `OK`. |
-| Backend coverage gate | **Fail** | `python ci/check_coverage.py python coverage.json`; endpoint + adapter group is below its configured goal. |
-| Android host tests, lint, and APK build | **Not completed** | Kotlin compilation stopped in `AnalysisViewModelTest.kt` before unit tests ran. |
-
-Backend line coverage from that run:
+| Django configuration | Pass | `python manage.py check` reported no issues. |
+| Coverage-gate regression tests | Pass: 4 tests | `python -m unittest discover -s ci -p 'test_*.py'` completed successfully. |
+| Django suite | Pass: 314 tests, 0 failures | Completed in 34.3 seconds with `OK`. |
+| Backend coverage gate | **Fail** | Endpoint and adapter coverage was below the configured 85% goal. |
+| Android host tests, lint, and APK build | **Not completed** | Kotlin compilation stopped in `AnalysisViewModelTest.kt` before Android tests ran. |
 
 | Production code group | Covered lines | Goal | Result |
 | --- | ---: | ---: | --- |
-| Django endpoint + v2 adapter | 376/476 (79.0%) | ≥85% | **Below goal** |
-| v2 analysis package | 3,275/3,968 (82.5%) | ≥65% | Pass |
-| Reader analysis + response contract | 581/635 (91.5%) | ≥65% | Pass |
+| Django endpoint and v2 adapter | 376/476 (79.0%) | >=85% | Below goal |
+| v2 analysis package | 3,275/3,968 (82.5%) | >=65% | Pass |
+| Reader analysis and response contract | 581/635 (91.5%) | >=65% | Pass |
 
-The backend job failed only at the coverage threshold after all 314 Django tests passed. The endpoint/adapter group is the remaining backend coverage gap; this is not a failing assertion in those tests.
+The Android test constructor no longer matched the current `AnalysisViewModel` after repository/history support was added. Compilation reported an `AnalysisRepository` argument mismatch and suspend calls outside a coroutine. This is a test-source setup error, not a failed assertion. The run produced no Android test count or JaCoCo result and does not establish lint or APK-build success.
 
-The Android job failed while compiling `AnalysisViewModelTest.kt`. Its trailing-lambda constructor calls no longer match the current `AnalysisViewModel` constructor after repository/history support was added. The compiler reported argument-type mismatches (`AnalysisRepository` expected) and suspend calls outside a coroutine. This is a test setup/API mismatch; it does not show that the ViewModel behavior tests failed. Because compilation stopped first, this run produced no Android test count or JaCoCo result, and it does not confirm lint or APK build success. The 56 declared Android tests must not be reported as passing.
+#### Manual integration walkthrough
 
-#### 2.2.2 Manual integration observation
+On 19 October, debug APK `c744cb3` received a real response from deployed backend `53a5118` for one public article. The Reader showed a partial-result notice. Selecting a source passage opened the related-article sheet; swiping changed articles; expanding the sheet exposed the article text for scrolling. The server log recorded 244.599 seconds for this request. The visible device interval was about 239 seconds from the first captured loading screen; the exact request-start time was not recorded.
 
-On 19 October 2026, an Android debug APK (`c744cb3`) received a real response from the deployed backend (`53a5118`) for one public news article. The app showed a partial-result warning. Tapping a highlighted source passage opened the related-article sheet; swiping changed between two related articles, and expanding the sheet exposed article text for scrolling. The response arrived about 239 seconds after the first captured loading screen; the exact request-start time was not recorded.
+This older run did not show A-G or I1 markers, test a release build's HTTPS path, or meet the 120-second target. The fixed-host local TLS bridge was used because the emulator did not trust the host's HTTPS inspection certificate. It is evidence of those interactions for one debug build only.
 
-This was an older app/backend pair, not commit `07586b0`. The debug emulator used `adb reverse` and a local TLS bridge because it did not trust the host's HTTPS inspection certificate. The observation confirms those interactions for one response only. It did not show A–G or I1 markers, establish comparison accuracy, verify release-build HTTPS, or meet the 120-second response target.
+The 68.5-second demo clip in the `iteration-2-demo` branch is a separate 19 October recording. It shows two C-category marks, three I1 stars, and a partial-search warning; the loading interval is shortened. Its exact APK/backend revisions were not captured, so it is feature footage rather than a reproducible test record.
 
-#### 2.2.3 Gaps and next steps
+#### Additional recorded production timings
 
-1. Correct the Android test construction to use the current injected `analyzeArticle` parameter, then rerun Android tests, coverage, lint, and the APK build in GitHub Actions. Record the new run before claiming Android results.
-2. Add behavior-focused tests for uncovered Django endpoint and adapter lines where the behavior is required. Do not add cases solely to increase the count or remove tests solely to lower it.
-3. Repeat the live reader walkthrough on the final app and backend revisions. Record partial-result behavior and any failures; keep this observation separate from deterministic CI results.
-4. Iteration 2 tests do not provide a human-labeled measure of same-event selection, A–G quality, or I1 accuracy. Plan a source-backed review set and explicit evaluation criteria for a later iteration.
+The following requests were made with earlier app or backend revisions. Server duration is not identical to end-to-end app time, and these observations are not a ten-attempt NFR measurement.
 
-## 3. AI Module Testing (Iteration 3)
+| Recorded request | App/backend revision | Server duration | Observed result and limit |
+| --- | --- | ---: | --- |
+| 19 October Reader walkthrough | `c744cb3` / `53a5118` | 244.599 s | Partial response; one Reader interaction walkthrough. |
+| API retry through the fixed-host bridge | backend `c985903`; no Android inspection | 240.141 s | Partial response; not a device walkthrough. |
+| PR #44 Reader run | `402ce46` / `c8cb5ae` | 178.970 s | Partial response; the Reader showed no A-G or I1 markers. |
+| Separate PR #44 request | `402ce46` / `c8cb5ae` | 118.6 s | Partial response; navigation displaced the result before its Reader details were inspected. |
+
+Only one recorded server duration was below 120 seconds, and the requests did not form a prepared, consistent ten-run set. NFR-02 therefore remains **unverified**.
+
+### 2.5 Requirement-to-evidence status
+
+Statuses summarize the evidence available at the end of Iteration 2. “Not evidenced” means no supporting result is documented here.
+
+#### Functional acceptance criteria
+
+| Requirement | Iteration 2 status | Evidence or limitation at close |
+| --- | --- | --- |
+| FR-01 AC-01/02: valid and invalid login; home and recent analyses | Not evidenced | The recorded walkthrough does not cover successful or rejected login, nor verify the recent-analysis list after sign-in. |
+| FR-02 AC-01/02: submit a valid URL; reject empty or invalid input | Partial | Backend request-validation tests ran in CI, and one older emulator run submitted a public article URL. Inline validation and the “no request sent” behavior were not separately recorded on the Android app. |
+| FR-03 AC-01/02/03: show an A–G mark, explain a result without one, and open the input article | Partial | The separate video shows C-category marks. The dated 19 October walkthrough showed no A–G mark; the no-mark message and original-article link were not separately checked. |
+| FR-04 AC-01/02: show I1 only with sufficient evidence; explain when it is withheld | Partial; evidence rule not human-validated | Reader-analysis tests ran in the backend suite, and the video shows I1 stars. The stars were not audited against the required reviewed comparison texts, and the Android explanation for a withheld star was not recorded. |
+| FR-05 AC-01/02/03: inspect A–G and I1 details and open the comparison article | Partial | The older walkthrough opened, swiped, and expanded the related-article sheet. It did not verify every required title, category, passage, star detail, and article-page link; those checks are not individually recorded. |
+| FR-06 AC-01/02: list and reopen a saved analysis | Not evidenced | No recorded run verifies the recent-analysis fields or reopening a saved result after sign-in. |
+| FR-07 AC-01/02: explain partial results and recover from failure | Partial | The older walkthrough displayed a partial-result notice, and backend failure-handling tests ran. Android retry or **New article** behavior was not confirmed; the latest CI stopped before Android tests ran. |
+
+#### Non-functional requirements
+
+| Requirement | Iteration 2 status | Evidence or limitation at close |
+| --- | --- | --- |
+| NFR-01: feedback/loading within 1 second | Not measured | No timed submission-to-feedback result is recorded. |
+| NFR-02: 8 of 10 terminal states within 120 seconds | **Unverified** | Four non-comparable server observations are listed above; only one was below 120 seconds. |
+| NFR-03: 10 consecutive crash-free runs on both devices | Not evidenced | No ten-run record for both the emulator and Galaxy S23. |
+| NFR-04: same-event candidate precision on five events | **Pending** | Two-reviewer evaluation has not been recorded. |
+| NFR-05: valid passages for every displayed A-G mark | **Pending** | No five-event, mark-by-mark human audit has been recorded. |
+| NFR-06: evidence threshold for every I1 star | Not established | The demo shows stars, but the record does not audit every star against two fully reviewed comparison articles. |
+| NFR-07: title and article-page link on every comparison item | Not systematically checked | No five-event inspection record is available. |
+| NFR-08: evidence-oriented, nonpartisan wording | Requirement documented; release copy review not recorded | A formal UI-copy review result is not in the Iteration 2 record. |
+| NFR-09: HTTPS, server-only credentials, authenticated history | Partially evidenced | Credentials are configured server-side; release-build HTTPS and full authenticated-history walkthrough are not established by the recorded smoke test. |
+| NFR-10: emulator and Galaxy S23 operation | Partial | One older emulator walkthrough is documented. No Galaxy S23 result is recorded. |
+
+### 2.6 Follow-up Work for Iteration 3
+
+These checks were not completed by the end of Iteration 2 and are carried forward to Iteration 3.
+
+1. Update the Android test setup for the current `AnalysisViewModel`, then run host tests, coverage, lint, and the APK build on the Iteration 3 release candidate. Record the resulting CI run.
+2. Add behavior-focused coverage for required endpoint and adapter paths below the 85% gate; do not add tests solely to increase the count.
+3. Walk through a fixed app/backend pairing on both the emulator and Galaxy S23. Record sign-in, linked passages, partial-result behavior, and elapsed time with the tested revisions.
+4. Complete a five-event human review of same-event selection, A–G passage provenance, and I1 evidence.
+
+## 3. AI Module Testing - Iteration 3 Plan
 
 ### 3.1 Plan
 
-To be completed in Iteration 3. The evaluation plan will define a source-backed review set and criteria for same-event selection, A–G quality, and I1 accuracy.
+Use five source-backed events. For each, preserve the input article, retrieved candidate list, full article URLs, and the exact app/backend revisions. Two reviewers independently label whether each candidate covers the same event, whether each displayed A-G mark cites a valid pair, and whether each I1 star meets the comparison-evidence rule. Record the denominator, disagreements, resolved labels, and examples of false positives and withheld results. Keep the automated provenance checks separate from judgments about semantic correctness.
 
 ### 3.2 Results
 
-To be recorded after the evaluation plan is run. Current automated tests check deterministic pipeline behavior and failure handling, not the semantic accuracy of generated comparisons.
+Not run in Iteration 2. The source-backed human evaluation is planned for Iteration 3; no semantic-accuracy result is claimed here.
 
-## 4. Acceptance Testing (Iterations 3 and 4)
+## 4. Acceptance Testing - Iterations 3 and 4 Plan
 
-### 4.1 Plan (Iteration 3)
+### 4.1 Plan
 
-To be defined against the core reader workflows and project requirements in Iteration 3.
+In Iteration 3, walk through FR-01 to FR-07 using valid and invalid URLs, sign-in, recent-history reopening, A-G and I1 evidence sheets, partial responses, and retryable failures. Record expected and observed outcomes, device, build/API revisions, and defects. Repeat the accepted scenarios against the release candidate in Iteration 4.
 
-### 4.2 Results (Iteration 4)
+### 4.2 Results
 
-To be recorded after acceptance testing is performed.
+Not run in Iteration 2. Acceptance results belong to the scheduled Iteration 3/4 activity and are not represented as completed.
 
-## 5. Alpha & Beta Testing (Iteration 5)
+## 5. Alpha and Beta Testing - Iteration 5 Plan
 
 ### 5.1 Plan
 
-To be defined when the project is ready for alpha and beta testing in Iteration 5.
+When the feature set is stable, ask readers who did not build the app to complete the article-submit, comparison-inspection, source-link, and previous-analysis tasks. Observe whether they understand partial results and the limited scope of an I1 star. Record task completion, points of confusion, and actionable defects; avoid asking participants to judge outlets as true, false, or politically biased.
 
 ### 5.2 Results
 
-To be recorded after those testing activities are completed.
+Not run in Iteration 2. Alpha/beta observations and any resulting changes belong to Iteration 5.

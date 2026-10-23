@@ -118,7 +118,21 @@ sequenceDiagram
 
 ## 2.4. Comparison Method
 
-Iteration 2 replaced the Iteration 1 claim-to-passage matching with a method based on the team's comparison rubric (criteria table v0.2, rubric version `0.2.1` in code). The rubric defines differences between outlets as **information differences** (I1–I5: inclusion and omission, placement, background, speculation, voice selection) and **expression differences** (A–G: reporting verbs, naming of statements, action predicates, degree modifiers, evaluative modifiers, one-sided terms, modality). The current Reader path uses **A–G and I1**. I2–I5 are implemented in `rubric_analysis.py` for the legacy comparison screen but are not shown in the Reader.
+Iteration 2 replaced the Iteration 1 claim-to-passage matching with the team's comparison rubric (criteria table v0.2; pipeline rubric version `0.2.1`). The rubric distinguishes **information differences** (I1–I5: inclusion/omission, placement, background, speculation, and voice selection) from **expression differences** (A–G). The current Reader path displays A–G and I1; I2–I5 remain in the legacy comparison path.
+
+The following summary records the operational A–G questions used by the Reader implementation. Examples are illustrative, not a word-level scoring list; the whole matched passage and its source evidence determine whether a mark is supported.
+
+| Code | Comparison question |
+| --- | --- |
+| A - Reporting verbs | Does the reporting verb add an attitude toward the truth or force of the reported statement? Neutral verbs such as 말했다, 밝혔다, and 설명했다 are not marked by themselves. |
+| B - Naming a statement | Does the article label the same statement differently, for example as an 입장, 주장, 해명, or 엄포? |
+| C - Action or event predicate | Does the action verb add intent, illegality, or coercion beyond the shared event description? |
+| D - Degree or quantity | Do modifiers change the intensity or amount on the same scale, rather than merely reporting different numbers? |
+| E - Evaluation or emotion | Does one wording add a judgment or emotional evaluation not present in the matched wording? |
+| F - One-sided naming | Is the term associated mainly with one side of the dispute, rather than an established proper or official name? If that cannot be grounded, withhold the mark. |
+| G - Modality or certainty | Does the wording change uncertainty, certainty, or the category imposed on the event? |
+
+Baseline selection and the evidence needed to call a term one-sided under F remain unresolved rubric questions. These limits are visible in the Reader method and are not treated as validated judgments; human evaluation is still pending.
 
 | Stage | Method | Main limitation |
 | --- | --- | --- |
@@ -126,11 +140,11 @@ Iteration 2 replaced the Iteration 1 claim-to-passage matching with a method bas
 | Event and search plan | Model reads title and lead; writes the central event and search queries; quotes are checked against the source | The generated event wording can still be inaccurate |
 | Discovery | NAVER News Search (one retry on transient errors). If NAVER fails or returns nothing usable, OpenRouter Exa web search and, if enabled, Google grounded search nominate URLs from structured citations | Search results are candidates only. Ranking may favor some publishers |
 | Candidate verification | Rank by metadata, then read each candidate's full body. Classify as same event, incidental mention, different event, or uncertain. Refill from remaining candidates when needed | Conservative screening may leave fewer than three articles |
-| Displayed articles | Choose at most three independent same-event articles | — |
+| Displayed articles | Choose up to three verified same-event articles; remove near-duplicate full texts and prefer other publishers when available | If no external publisher is verified, same-publisher articles may remain as a fallback; this does not establish newsroom independence |
 | Source content units | Classify the event scope of **every** source sentence. Split central-event sentences and directly connected supporting sentences (circumstances, evidence, consequences, reactions) into content units | Unit boundaries are model judgments |
 | Full-text alignment | For each displayed article, scan the whole extracted body for each unit: `same`, `refutes`, `reframes`, `related_only`, `absent`, `uncertain` | The model can assign a wrong relation |
 | A–G review | Only verified `same` / `reframes` pairs are reviewed for wording differences. Neutral reporting verbs (for example 말했다, 설명했다) are not marked as A | Category meaning needs human evaluation |
-| I1 ★ | A source unit gets ★ only when at least two independent comparison articles were fully reviewed and a separate absence review succeeded. `same`, `refutes`, and `reframes` all count as "covered" | Absence is relative to the displayed comparison set, not all news coverage |
+| I1 ★ | A source unit gets ★ only after at least two distinct, fully reviewed comparison texts and a successful separate absence review. Near-duplicate texts are grouped; selection prefers other publishers, but may use same-publisher articles as a fallback when no external publisher is verified. `same`, `refutes`, and `reframes` all count as covered | This is evidence about the reviewed texts in this result, not all news coverage or guaranteed editorially independent reporting |
 
 ## 2.5. Evidence Validation and Partial Results
 
@@ -288,7 +302,7 @@ On `Success`, `FrameLESSApp` shows **ReaderScreen** when the response contains `
 | --- | --- |
 | Compare the full text of the input article, not only extracted claims | Users read the article they chose. Iteration 1 missed content outside the extracted claims. More model calls are needed |
 | Use the team's rubric (A–G, I1) instead of free relation labels | The rubric has defined categories and judgment questions, so results can be reviewed consistently. It is still applied by a model and needs human evaluation |
-| Show I1 ★ only with at least two independent fully reviewed articles | One article is not enough to say content is uncommon. Fewer ★ are shown |
+| Show I1 ★ only after at least two distinct, fully reviewed comparison texts | One text is not enough to support the limited comparison claim. Near-duplicates are grouped; same-publisher fallback remains possible when no external report is verified |
 | Show at most three related articles | Bounds model calls and time. Reduces coverage |
 | NAVER first, structured web search as fallback | Keeps working during NAVER outages. Only downloaded bodies count as evidence |
 | Two model tiers through OpenRouter | A stronger model for semantic judgments and a lighter model for metadata ranking. Adds a provider dependency |
@@ -303,8 +317,8 @@ Neutrality is defined by procedure and evaluated by measurement, not guaranteed 
 | Article selection | Same concrete event, verified from full bodies. Outlet leaning is not an input | Search ranking can favor some publishers |
 | Content units | Every source sentence is classified, not only the ones a model selects | Unit boundaries are model judgments |
 | Alignment | Fixed relation set over the whole related body. Each pair must cite verifiable text | Wrong relations remain possible |
-| Expression (A–G) | Defined categories with judgment questions. Only verified pairs. Neutral reporting verbs excluded from A | Baseline choice and one-sided-term (F) criteria are still open in the rubric |
-| Absence (I1) | Two or more independent articles and a separate absence review. Rebuttal counts as coverage | Relative to the displayed set only |
+| Expression (A–G) | The Reader questions are listed in §2.4. Only verified same/reframes pairs are reviewed; neutral reporting verbs alone are excluded from A | Baseline choice and one-sided-term (F) criteria remain open and require human evaluation |
+| Absence (I1) | Two or more distinct, fully reviewed texts and a separate absence review. Rebuttal counts as coverage | Near-duplicates are grouped; outlet diversity is preferred but not guaranteed in the fallback set |
 | Presentation | Categories and cited passages only. No right/wrong labels, outlet scores, or political colors | Category explanations and evidence still need review with readers |
 
 ## 2.9. Security and Privacy
@@ -322,7 +336,7 @@ Neutrality is defined by procedure and evaluated by measurement, not guaranteed 
 
 | Area | Status at `07586b0` |
 | --- | --- |
-| Comparison methodology | Rubric v0.2 adopted; A–G and I1 implemented in the Reader. Several rubric items remain proposals (see the rubric specification) |
+| Comparison methodology | Rubric v0.2.1 used for the Reader; operational A–G questions and I1 comparison-set rule are summarized in §2.4. Baseline selection and F remain unresolved and human evaluation is pending |
 | Full-text Reader (server and Android) | Implemented |
 | Search fallbacks and candidate verification | Implemented |
 | Partial-result states | Implemented in API and UI |
@@ -333,6 +347,8 @@ Neutrality is defined by procedure and evaluated by measurement, not guaranteed 
 | NFR-04 / NFR-05 human evaluation | **Pending** |
 | Account login and analysis history | Implemented in the app and API. Analysis remains public; shared rate limiting and history retention controls remain open |
 | Share-sheet import, archive, recommendations | Not implemented |
+
+The Testing Documentation maps each measurable requirement to the evidence available at Iteration 2 close. A requirement without a recorded result is not presented as passed.
 
 **Planned next.**
 

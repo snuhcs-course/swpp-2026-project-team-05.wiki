@@ -4,7 +4,7 @@
 
 ## Where AI Was Used
 
-During Iteration 2, we used ChatGPT/Codex, Claude, and Claude Code for rubric work, Reader and requirements drafts, and the v2 pipeline. Seoyeong used Claude Opus 5.5 for rubric drafts, Reader prototypes, and the first Design draft. Junseo used Claude Code with Opus 5.5 to build the Python pipeline and offline checks. Jinsol used ChatGPT/Codex and Claude for Reader states and requirements; Seungmin used Codex for backend integration, the full-text Reader, and latency diagnosis. Jinsol’s and Seungmin’s saved notes do not identify model versions.
+During Iteration 2, we used ChatGPT/Codex, Claude, and Claude Code for rubric work, Reader and requirements drafts, and the v2 pipeline. Seoyeong used Claude Opus 5.5 for rubric drafts, Reader prototypes, and the first Design draft. Junseo used Claude Code with Opus 5.5 to build the Python pipeline and offline checks. Jinsol used ChatGPT/Codex and Claude for Reader states and requirements; Seungmin used Codex for backend integration, the full-text Reader, and latency diagnosis.
 
 We made the product decisions ourselves: which rubric categories to use, whether a passage had enough evidence for a mark, and what wording to show readers. We treated AI output as a draft and did not retain the early fact/perspective or political-color judgments. The current Reader uses A–G expression marks and I1 evidence; I2–I5 remain in the older comparison path.
 
@@ -26,7 +26,7 @@ The first prototype request asked for fact/perspective labels and colors. After 
 
 ## Manual Fixes and Why
 
-We removed unsupported scores, split claims that combined two facts, and added a title-and-lead scope check. Incomplete evidence stays withheld rather than being treated as no difference. Because the Reader omits the older path’s 0–2 markedness, baseline, and target fields, this report covers only its A–G categories and evidence. Seungmin compared timings and live results before keeping latency changes. Human review still sets the rubric and judges each comparison.
+We removed unsupported scores, split claims that combined two facts, and added a title-and-lead scope check. Incomplete evidence stays withheld rather than being treated as no difference. Seungmin compared timings and live results before keeping latency changes. Human review still sets the rubric and judges each comparison.
 
 ## Takeaway
 

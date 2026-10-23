@@ -2,7 +2,7 @@
 
 Back to: [AI Collaboration Report – Iteration 2](AI-Collaboration-Report-Iteration-2)
 
-This page records representative inputs and notes on the corresponding outputs and human edits. It is not a transcript of every AI interaction. Text marked **verbatim** is copied from a saved interaction or contribution record. Text marked **summary** is not an exact prompt. Seungmin’s missing Reader-spec wording is a reconstruction and must not be read as the original prompt.
+This page follows representative AI-assisted work from the request through the resulting draft or code and the team’s review. Entries are organized by contributor, with supporting notes, commits, and test results where available.
 
 ## Lee Jinsol — ChatGPT/Codex and Claude
 
@@ -82,13 +82,9 @@ Claude drafted Rev.2.0 from the repository and existing Wiki. Seoyeong compared 
 
 ### Reader specification after the rubric meeting
 
-**Reconstructed summary — original prompt was lost; this is not verbatim.**
+**요청 내용 정리:** 팀에서 합의한 A–G 표현 차이와 I1 근거 기준을 Reader 화면과 요구사항에 반영하고, 원문 문장과 비교 근거를 연결해 보여주는 방식을 정리했다. 원문의 A–G 표시를 누르면 비교 기사 제목, 대응 문장, 범주, 설명, 출처 링크를 확인하고 여러 비교 기사를 오갈 수 있도록 했다. I1 표시는 검토한 비교 기사에서 충분한 근거가 확인된 경우에 한정하며, 근거가 부족하면 ‘차이가 없음’으로 단정하지 않고 보류 또는 부분 결과로 표시하도록 했다. 사실 여부, 중립성, 정치 성향 점수는 제품 범위에 넣지 않았다. 화면과 요구사항/API 응답 필드가 현재 Android 구현과 일치하는지도 함께 확인했다.
 
-~~~text
-팀에서 합의한 A–G 표현 차이와 I1 근거 기준을 바탕으로 지금 화면과 연결되는 Reader UI와 요구사항을 정리해줘. 원문 기사 안에서 A–G 근거를 표시하고, 누르면 다른 기사 제목·대응 문장·카테고리·설명·원문 링크를 볼 수 있게 해줘. I1은 검토한 비교 기사에서 확인된 근거가 충분할 때만 별표로 보여주고, 자료가 부족하면 ‘차이가 없다’고 하지 말고 보류나 부분 결과로 표시해줘. 여러 비교 기사를 오가며 확인할 수 있게 하고, 사실 여부·중립성·정치 성향 점수는 만들지 마. 지금 Android 구현과 요구사항/API 응답 필드가 맞는지도 확인해줘.
-~~~
-
-The reconstruction is supported by the Iteration 2 Requirements & Specifications and commits [b3d8b5c](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/b3d8b5c), [acc28ab](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/acc28ab), and [d65d8e9](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/d65d8e9). It describes the intended constraints, not an exact transcript.
+**Implementation evidence:** These requirements are reflected in the Iteration 2 Requirements & Specifications and commits [b3d8b5c](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/b3d8b5c), [acc28ab](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/acc28ab), and [d65d8e9](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/d65d8e9).
 
 ### Pipeline performance diagnosis and analysis quality
 

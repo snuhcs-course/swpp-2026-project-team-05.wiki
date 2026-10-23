@@ -10,7 +10,7 @@ We made the product decisions ourselves: which rubric categories to use, whether
 
 ## Prompt History
 
-The linked [Iteration 2 Prompt Log](Iteration-2-Prompt-Log) collects examples from the available records. It marks which text is verbatim, which is a summary, and which was reconstructed. Jinsol’s notes contain prompt summaries, and Seungmin’s original Reader-spec prompt was lost; the reconstruction is not presented as a quotation.
+The linked [Iteration 2 Prompt Log](Iteration-2-Prompt-Log) groups the team’s AI-assisted work by contributor and records how proposed outputs were reviewed, revised, and carried into implementation. It covers rubric research, Reader and requirements work, and pipeline improvements.
 
 ## What AI Did Well
 

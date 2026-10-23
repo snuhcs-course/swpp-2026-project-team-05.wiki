@@ -27,14 +27,15 @@ Testing plans and results are in the separate **Testing Documentation** page.
 | Rev.1.1 | 2026-10-09 | Aligned claims with the Iteration 1 code and requirements; separated design, testing, and status |
 | Rev.1.2 | 2026-10-09 | Clarified the NFR-02 timing target; made comparison-methodology research the first priority |
 | Rev.2.0 | 2026-10-21 | Replaced the Iteration 1 flow with the full-text Reader pipeline (v2): rubric-based comparison (A–G, I1), search fallbacks, OpenRouter model routing, shared PostgreSQL result cache, MVVM Android app, partial-result states. Moved testing to the Testing Documentation. Kept Iteration 1 as an appendix |
+| Rev.2.1 | 2026-10-23 | Updated the design to reflect the integrated login and analysis history, Reader evidence rules, API behavior, and current implementation status. |
 
-This revision describes code revision [`[92d9668](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/92d9668)`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/92d9668) (`main`, 2026-10-21).
+This revision describes code revision [`07586b0`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/07586b0f4a78ef08580379666e2abed60743c80d) (`main`, 2026-10-21).
 
 # 2. System Design
 
 ## 2.1. System Architecture
 
-FrameLESS is an Android app backed by a Django API deployed as a Vercel function in the Seoul region (`icn1`). The user submits a Korean news article URL. The server downloads the article, finds other articles about the same event, and returns the **extracted text** of the input article with sentence-level links to corresponding sentences in up to three related articles. Where a wording difference is verified, the link carries an A–G category from the team's comparison rubric. Source content that the verified comparison set does not cover can carry an I1 ★.
+FrameLESS is an Android app backed by a Django API deployed as a Vercel function in the Seoul region (`icn1`). A user signs in, submits a Korean news article URL, or reopens a recent analysis. The server downloads the article, finds other articles about the same event, and returns the **extracted text** of the input article with sentence-level links to corresponding sentences in up to three related articles. Where a wording difference is verified, the link carries an A–G category from the team's comparison rubric. Source content that the verified comparison set does not cover can carry an I1 ★.
 
 The system keeps a client-server structure. All model calls, search calls, and API keys stay on the server. A short-lived PostgreSQL cache (Supabase, Seoul) lets Vercel instances reuse a finished result for the same URL and settings.
 
@@ -56,6 +57,7 @@ flowchart LR
 | --- | --- | --- |
 | Android UI | URL import, loading, Reader screen, legacy comparison screen | `ui/FrameLESSApp.kt`, `ui/screens/*` |
 | Android state | Screen state, user actions, request lifecycle | `ui/viewmodel/AnalysisViewModel.kt`, `ui/state/AnalysisUiState.kt` |
+| Android account and history | Login state, account session, recent-analysis list and detail requests | `ui/viewmodel/AuthViewModel.kt`, `data/AuthRepository.kt`, `data/AnalysisHistory.kt` |
 | Android data | HTTP request, response parsing, offset validation | `data/AnalysisApi.kt`, `data/AnalysisModels.kt` |
 | Django API | Request validation, cache lookup, one analysis slot per process, error mapping, request ID | `server/views.py` |
 | Result cache | Store and reuse final API responses for a short time | `server/result_cache.py`, `server/models.py` |
@@ -67,7 +69,7 @@ flowchart LR
 | Rubric (I1–I5 cards) | Article-level information-difference analysis used by the legacy comparison screen | `v2/rubric_analysis.py` |
 | Model client | OpenRouter / Gemini JSON clients, schema requests, retries, metrics | `v2/model_client.py` |
 
-**Technologies.** Android: Kotlin, Jetpack Compose, Material 3, `ViewModel`, `HttpURLConnection`, `org.json`. Server: Python, Django 5.2, `trafilatura` and `lxml` (extraction), `jsonschema` (output validation), `psycopg` (PostgreSQL), `google-genai`. Models: `google/gemini-3.8-flash` for semantic judgments and `google/gemini-3.1-flash-lite` for metadata ranking, through OpenRouter. Direct Gemini is used only when OpenRouter is not configured. Models can be overridden by environment variables. CI: GitHub Actions runs Django tests with a coverage gate, Android JVM tests, lint, and an APK build on pull requests.
+**Technologies.** Android: Kotlin, Jetpack Compose, Material 3, `ViewModel`, `HttpURLConnection`, `org.json`. Server: Python, Django 5.2, `trafilatura` and `lxml` (extraction), `jsonschema` (output validation), `psycopg` (PostgreSQL), `google-genai`. Models: `google/gemini-3.8-flash` for semantic judgments and `google/gemini-3.1-flash-lite` for metadata ranking, through OpenRouter. Direct Gemini is used only when OpenRouter is not configured. Models can be overridden by environment variables. GitHub Actions is configured to run Django checks and tests with a coverage gate, Android JVM tests, lint, and an APK build on pull requests; the latest run completed the Django job but stopped during Android compilation (see Testing Documentation).
 
 `FRAMELESS_PIPELINE=v2` is the default. The Iteration 1 pipeline (`v1`) remains only to reproduce Iteration 1 locally. The server refuses `v1` in production, because its fetch path does not pin checked public IP addresses.
 
@@ -112,7 +114,7 @@ sequenceDiagram
 
 **Concurrency changes for latency.** Source analysis overlaps with candidate verification. Candidate bodies are prefetched, up to four verification calls run at once, and the three displayed articles are aligned concurrently.
 
-**Measured latency.** NFR-02 requires at least 8 of 10 prepared requests to reach a terminal state within 120 seconds. Single production requests recorded by the team during Iteration 2 took between about 119 and 245 seconds of server time (see the Testing Documentation for the runs and conditions). A ten-run measurement does not exist yet, so NFR-02 is **not shown to be met**. The cache only helps repeated requests for the same URL within its lifetime. It does not shorten the first analysis.
+**Measured latency.** NFR-02 requires at least 8 of 10 prepared requests to reach a terminal state within 120 seconds. Production requests recorded during Iteration 2 took about 119–245 seconds of server time (see the Testing Documentation for the runs and conditions). The team has not completed a ten-run measurement, so the requirement remains **unverified**; several observed requests exceeded 120 seconds. The cache only helps repeated requests for the same URL within its lifetime. It does not shorten the first analysis.
 
 ## 2.4. Comparison Method
 
@@ -157,17 +159,16 @@ Iteration 2 replaced the Iteration 1 claim-to-passage matching with a method bas
 
 ## 2.6. Data Models and API
 
-**Database model.** `CachedAnalysis` (`frameless_cached_analysis` table) is the first persistent model.
+**Persistent data.** The server uses a short-lived cache and account-based analysis history.
 
-| Field | Meaning |
+| Model | Purpose and stored data |
 | --- | --- |
-| `key` (PK) | SHA-256 of URL, `max_related`, a fingerprint of the server analysis code, model settings, and search settings |
-| `source_url` | Requested article URL |
-| `result` | Final API response (JSON) |
-| `execution_status` | `success` or `partial` |
-| `created_at`, `expires_at` | Expiry: 5 minutes for `success`, 1 minute for `partial`. Expired rows are deleted on write |
+| `CachedAnalysis` (`frameless_cached_analysis`) | Reuses a completed API response for a short time. Successful results expire after 5 minutes and partial results after 1 minute. The cached JSON includes extracted article text. |
+| `UserAccount` (`frameless_user_account`) | Stores the account name and password hash. |
+| `AuthSession` (`frameless_auth_session`) | Stores a SHA-256 digest of the opaque bearer token and its expiry; sessions expire after 30 days. |
+| `AnalysisRecord` (`frameless_analysis_record`) | Stores a signed-in user's latest usable result for each source URL, including the full response JSON, article title, status, and timestamps. The recent-history endpoint returns up to 50 records. |
 
-Only responses whose `comparison_status` is `available` or `no_matches` are stored. Any change to the analysis code or model settings produces a new key. If the database is not configured or fails, the analysis runs without the cache.
+The cache key includes the source URL, `max_related`, an analysis-code fingerprint, model settings, and search settings. Only `available` or `no_matches` comparison results are cached. If the database is not configured or fails, analysis can run without the cache. Account history is separate from this cache and does not currently have an automatic expiry or a user-facing deletion endpoint.
 
 **Response model (simplified).**
 
@@ -235,14 +236,18 @@ classDiagram
     Highlight --> Pair
 ```
 
-`pairs` holds every verified sentence pair. `highlights` groups only the pairs that have a verified A–G difference, by source sentence. Each I1 ★ carries the number of checked articles in its label (for example "이번 비교 기사 2건에서는 확인되지 않음"). All offsets in `reader` are zero-based, end-exclusive **UTF-16** offsets into the extracted `body` of the same article, so Android can use them directly. `source_analysis`, `comparison`, and `rubric` are kept for the legacy comparison screen, so the response is larger than the Reader needs. A Reader-only response could drop them later. An article `url` is the address the server downloaded; for NAVER search results this can be a NAVER-hosted page rather than the publisher's original, so the original-link criterion (FR-04) still needs checking. The Android models mirror this structure (`ReaderResult`, `ReaderArticle`, `ReaderPair`, `ReaderHighlight`, `ReaderI1Star`, `AnalysisStatus`).
+`pairs` holds every verified sentence pair. `highlights` groups only the pairs that have a verified A–G difference, by source sentence. Each I1 ★ carries the number of checked articles in its label (for example "이번 비교 기사 2건에서는 확인되지 않음"). A star is withheld unless at least two independent comparison articles were fully reviewed and a separate absence review succeeded. All offsets in `reader` are zero-based, end-exclusive **UTF-16** offsets into the extracted `body` of the same article, so Android can use them directly. `source_analysis`, `comparison`, and `rubric` are kept for the legacy comparison screen, so the response is larger than the Reader needs. A related-article link opens the page used for that comparison; depending on the search result, that page may be hosted by a portal rather than the publisher. The Android models mirror this structure (`ReaderResult`, `ReaderArticle`, `ReaderPair`, `ReaderHighlight`, `ReaderI1Star`, `AnalysisStatus`).
 
-**API.** Base URL `https://frameless-team05-api.vercel.app`. No authentication. JSON over HTTPS.
+**API.** Base URL `https://frameless-team05-api.vercel.app`. JSON over HTTPS. Demo accounts are provisioned by the team; the API has no public sign-up endpoint. Login returns a bearer token, which is required for account and analysis-history endpoints. `POST /api/analyze` accepts the signed-in session used by the app and saves usable results to that account's history. The endpoint itself remains callable without a session.
 
 | Endpoint | Request | Response |
 | --- | --- | --- |
 | `GET /api/health` | — | `status`, `analysis_ready`, `missing_configuration`. Checks configured keys only, not live dependencies |
-| `POST /api/analyze` | `{"url": string, "max_related": 1–3}` (default 3) | `200` with the response above, `X-Analysis-ID`, and `X-Analysis-Cache: HIT/MISS` when the cache is enabled |
+| `POST /api/analyze` | `{"url": string, "max_related": 1–3}` (default 3); optional bearer token | `200` with the response above, `X-Analysis-ID`, and `X-Analysis-Cache` / `X-Analysis-Record-ID` when available |
+| `POST /api/auth/login` | Username and password | Bearer token, expiry, and account summary |
+| `GET /api/auth/me` | Bearer token required | Current account summary |
+| `GET /api/analyses?limit=1–50` | Bearer token required | Recent analysis summaries for that account |
+| `GET /api/analyses/{record_id}` | Bearer token required | Saved result, only when owned by that account |
 
 | Status | Error codes | Meaning |
 | --- | --- | --- |
@@ -253,7 +258,7 @@ classDiagram
 
 ## 2.7. Android App
 
-The app was split from a single `MainActivity` into an MVVM structure. `AnalysisViewModel` owns the URL, validation, request, and selection state. `AnalysisUiState` has four states.
+The app uses MVVM. `AuthViewModel` manages sign-in, while `AnalysisViewModel` owns the URL, validation, request, recent-analysis, and selection state. The diagram below describes the analysis flow after sign-in.
 
 ```mermaid
 stateDiagram-v2
@@ -271,9 +276,10 @@ On `Success`, `FrameLESSApp` shows **ReaderScreen** when the response contains `
 
 | Screen | Content |
 | --- | --- |
-| Import | URL field, validation and server error messages |
+| Login | Username and password fields; invalid credentials show a concise message |
+| Import and Recent Analyses | URL field, validation and server error messages, and recent account history |
 | Loading | Step messages while the request runs (timer-based, not real pipeline progress) |
-| Reader | Extracted input article. Only sentences with a verified A–G difference are highlighted and tappable (pairs without a difference stay in `reader.pairs` and are not shown as targets). I1 ★ appears at the end of the source sentence and opens its evidence when tapped. Tapping a highlighted sentence opens a bottom sheet focused on the corresponding sentence in a related article, with the relation and A–G category names. The sheet can be expanded to read the full related article, and swiped to move between related articles. Original-article links. `ReaderStatusNotice` explains partial results by failed stage (search, candidate fetch, alignment, ★ review) |
+| Reader | Extracted input article. Only sentences with a verified A–G difference are highlighted and tappable (pairs without a difference stay in `reader.pairs` and are not shown as targets). I1 ★ appears at the end of the source sentence and opens its evidence when tapped. Tapping a highlighted sentence opens a bottom sheet focused on the corresponding sentence in a related article, with the relation and A–G category names. The sheet can be expanded to read the full related article, and swiped to move between related articles. Article-page links. `ReaderStatusNotice` explains partial results by failed stage (search, candidate fetch, alignment, ★ review) |
 | Comparison (legacy) | Issue groups, source evidence cards, I1–I5 rubric sections, and a "no result" screen |
 
 ## 2.8. Design Decisions and Neutrality
@@ -287,7 +293,7 @@ On `Success`, `FrameLESSApp` shows **ReaderScreen** when the response contains `
 | NAVER first, structured web search as fallback | Keeps working during NAVER outages. Only downloaded bodies count as evidence |
 | Two model tiers through OpenRouter | A stronger model for semantic judgments and a lighter model for metadata ranking. Adds a provider dependency |
 | Keep partial results visible | A search or review failure must not look like "no coverage". The UI is more complex |
-| Short-lived shared cache instead of a full history store | Removes repeated cost and delay for the same URL across serverless instances without designing retention for an archive. Does not speed up new URLs |
+| Short-lived shared cache plus account-based analysis history | The cache reuses recent work across serverless instances; account history lets a signed-in user reopen usable results. The cache does not speed up new URLs, and history currently has no automatic retention limit |
 | Keep one synchronous request | Simpler client and server. Long analyses approach the function limit and there is no real progress |
 
 Neutrality is defined by procedure and evaluated by measurement, not guaranteed by the model. FrameLESS does not judge truth, assign political leaning, or compute bias scores.
@@ -299,7 +305,7 @@ Neutrality is defined by procedure and evaluated by measurement, not guaranteed 
 | Alignment | Fixed relation set over the whole related body. Each pair must cite verifiable text | Wrong relations remain possible |
 | Expression (A–G) | Defined categories with judgment questions. Only verified pairs. Neutral reporting verbs excluded from A | Baseline choice and one-sided-term (F) criteria are still open in the rubric |
 | Absence (I1) | Two or more independent articles and a separate absence review. Rebuttal counts as coverage | Relative to the displayed set only |
-| Presentation | Categories and evidence only. No right/wrong labels, outlet scores, or political colors | Visual design of target and polarity is still open |
+| Presentation | Categories and cited passages only. No right/wrong labels, outlet scores, or political colors | Category explanations and evidence still need review with readers |
 
 ## 2.9. Security and Privacy
 
@@ -307,23 +313,25 @@ Neutrality is defined by procedure and evaluated by measurement, not guaranteed 
 * **SSRF.** The server rejects local names, IP literals, credentials, custom ports, and non-HTTP(S) URLs, including at redirects. It now resolves the host, requires every resolved address to be a public IP, and connects directly to the checked address. User article URLs do not use the system HTTP proxy. Redirects from the NAVER search API are blocked so the credentials are not forwarded.
 * **Cache contents.** The cache stores the final response, which includes extracted article text, for up to five minutes. It does not store prompts or model transcripts. The database is a Supabase project in Seoul with the Data API disabled.
 * **Logs.** Logs contain request IDs, stages, error codes, durations, call counts, and token usage. They do not contain article text, prompts, model responses, keys, or tracebacks.
-* **Open risk.** `/api/analyze` is public. The analysis slot protects one process only, and there is no shared rate limit or authentication.
+* Login uses opaque bearer sessions that expire after 30 days; only a token digest is stored. The analysis endpoint remains public, while account and history endpoints require a valid session.
+* **Open risk.** The analysis slot protects one process only, and there is no shared rate limit. The API can therefore receive anonymous analysis requests.
+* **Open risk.** Account history stores the full response, including extracted article text, without automatic expiry or a user-facing deletion endpoint.
 * **Open risk.** The `missing_configuration` error message lists server environment-variable names. Replace it with a user-facing message before wider release.
 
 # 3. Iteration 2 Status and Next Steps
 
-| Area | Status at `92d9668` |
+| Area | Status at `07586b0` |
 | --- | --- |
 | Comparison methodology | Rubric v0.2 adopted; A–G and I1 implemented in the Reader. Several rubric items remain proposals (see the rubric specification) |
 | Full-text Reader (server and Android) | Implemented |
 | Search fallbacks and candidate verification | Implemented |
 | Partial-result states | Implemented in API and UI |
 | Shared result cache | Implemented (PR #56, 2026-10-21) |
-| Android MVVM refactor and CI | Implemented |
-| Insufficient-coverage behavior (FR-02 / FR-05) | **Open**: a "no result" screen exists in the legacy screen. The team must decide whether a one-article Reader result is a limited comparison or insufficient coverage |
-| NFR-02 latency | **Not met in observed runs**; ten-run measurement pending |
+| Android MVVM app | Implemented; the latest Android CI job stopped during compilation, before tests, lint, or APK packaging completed |
+| I1 insufficient-coverage behavior (FR-04 / FR-07) | Implemented conservatively: fewer than two independent, fully reviewed articles withholds I1 stars; incomplete review is not treated as absence |
+| NFR-02 latency | **Unverified**; some observed requests exceeded 120 seconds, and the ten-run measurement remains pending |
 | NFR-04 / NFR-05 human evaluation | **Pending** |
-| Rate limiting / authentication | **Not implemented** |
+| Account login and analysis history | Implemented in the app and API. Analysis remains public; shared rate limiting and history retention controls remain open |
 | Share-sheet import, archive, recommendations | Not implemented |
 
 **Planned next.**
@@ -336,7 +344,12 @@ Neutrality is defined by procedure and evaluated by measurement, not guaranteed 
 
 # 4. Design Patterns
 
-To be documented in Iteration 5.
+| Pattern | Implementation | Purpose |
+| --- | --- | --- |
+| MVVM | `AuthViewModel` and `AnalysisViewModel` expose screen state to Compose UI | Keeps login, request, and selection state out of screen rendering code |
+| Repository | `AuthRepository` and `AnalysisRepository` sit between view models and API or local session storage | Gives the app one place to retrieve account and analysis data |
+| Pipeline orchestration | `analysis/v2/pipeline.py` coordinates retrieval, verification, alignment, and review stages | Keeps each analysis stage distinct and applies the partial-result policy in one place |
+| Response adapter | `reader_contract.py` and `v2_adapter.py` build the Reader response from analysis results | Separates internal analysis structures from the response shape consumed by Android |
 
 # Appendix. Iteration 1 Design (History)
 

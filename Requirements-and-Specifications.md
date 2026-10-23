@@ -16,12 +16,13 @@
 | --- | --- | --- |
 | 0.1 | October 6, 2026 | Added the initial project abstract and Iteration 1 prototype requirements. |
 | 0.2 | October 21, 2026 | Updated the document for the Iteration 2 integrated application: authentication and analysis history, Reader-based A–G expression comparison, I1 evidence/withhold behavior, updated UI flow, and measurable evidence-quality requirements. |
+| 0.3 | October 23, 2026 | Refined the Iteration 2 evidence conditions and specified which article page opens from a comparison result. |
 
 # 2. Project Abstract
 
 FrameLESS is an Android application for readers who want to inspect how multiple Korean news articles describe the same event. After signing in, a user can submit a public news article URL or reopen a previous analysis from their history. The system retrieves related coverage, verifies candidate articles against the input event, and presents the result in a source-linked Reader.
 
-Rather than deciding which article is true, false, or politically neutral, FrameLESS displays only comparison results with traceable evidence. The Reader can highlight A–G expression differences between matched passages and may display an I1 star for a specific source passage only when the required comparison evidence is available. Each displayed mark can be opened to inspect the relevant passage from another article, its explanation, and the original article link. When comparison evidence is incomplete, the system withholds the corresponding mark and tells the reader that an absent mark does not mean that no difference exists.
+Rather than deciding which article is true, false, or politically neutral, FrameLESS displays only comparison results with traceable evidence. The Reader can highlight A–G expression differences between matched passages and may display an I1 star for a specific source passage only when the required comparison evidence is available. Each displayed mark can be opened to inspect the relevant passage from another article, its explanation, and a link to the article page used as evidence. When comparison evidence is incomplete, the system withholds the corresponding mark and tells the reader that an absent mark does not mean that no difference exists.
 
 The service is article-first rather than a curator-selected news feed. Its goal is to help users move from one article they already encountered to a transparent, evidence-oriented comparison of related reporting.
 
@@ -63,7 +64,7 @@ The core experience is the Reader: A–G marks indicate supported expression dif
 
 ### FR-01. Sign in and access recent analyses
 
-**User story.** As a registered user, I want to sign in and view my recent analyses, so that I can continue reading from previous work on any session.
+**User story.** As a user with a team-provisioned account, I want to sign in and view my recent analyses, so that I can reopen my work from another signed-in session on the same account.
 
 **Acceptance criteria.**
 
@@ -95,7 +96,7 @@ The core experience is the Reader: A–G marks indicate supported expression dif
 
 **Acceptance criteria.**
 
-- **AC-01.** Given that the system has a verified I1 item, a valid source span, and one or more checked comparison articles, when the Reader opens, then the app displays a selectable star next to the relevant source passage.
+- **AC-01.** Given that the system has a verified I1 item, a valid source span, and at least two independent comparison articles that have been fully reviewed, when the separate absence review is complete, then the app displays a selectable star next to the relevant source passage.
 - **AC-02.** Given that the evidence required for an I1 mark is incomplete, when the Reader opens, then the app withholds the star and explains that an absent mark does not mean that no difference exists.
 
 ### FR-05. Inspect source-linked comparison evidence
@@ -104,9 +105,9 @@ The core experience is the Reader: A–G marks indicate supported expression dif
 
 **Acceptance criteria.**
 
-- **AC-01.** Given that I select an A–G mark, when the comparison sheet opens, then I can see the related article title, expression-difference category, relevant highlighted passage, and original article link.
+- **AC-01.** Given that I select an A–G mark, when the comparison sheet opens, then I can see the related article title, expression-difference category, relevant highlighted passage, and a link to the article page used for the comparison.
 - **AC-02.** Given that I select a displayed I1 star, when its detail sheet opens, then I can see the marked source content and the number of checked comparison articles.
-- **AC-03.** Given that I select a source link, when the action is completed, then the app opens the corresponding original article URL.
+- **AC-03.** Given that I select the related-article link, when the action is completed, then the app opens the article page used for that comparison.
 
 ### FR-06. Reopen a previous analysis
 
@@ -137,8 +138,8 @@ The core experience is the Reader: A–G marks indicate supported expression dif
 | NFR-03 | During **10 consecutive test runs**, the Android app shall complete without a crash. | Run prepared test cases on the emulator and Galaxy S23. |
 | NFR-04 | In a manually reviewed set of **five events**, at least **80%** of retrieved comparison candidates shall be judged by two team members to cover the same event as the input article. | Two reviewers independently label candidate articles and record the resulting precision. |
 | NFR-05 | **100%** of displayed A–G marks shall link to a valid source passage and a related comparison passage. | Inspect every displayed A–G mark in the five-event test set. |
-| NFR-06 | **100%** of displayed I1 stars shall contain a valid marked source span, non-empty source evidence, and a checked-comparison-article count of at least one. | Inspect each displayed I1 item in the test set. |
-| NFR-07 | **100%** of displayed comparison items shall provide an article title and an original-article link. | Inspect every displayed comparison item in the five-event test set. |
+| NFR-06 | **100%** of displayed I1 stars shall contain a valid marked source span, non-empty source evidence, and evidence from at least two independent, fully reviewed comparison articles. | Inspect each displayed I1 item and confirm the count and independence of the checked articles. |
+| NFR-07 | **100%** of displayed comparison items shall provide an article title and a link to the article page used for the comparison. | Inspect every displayed comparison item in the five-event test set. |
 | NFR-08 | The interface shall not label an outlet or claim as “correct,” “incorrect,” “true,” “false,” or politically biased. It shall present source-linked evidence and uncertainty states instead. | UI copy review before each release. |
 | NFR-09 | The production API shall use HTTPS. External news-retrieval and LLM credentials shall remain on the server rather than in the Android client. Authenticated analysis history shall be accessible only after account authentication. | Review deployed API URL, Android repository, and authenticated-session behavior. |
 | NFR-10 | The MVP shall run on the development Android emulator and the team’s Galaxy S23 test device. | Execute the end-to-end flow on both environments. |
@@ -194,7 +195,7 @@ flowchart TD
 | **2. Home and Recent Analyses** | Article URL field, **Compare** button, recent-analysis cards, and refresh action. | A valid URL starts analysis. Selecting a history card opens its saved Reader result. An invalid URL shows inline feedback. |
 | **3. Analysis Loading** | A clear progress message while FrameLESS searches related coverage and prepares Reader data. | The app proceeds to a Reader result, partial/withheld result, or retryable error. |
 | **4. Reader** | Input article title, original-source link, original article text, A–G highlights, optional I1 stars, and **New article** action. | Selecting a highlighted A–G passage or I1 star opens source-linked evidence. A withheld or absent mark is explained rather than interpreted as “no difference.” |
-| **5. Source-Linked Comparison Sheet** | Related article title, original-source link, evidence category, explanation, and highlighted passage from the related article. | Opening the original-source link launches the article URL. Dismissing the sheet returns to Reader. |
+| **5. Source-Linked Comparison Sheet** | Related article title, article-page link, evidence category, explanation, and highlighted passage from the related article. | Opening the link launches the page used for that comparison. Dismissing the sheet returns to Reader. |
 | **6. Partial, Withheld, or Retryable State** | A concise explanation of incomplete comparison evidence, withheld I1 marks, or request failure. | The user can return to Home or start another article. The app never treats unavailable evidence as proof that no difference exists. |
 
 ## Current Iteration 2 Screens
@@ -228,4 +229,4 @@ A source passage with a supported expression difference is highlighted and label
 
 
 **Figure 5. Source-Linked Comparison Sheet.**  
-After selecting an A–G mark, the reader can inspect the related article title, explanation category, highlighted passage, and original-source link.
+After selecting an A–G mark, the reader can inspect the related article title, explanation category, highlighted passage, and link to the article page used for the comparison.

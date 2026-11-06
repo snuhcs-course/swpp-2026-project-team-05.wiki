@@ -235,8 +235,31 @@ This was a short class-based evaluation with a small evaluator sample. It identi
 
 ### 5.4 Physical-Device Regression Test
 
-**Owner:** Lee Jinsol  
-**Status:** Pending final post-merge regression record
+
+**Test date:** 2026-11-03  
+**Device:** Physical Galaxy device  
+**Build:** HE release debug APK  
+**Network/server condition:** Wi-Fi connected; deployed backend reachable.
+
+### Method
+
+We installed the HE-release APK on a physical Galaxy device and recorded a continuous end-to-end walkthrough. The test covered the main user flow:
+
+Feed → Reader → expression-analysis toggle → highlighted expression → comparison sheet → original source → saved articles.
+
+### Results
+
+| Tested flow | Result | Evidence |
+| --- | --- | --- |
+| Browse topic-based feed and open an article | Pass | Demo video |
+| Read the full article and toggle expression analysis | Pass | Demo video |
+| Open a highlighted expression and inspect the comparison sheet | Pass | Demo video |
+| Navigate/close the comparison sheet and open the original source | Pass | Demo video |
+| Save an article and reopen it from Saved Articles | Pass | Demo video |
+
+**Result:** All HE demo flows completed successfully on the physical device. The APK was installable and connected to the deployed service during the walkthrough.
+
+**Scope note:** This regression run verifies the user-facing release flow on a physical device. Semantic correctness of AI-generated comparison results is evaluated separately in Section 5.2.
 
 
 

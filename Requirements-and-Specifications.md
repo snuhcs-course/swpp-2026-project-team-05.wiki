@@ -188,8 +188,19 @@ The current interface supports a reading journey. Users sign in, browse or searc
 The interface uses evidence-oriented language.
 
 - **A–G expression difference:** a supported difference in wording between matched passages. It is not a political-bias score or a statement that one article is correct.
+
+  | Code | Meaning | Android label |
+  | --- | --- | --- |
+  | A | A reporting verb that takes the same quotation with a different attitude (말했다 / 일축했다) | 보도 태도가 드러나는 표현 |
+  | B | A different noun for the same statement or issue (발언 / 망언) | 발언을 규정하는 표현 |
+  | C | A predicate that gives the same action different force or legitimacy (요청 / 촉구) | 행위를 규정하는 표현 |
+  | D | A degree word on the same figure or fact (늘었다 / 급증했다) | 정도를 강조하는 표현 |
+  | E | The reporter's evaluative word for the same object (하필, 졸속) | 평가·감정이 담긴 표현 |
+  | F | A name carrying a judgment for the same referent (피의자 / 범인) | 한쪽의 명명이 반영된 표현 |
+  | G | A different certainty stage in the reporter's predicate: assertion, inference, or hearsay (했다 / 전망이다 / 알려졌다) | 확신·범주화가 드러나는 표현 |
+
 - **I1 star:** deferred. It is not displayed in the current product.
-- **Withheld candidate:** a candidate that did not meet the rubric's conditions. It is not shown to users and does not mean that no reporting difference exists.
+- **Withheld candidate:** a candidate that is not the reporter's wording, does not state the same content as the other passage, differs only in numbers, dates, or the amount of information, or shows no real difference in attitude. It is not shown to users and does not mean that no reporting difference exists.
 - **Partial result:** the system presents only the verified portion of the available result and makes the limitation visible.
 
 ## Core User Flow

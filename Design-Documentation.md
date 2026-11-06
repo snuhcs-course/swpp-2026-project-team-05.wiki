@@ -144,7 +144,7 @@ The issue map (stage 3) is a review artifact and is not stored in the database. 
 | F Naming | The same referent under a name carrying a judgment: 피의자 / 범인 | Official names, proper nouns, quoted nicknames |
 | G Certainty and evidentiality | Three stages of the reporter's predicate: assertion or plan / inference / hearsay. Categorization (사실상, 풀이된다) is included. | Differences within one stage; 수 있다 describing how a system works |
 
-Withholding means a candidate is not displayed; it does not mean that no difference exists. Strength (1 or 2) stays in the source files and is not stored in the database.
+A candidate is withheld if it fails any condition above or falls under its code's exclusions. A withheld candidate is not stored or displayed; this does not mean that no difference exists. Strength (1 or 2) stays in the source files and is not stored in the database.
 
 **Known limits.**
 

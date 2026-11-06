@@ -1,4 +1,4 @@
-# FrameLESS Testing Documentation - Iteration 2
+# FrameLESS Testing Documentation - Iteration 2 Onwards
 
 **Updated:** 23 October 2026 (KST)
 
@@ -181,3 +181,63 @@ Walk through FR-01 to FR-07 using valid and invalid URLs, sign-in, recent-histor
 ### 4.2 Results
 
 Not run in Iteration 2; planned for Iteration 3.
+
+
+## 5. Iteration 3 Results and Evaluation
+
+This section records the additional testing and evaluation completed during Iteration 3.
+
+### 5.1 Automated and Integration Testing
+
+**Owner:** Kim Seungmin  
+**Status:** Pending final result record
+
+
+
+### 5.2 Human Evaluation of AI Comparison Results
+
+**Owner:** Doh Seoyeong  
+**Status:** Pending independent-review results
+
+
+### 5.3 Heuristic Evaluation
+
+#### Method
+
+We conducted an in-class heuristic evaluation of the Android application using the provided usability-heuristics sheet. Three completed evaluator sheets assessed the current APK against the ten standard usability heuristics. Evaluators inspected the main flow: browse the feed, open an article, toggle expression analysis, inspect a highlighted expression and its comparison sheet, open the original source, and use saved articles/source management.
+
+The severity scale was:
+
+- **0:** No usability problem
+- **1:** Cosmetic problem
+- **2:** Minor usability problem
+- **3:** Major usability problem
+- **4:** Usability catastrophe
+
+#### Results Summary
+
+No evaluator reported a major or catastrophic issue. We recorded **one minor issue** and **eight cosmetic issue instances** across the completed sheets. Evaluators generally found the app's system status, familiar icon usage, navigation controls, error-recovery messages, and overall visual simplicity understandable.
+
+| Priority | Heuristic | Finding | Severity | Planned follow-up |
+| --- | --- | --- | --- | --- |
+| P1 | Recognition rather than recall | A highlighted expression can open a long explanation, making it difficult to scan the key difference quickly. | Minor (2) | Shorten the first visible explanation and use progressive disclosure for supporting detail. |
+| P1 | Error prevention | If a user turns expression analysis off in one article, it can remain off when the user opens another article. This can hide the app's core comparison feature. | Cosmetic (1) | Review the default/toggle persistence behavior so expression analysis remains discoverable in each Reader session. |
+| P2 | Consistency and standards | Switching between expression-analysis and original-reading states can shift the article text position. The keyboard also does not always dismiss when tapping outside the input field. | Cosmetic (1) | Preserve reading position/layout across state changes and make outside-tap keyboard dismissal consistent. |
+| P2 | Help and documentation | The UI is generally understandable, but evaluators noted that no explicit feature guide exists. | Cosmetic (1) | Add concise in-context guidance where a user first encounters expression analysis and comparison. |
+| P3 | Error prevention / efficiency | Search results do not clearly distinguish "no article in this topic" from "no article for this keyword." One evaluator also suggested quicker access to frequently used Reader actions. | Cosmetic (1) | Improve no-result guidance and review whether a lightweight Reader shortcut is useful. |
+| P3 | Visual identity | One evaluator suggested adding a restrained product color while keeping the current minimal layout. | Informational | Consider during later UI polish; this is not a release blocker. |
+
+#### Interpretation and Limitations
+
+The central usability risk was **discoverability and readability of the comparison feature**, rather than failure of basic navigation. We therefore prioritize making expression analysis visible, reducing the first level of explanatory text, and preserving the Reader's visual position when display modes change.
+
+This was a short class-based evaluation with a small evaluator sample. It identifies UI issues and improvement priorities; it does not evaluate the factual validity or rubric accuracy of AI-generated comparisons. Those results are reported separately in Section 5.2. The submitted HE workbook retains the evaluator-level comments and severity ratings.
+
+### 5.4 Physical-Device Regression Test
+
+**Owner:** Lee Jinsol  
+**Status:** Pending final post-merge regression record
+
+
+
+

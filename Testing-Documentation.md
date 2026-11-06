@@ -230,12 +230,12 @@ release smoke and the human evaluation.
 
 #### Automated Results
 
-The GitHub Actions release-candidate run passed all required jobs.
+The final main-integration pull request passed all required GitHub Actions jobs.
 
 | Area | Test boundary | Result |
 | --- | --- | ---: |
 | Django | API, persistence, validation, search, analysis adapters, and failure handling | 381 passed |
-| Web | API requests, search state, saved articles, and page behavior | 25 passed |
+| Web | API requests, search state, saved articles, and page behavior | 27 passed |
 | Android JVM | parsing, repositories, ViewModels, Reader state, and pure UI logic | 84 passed |
 | Web static checks | lint and production build | Passed |
 | Android static checks | lint and debug APK build | Passed with 0 lint errors |
@@ -251,14 +251,14 @@ The enforced coverage measurements also passed:
 | Android presentation state | 97.0% | at least 85% |
 | Android ViewModel | 83.3% | at least 60% |
 
-Evidence: [GitHub Actions Verify run 42027115443](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/42027115443).
+Evidence: [PR #87](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/87) and [GitHub Actions Verify run 42159845335](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/42159845335).
 
-After the release-candidate smoke, the final demo branch received small search
-and HE follow-up changes. We reran the same deterministic checks on that branch:
-381 Django tests, 27 Web tests, and 84 Android JVM tests passed, along with the
-Web lint/build, Android lint/build, and all enforced coverage gates. The later
+The earlier release-candidate run that produced the APK used for the six-article
+smoke also passed its required jobs: 381 Django tests, 25 Web tests, and 84
+Android JVM tests. The final integration added small search and HE follow-up
+changes, which account for the two additional Web tests above. Those later
 changes did not rerun the live six-article smoke, so the integration result below
-remains tied to the November 5 candidate.
+remains tied to the November 5 candidate and its [Verify run 42027115443](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/42027115443).
 
 #### Six-Article Release Smoke
 

@@ -30,19 +30,17 @@ Full contribution record: [`docs/ai-collaboration/iteration-3/seungmin.md`](http
 
 ### From URL analysis to an article-first news app
 
-**Consolidated prompt from the actual sequence** (Korean):
+**Consolidated prompt from the actual sequence** (Korean; conversational tone preserved):
 
 ```text
-팀 회의 결과에 따라 FrameLESS를 URL 입력형 분석 도구에서 기사 중심
-뉴스 앱으로 전환하려고 한다. 사용자는 정치·사회 기사의 전문을
-일반 뉴스 앱처럼 읽고, 해당 기사에 미리 저장된 분석을 추가 레이어로
-확인해야 한다.
+팀 회의 결과 앱 방향이 좀 바뀌었어. 이제는 URL을 직접 넣는 도구보다 여러
+언론사의 기사를 뉴스 앱처럼 보고, 선택한 기사에 미리 분석된 결과가 같이
+보이는 방식으로 가려고 해.
 
-이번 이터레이션에서는 자동 수집·개인화·분석 엔진 고도화를 제외하고,
-인증된 사용자, 기사/언론사, 저장된 finding·교차 기사 근거, 피드·Reader에
-필요한 핵심 도메인과 API 경계를 먼저 설계해줘. 기존 URL 분석은 남겨두지만
-기본 UI에서는 제외한다. 향후 확장성은 유지하되 현재 사용하지 않는
-추상화와 테이블을 미리 추가하지는 마.
+일단 이번에는 자동 수집·개인화까지 다 하지 말고, 인증된 사용자,
+기사·언론사, 저장된 finding과 다른 기사 근거, 피드·Reader에 필요한 핵심
+구조부터 정리해봐. URL 분석은 남겨두되 기본 UI에서만 빼자. 확장성은
+있어야 하지만 괜히 지금 안 쓰는 테이블까지 만들지는 말고 적당히 robust하게 가자.
 ```
 
 **AI-assisted output:** Codex drafted the product, UI, feature, and testing specifications and implemented the resulting authenticated news domain across Django, Android, and Web. The result included article/publisher storage, stored findings and cross-article comparisons, a normal news feed and Reader, saved articles, followed publishers, and server-side search.
@@ -51,27 +49,29 @@ Full contribution record: [`docs/ai-collaboration/iteration-3/seungmin.md`](http
 
 ### Plan → reviewed specification → implementation
 
-**Consolidated plan/spec/implementation prompt sequence** (Korean):
+**Consolidated plan/spec/implementation prompt sequence** (Korean; conversational tone preserved):
 
 ```text
-글로벌 기사 검색을 추가하려고 한다. 아직 스펙이나 코드를 작성하지 말고,
-먼저 검색 주체, feed-visible corpus, 일치 필드·정렬, excerpt, filter,
-pagination/cursor, Android·Web 상태 관리와 장기 확장 경로를 비교해줘.
-클라이언트에 로드된 기사나 임의의 최근 기간으로 검색 범위를 제한하지 말고,
-현재 규모에 불필요한 semantic search·외부 검색 인프라를 도입하지는 마.
+일단 다음 기능은 기사 검색으로 하자. 근데 바로 스펙이나 코드부터 쓰지 말고
+계획부터 세워보자. DB에서 실제로 보여주는 기사는 다 검색해야 할 것 같은데,
+프론트에 지금 로드된 것만 필터링하면 안 되는 거 맞지?
+
+백엔드·클라이언트 역할, 제목·언론사·본문 일치, 정렬, excerpt, filter,
+pagination과 Android·Web 상태를 어떻게 할지 정리해봐. 나중 확장 경로는 보되
+지금부터 semantic search나 별도 검색 서비스까지 넣지는 말고.
 ```
 
 ```text
-검색은 백엔드가 전체 feed-visible corpus를 담당하고, 클라이언트는 현재 로드된
-페이지와 무관하게 결과를 요청하는 구조로 하자. 설계를 다시 점검한 뒤
-product·UI·test specification을 작성해줘. precondition, postcondition, 오류·경계
-케이스, non-goal, 검증 방법을 포함하고 아직 구현은 시작하지 마.
+오케이. 그럼 백엔드가 전체 feed-visible corpus를 담당하는 구조로 가자.
+query 정규화, 일치 우선순위, 숨김/comparison-only 기사 제외, cursor 무결성,
+검색 종료 후 기존 피드 복원까지 빠진 게 없는지 한 번 더 보고, 괜찮으면
+product·UI·test 스펙을 작성해줘. 아직 구현은 하지 말고 스펙까지만 가자.
 ```
 
 ```text
-검토한 스펙을 기준으로 Django API, Android, Web, 테스트와 문서를 함께
-구현해줘. 테스트 oracle은 현재 구현이 아니라 스펙에서 가져오고, 충돌이
-발견되면 임의로 코드에 맞추지 말고 먼저 보고해줘.
+오케이, 스펙은 이 정도면 괜찮은 것 같아. 이제 Django API, Android, Web,
+테스트와 문서까지 함께 구현하자. 테스트는 지금 코드에 맞추지 말고
+방금 검토한 스펙을 기준으로 하고, 스펙과 충돌하는 게 나오면 먼저 알려줘.
 ```
 
 **AI-assisted output:** Codex kept the first response at the planning level, separated backend and client responsibilities, and identified scaling and pagination decisions. After Seungmin approved the plan, it wrote the search specification ([`e8b2f90`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/e8b2f90)); only after a second review did it implement the Django query and Android/Web clients with tests ([`efa9c90`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/efa9c90)). The same plan/spec/implementation order was then recorded in the repository guidance and test-specification workflow ([`481dd5b`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/481dd5b)).
@@ -80,20 +80,21 @@ product·UI·test specification을 작성해줘. precondition, postcondition, �
 
 ### Reader and search correction loop
 
-**Consolidated correction prompts from the actual sequence** (Korean):
+**Consolidated correction prompts from the actual sequence** (Korean; conversational tone preserved):
 
 ```text
-현재 Android Reader의 multi-anchor sheet는 중간 높이에서 흔들리고 기사 읽기를
-방해한다. 분석 표현 선택 → compact preview → 명시적인 전체 비교 action의
-2단계 흐름으로 재설계해줘. 비교 근거가 없으면 preview에서 완결하고,
-전체 화면을 닫으면 preview까지 해제하되 기사 스크롤 위치는 유지해야 한다.
+지금 Reader 하단 시트가 중간 높이 근처에서 워블하고, 문장 하나 눌렀다고
+바로 큰 화면이 뜨는 것도 정신사나워. 문장을 누르면 작은 preview가 먼저 뜨고,
+거기서 더 보기를 눌렀을 때만 전체 비교 화면이 열리는 2단계로 가보자.
+비교 기사가 없으면 preview에서 끝나고, 전체 화면을 닫으면 preview도 다시
+뜨지 않게 하되 기사 스크롤 위치는 유지해줘.
 ```
 
 ```text
-Web 검색에서 한국어 IME 조합 중인 문자가 즉시 제출되어 입력이 분리된다.
-입력은 local state로 관리하고 composition 종료 후 최종 검색어만 debounce하며,
-키 입력마다 URL을 수정하지 않도록 수정해줘. 원인 설명과 한국어 IME 회귀
-테스트를 함께 추가해줘.
+검색을 해보니 한글이 조합되기도 전에 요청이 나가서 글자가 따로 쳐져.
+키를 누를 때마다 URL이 바뀌는 것도 굳이 필요한지 모르겠어. 입력값, 실제 검색어,
+URL 상태를 분리하고, composition이 끝난 최종 검색어만 debounce하자.
+본질적인 원인을 고친 뒤 한국어 IME 회귀 테스트도 넣어줘.
 ```
 
 **AI-assisted output:** Codex replaced the multi-anchor Android sheet with a compact finding preview followed by explicit full comparison detail, added a single proposition-level overview above publisher pages, and added synchronized comparison navigation. For Web search it moved input to local state, respected Korean IME composition, and debounced only the completed query. Later search changes separated ordinary section navigation from search-only `All / Politics / Society` filters.
@@ -102,16 +103,18 @@ Web 검색에서 한국어 IME 조합 중인 문자가 즉시 제출되어 입�
 
 ### Specification-driven build and six-story release smoke
 
-**Consolidated release/evidence prompt from the actual sequence:**
+**Consolidated release/evidence prompt from the actual sequence** (conversational tone preserved):
 
 ```text
-이번 릴리스에서 HE 후속 UI 수정, 최종 main test/lint/build/APK, 대표
-6기사 production API + 설치된 Reader smoke, demo branch/README/녹화 준비를 담당한다.
+이번에 내가 마무리할 범위는 HE UI 수정, 최종 main test/lint/build·APK,
+대표 6기사 smoke, demo branch·README·녹화 준비야. 그냥 '테스트 많이 했다'로
+쓰지 말고 success criteria를 실행 전에 먼저 고정하자.
 
-수업 공지에 따라 success criteria를 실행 전에 고정하고, 각 결과에 commit,
-CI run, environment, APK hash와 limitation을 남겨줘. deterministic CI, integration smoke,
-HE usability, AI semantic quality evaluation을 분리하고, 실패 후 기준을 낮추지 마.
-데모 영상은 내가 녹화할 테니 촬영 흐름만 제안하고 영상을 test oracle로 대체하지 마.
+6개 기사를 왜 골랐는지, 뭐를 보는지, 뭐가 pass/fail인지 먼저 쓰고 시작해.
+실패하면 기준을 낮추지 말고 원인을 고친 뒤 다시 돌리자. CI, API/Reader smoke,
+HE 사용성, AI 분석 품질 평가는 서로 증명하는 게 다르니까 나눠서 기록하고,
+commit·CI run·APK hash·environment·limitation까지 남겨줘. 영상은 내가 찍을 테니
+촬영 흐름만 정리하고 영상을 test oracle로 대체하지는 말고.
 ```
 
 **AI-assisted output:** Codex drafted and froze the six-story smoke specification before execution, added a read-only API projection script, ran the deterministic suites, prepared the APK/demo branch, and recorded exact commits and limitations. The November 5 candidate passed Django 381, Web 25, Android JVM 84, API smoke 6/6, and installed Reader smoke 6/6. The November 6 deterministic rerun passed Django 381, Web 27, Android JVM 84, lint/build, and all enforced coverage gates; the live six-story smoke was not rerun and was not represented as if it had been.

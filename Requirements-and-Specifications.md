@@ -95,8 +95,6 @@ The stories chosen for the user acceptance test are frozen in `specs/testing/acc
 
 ### FR-04. Handle I1 evidence and withheld marks carefully
 
-*Deferred. I1 stars are not in the current product, and the criteria below are not implemented in the current Reader.*
-
 **User story.** As a news reader, I want FrameLESS to make its evidence limits visible, so that I do not mistake an unverified absence for a conclusion.
 
 **Acceptance criteria.**
@@ -117,8 +115,6 @@ The stories chosen for the user acceptance test are frozen in `specs/testing/acc
 - **AC-03.** Given that I select the related-article link, when the action is completed, then the app opens the article page used for that comparison.
 
 ### FR-06. Reopen a previous analysis
-
-*Removed from the app's main flow in Iteration 3. FR-10 covers returning to an article.*
 
 **User story.** As a returning reader, I want to reopen a recent analysis, so that I can revisit its Reader result without entering the article URL again.
 

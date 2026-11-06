@@ -88,7 +88,7 @@ The stories chosen for the user acceptance test are frozen in `specs/testing/acc
 
 **Acceptance criteria.**
 
-- **AC-01.** Given that the analysis returns a supported A–G expression difference, when the Reader opens, then the relevant source passage is highlighted and shows its A–G mark.
+- **AC-01.** Given that the analysis returns a supported A–G expression difference, when the Reader opens, then the relevant source passage is highlighted. Selecting it shows a natural-language label for its A–G category.
 - **AC-02.** Given that no supported A–G difference is available for an article, when the Reader opens, then the app clearly states that no A–G difference is displayed for that analysis.
 - **AC-03.** Given that the user is reading a result, when they select **Open original article**, then the app opens the article’s original URL.
 - **AC-04.** Given an article whose analysis is ready, when I scroll it and turn markers off and on in Android or select a marker in Web, then the complete stored article stays readable, and the analysis presentation does not replace or corrupt its text.
@@ -241,37 +241,75 @@ flowchart TD
 
 ## Current Iteration 3 Screens
 
-*TODO(team): add current screenshots of the Feed, Search, Reader, Comparison, and Saved Articles.*
+<img width="300" height="650" alt="Login" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/iteration-3/01-login.jpg" />
+
+**Figure 1. Login.**  
+A user signs in with an email or username and a password, or opens registration.
+
+<img width="300" height="650" alt="News Feed" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/iteration-3/02-feed.jpg" />
+
+**Figure 2. News Feed.**  
+The default screen lists articles by category, with the publisher, time, and headline of each article.
+
+<img width="300" height="650" alt="Feed Scope" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/iteration-3/03-feed-scope.jpg" />
+
+**Figure 3. Feed Scope.**  
+The reader chooses between articles from all publishers and articles from followed publishers.
+
+<img width="300" height="650" alt="Manage Followed Publishers" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/iteration-3/04-manage-publishers.jpg" />
+
+**Figure 4. Manage Followed Publishers.**  
+The reader selects which publishers to follow. The selection changes the Following feed and does not change article analysis.
+
+<img width="300" height="650" alt="Reader with Expression Analysis" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/iteration-3/05-reader.jpg" />
+
+**Figure 5. Reader with Expression Analysis.**  
+A stored article with an analyzed expression highlighted and underlined. A toggle turns expression analysis on and off.
+
+<img width="300" height="650" alt="Expression Preview" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/iteration-3/06-finding-preview.jpg" />
+
+**Figure 6. Expression Preview.**  
+Selecting a highlighted expression opens a preview with its label and explanation, and an action to compare other articles.
+
+<img width="300" height="650" alt="Comparison with Other Articles" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/iteration-3/07-comparison-sheet.jpg" />
+
+**Figure 7. Comparison with Other Articles.**  
+The sheet shows an overview and the corresponding passage highlighted in another article. The reader can move between articles and open the original.
+
+<img width="300" height="650" alt="Saved Articles" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/iteration-3/08-saved-articles.jpg" />
+
+**Figure 8. Saved Articles.**  
+Articles the reader saved are listed in recent-save order.
 
 ## Iteration 2 Screens (History)
 
 <img width="383" height="593" alt="스크린샷 2026-10-21 오후 4 11 21" src="https://github.com/user-attachments/assets/0c92b801-4690-4e2e-a233-5c2eaa43622f" />
 
-**Figure 1. Login.**  
+**Figure 9. Login.**  
 A registered user signs in before accessing article comparison and their recent analysis history.
 
 <img width="365" height="599" alt="스크린샷 2026-10-21 오후 4 11 29" src="https://github.com/user-attachments/assets/8da37409-dcd5-48cb-b9f6-57aa13273192" />
 
 
-**Figure 2. Home and Recent Analyses.**  
+**Figure 10. Home and Recent Analyses.**  
 The user can paste a public Korean news article URL to begin comparison or reopen a previous result from the recent-analysis list.
 
 
 <img width="377" height="593" alt="스크린샷 2026-10-21 오후 4 11 39" src="https://github.com/user-attachments/assets/3e9d90b1-608d-45d7-9dcc-b45440d41858" />
 
 
-**Figure 3. Reader — Withheld I1 Mark.**  
+**Figure 11. Reader — Withheld I1 Mark.**  
 When the required evidence is insufficient, FrameLESS withholds the I1 star and explicitly explains that an absent mark does not mean that no difference exists.
 
 
 <img width="385" height="595" alt="스크린샷 2026-10-21 오후 4 11 47" src="https://github.com/user-attachments/assets/ecc2473b-ec17-45ce-a934-f6fec140b0c0" />
 
 
-**Figure 4. Reader — A–G Expression Difference.**  
+**Figure 12. Reader — A–G Expression Difference.**  
 A source passage with a supported expression difference is highlighted and labeled with its A–G mark. The reader can select the mark to inspect the related article.
 
 <img width="389" height="596" alt="스크린샷 2026-10-21 오후 4 11 56" src="https://github.com/user-attachments/assets/5b862b4b-d690-4bf6-aca6-698dee2090c6" />
 
 
-**Figure 5. Source-Linked Comparison Sheet.**  
+**Figure 13. Source-Linked Comparison Sheet.**  
 After selecting an A–G mark, the reader can inspect the related article title, explanation category, highlighted passage, and link to the article page used for the comparison.

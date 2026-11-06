@@ -24,15 +24,67 @@ This page records representative AI-assisted work during Iteration 3. It is not 
 
 ---
 
-## Kim Seungmin — [AI tool/model]
+## Kim Seungmin — Codex (model/version not reliably recorded)
 
-### Android UI, build, and smoke testing
+Full contribution record: [`docs/ai-collaboration/iteration-3/seungmin.md`](https://github.com/snuhcs-course/swpp-2026-project-team-05/blob/docs/ai-report-seungmin/docs/ai-collaboration/iteration-3/seungmin.md)
 
-**Prompt summary:** [Briefly describe the AI-assisted UI implementation, debugging, test/build, or APK-release task.]
+### From URL analysis to an article-first news app
 
-**AI-assisted output:** [What the AI produced or suggested.]
+**Prompt excerpts** (Korean; spacing normalized):
 
-**Human review and decision:** [How Seungmin tested, edited, accepted, or rejected the result. Include the final build/test or six-article smoke-test evidence if applicable.]
+```text
+우리 회의 결과 앱의 방향성이 바뀌었는데, 약간 뉴스 앱처럼 가기로 했어.
+우리가 정한 여러 언론사들의 뉴스를 볼 수 있게 하고, 미리 분석을 뒤에서
+돌려 놓는 거야. 사용자가 링크를 입력하게 하는 게 아니고. 이해돼?
+```
+
+```text
+언론사 분석을 하는 AI 엔진까지 지금 깎을 필요는 없어. UI가 우선이야.
+정치랑 사회만 해. 기사 본문은 전부 보여주고, URL 분석은 기능 자체는
+남겨두되 UI에서만 없애자. 일단 분석이 끝난 기사라고 가정하고 그걸
+어떻게 저장하고 보여줄지, 디비 구조를 자세히 고민해보자.
+```
+
+**AI-assisted output:** Codex drafted the product, UI, feature, and testing specifications and implemented the resulting authenticated news domain across Django, Android, and Web. The result included article/publisher storage, stored findings and cross-article comparisons, a normal news feed and Reader, saved articles, followed publishers, and server-side search.
+
+**Human review and decision:** Seungmin kept the article, not a topic cluster, as the primary user-facing object. He repeatedly asked what each proposed table supported in the current product, removed a run-centric schema that was not yet needed, kept URL analysis only as a non-primary path, and deferred personalization and automatic ingestion. The accepted baseline is represented by commits [`0ddaa20`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/0ddaa20), [`04a3937`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/04a3937), [`9a38587`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/9a38587), and [`a5c58f9`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/a5c58f9).
+
+### Reader and search correction loop
+
+**Prompt excerpts** (Korean; spacing normalized):
+
+```text
+문장을 누르면 그 옆에 작은 미리보기가 뜨고, 그걸 누르면 전체 화면이 뜨는
+2단계 방식이 좋을 것 같아. 읽다가 바로 다른 화면으로 가면 정신이 산만하니까,
+이걸 고려해서 최선의 방식을 생각해봐.
+```
+
+```text
+검색 기능 피드백: 왜 입력할 때 한글이 다 떨어져서 쳐지지? 그리고 상단
+URL도 실시간으로 바뀌는데 별로야. 굳이 URL이 바뀌는 방식이어야 하나?
+```
+
+**AI-assisted output:** Codex replaced the multi-anchor Android sheet with a compact finding preview followed by explicit full comparison detail, added a single proposition-level overview above publisher pages, and added synchronized comparison navigation. For Web search it moved input to local state, respected Korean IME composition, and debounced only the completed query. Later search changes separated ordinary section navigation from search-only `All / Politics / Society` filters.
+
+**Human review and decision:** These changes were driven by repeated use on the connected phone and deployed Web app. Seungmin rejected full detail for findings without comparison evidence, the return of a stale preview after closing detail, repeated broad explanations on every publisher page, gesture-instruction clutter, URL updates while typing, and result-count badges that changed tab width or hid Society. Evidence includes [`93416e9`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/93416e9), PR [#77](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/77), [`74f1d47`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/74f1d47), and [`c038d60`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/c038d60).
+
+### Specification-driven build and six-story release smoke
+
+**Prompt/context excerpt:**
+
+```text
+- HE 기반 UI 수정 2~3개
+- 최종 main build/test/APK, 6기사 smoke test
+- iteration-3-demo branch + README + demo video
+
+수업 공지는 key functionality의 success criteria를 명확히 정의하고 accuracy,
+success rate, latency 같은 근거를 수집하라고 한다. 영상은 내가 찍을 테니
+촬영 플로우를 정리하고, 나머지는 우리에게 필요한 필수적인 것만 체계적으로 해줘.
+```
+
+**AI-assisted output:** Codex drafted and froze the six-story smoke specification before execution, added a read-only API projection script, ran the deterministic suites, prepared the APK/demo branch, and recorded exact commits and limitations. The November 5 candidate passed Django 381, Web 25, Android JVM 84, API smoke 6/6, and installed Reader smoke 6/6. The November 6 deterministic rerun passed Django 381, Web 27, Android JVM 84, lint/build, and all enforced coverage gates; the live six-story smoke was not rerun and was not represented as if it had been.
+
+**Human review and decision:** Seungmin approved the fixed cases and observable criteria before the run, checked the evolving Android experience, and recorded the demo. He required the report to distinguish automated implementation checks, six-story integration smoke, HE usability findings, and human semantic evaluation. A clean environment subsequently exposed an undeclared direct `httpx` dependency; the dependency was fixed rather than weakening or skipping the 12 failing tests. Evidence: [`ff16cd1`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/ff16cd1), [`409074e`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/409074e), and PR [#87](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/87).
 
 ---
 

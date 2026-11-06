@@ -13,7 +13,7 @@
 | 1.2 | 2026-10-23 | Mapped the functional acceptance criteria to the evidence recorded for Iteration 2. |
 | 1.3 | 2026-10-23 | Clarified follow-up work for Iteration 3 and streamlined evidence-status notes. |
 | 1.4 | 2026-10-23 | Removed speculative plans beyond Iteration 3. |
-| 2.0 | 2026-11-06 | Added Iteration 3 testing and evaluation evidence: automated/integration testing, human evaluation of AI comparison results, in-class heuristic evaluation, and physical-device regression testing. |
+| 1.5 | 2026-11-06 | Added Iteration 3 testing and evaluation evidence: automated/integration testing, human evaluation of AI comparison results, in-class heuristic evaluation, and physical-device regression testing. |
 
 FrameLESS helps readers compare how articles about the same event are expressed. This document records cumulative testing evidence across Iterations 2 and 3.
 

@@ -2,7 +2,7 @@
 
 **Updated:** 6 November 2026 (KST)
 
-**Latest CI revision reviewed:** [07586b0](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/07586b0f4a78ef08580379666e2abed60743c80d)
+**Latest CI revision reviewed:** [d8df691](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/d8df6918d05931810e2120c7fa7b47eba97db22d) ([Verify run 42159845335](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/42159845335))
 
 ## Document Revision History
 
@@ -23,14 +23,27 @@ Automated tests verify software behavior and failure handling. The separate huma
 
 ## 1. Test Responsibility and Schedule
 
-| When | Responsible role | Action |
+| Component or test boundary | Primary owner | Responsibility |
 | --- | --- | --- |
-| Each feature pull request | Contributor | Add or update regression tests and run focused checks. |
-| Pull-request review | Reviewer | Check that assertions reflect intended behavior and review the CI result. |
-| Before iteration close | Release integrator | Record the final revision, full-workflow result, and remaining gaps. |
-| Demo walkthrough | App and backend owners | Record the app/backend revisions, date, observed behavior, and limitations. |
+| Backend, API, database, and backend automated tests | Kim Seungmin | Maintain server behavior, persistence, API-contract, and failure-handling tests. |
+| Web frontend and Web automated tests | Kim Seungmin | Maintain Web behavior tests, lint, and production-build checks. |
+| Android data/state tests and client integration | Kim Seungmin | Maintain parsing, repository, ViewModel, state, and integration tests. |
+| Android UI and physical-device regression | Lee Jinsol | Maintain the Android interaction flow and verify it on a physical device. |
+| AI analysis pipeline and A-G rubric | Heo Junseo | Maintain the analysis logic, rubric, and reviewed analysis fixtures. |
+| Human evaluation of AI comparisons | Doh Seoyoung | Maintain the human-review procedure, labels, results, and limitations. |
+| CI, coverage, release smoke, and acceptance-test record | Kim Seungmin | Maintain shared verification workflows and release evidence. |
+
+| When | Responsible member or role | Action |
+| --- | --- | --- |
+| Each feature pull request | Feature contributor and component owner | Add or update regression tests and run focused checks. |
+| Pull-request review | Designated reviewer | Check that assertions reflect intended behavior and review the CI result. |
+| Before iteration close | Kim Seungmin | Record the final revision, full-workflow result, and remaining gaps. |
+| AI evaluation | Heo Junseo and Doh Seoyoung | Record the tested analysis version, human judgments, results, and limitations. |
+| Physical-device walkthrough | Lee Jinsol and Kim Seungmin | Record the app/API revisions, date, observed behavior, and limitations. |
 
 Test cases are retained when they protect a requirement, API contract, failure mode, or fixed regression. Cases at different boundaries are kept when they protect distinct behavior. Coverage reports which production lines ran; it does not measure test quality.
+
+The contributor who changes a feature updates its regression tests in the same pull request. All required **Verify** jobs must pass before merge; the component owner is responsible for keeping the corresponding suite and evidence current.
 
 ## 2. Unit and Integration Testing - Iteration 2
 
@@ -177,15 +190,25 @@ Use five source-backed events. For each, preserve the input article, retrieved c
 
 Not run in Iteration 2. The source-backed human evaluation is planned for Iteration 3; no semantic-accuracy result is claimed here.
 
+### 3.3 Iteration 3 Scope Record
+
+The repository now contains 30 human-reviewed source fixtures in [`server/fixtures/gold_v5/`](https://github.com/snuhcs-course/swpp-2026-project-team-05/tree/main/server/fixtures/gold_v5). Section 5.2 reports a pilot human review of 22 phrase pairs sampled from five of those events, rather than a full thresholded evaluation of all 30 fixtures. Because no pass threshold was committed before that review, its 77% agreement value is descriptive and is not presented as a formal pass result. The original two-reviewer plan was not completed; one reviewer performed the pilot, and exact provider model ID, prompt version, decoding settings, and generation command were not preserved with the review.
+
 ## 4. Acceptance Testing - Iteration 3 Plan
 
-### 4.1 Plan
+### 4.1 Original Plan Recorded in Iteration 2
 
 Walk through FR-01 to FR-07 using valid and invalid URLs, sign-in, recent-history reopening, A–G and I1 evidence sheets, partial responses, and retryable failures. Record expected and observed outcomes, device, build/API revisions, and defects.
 
-### 4.2 Results
+### 4.2 Frozen Iteration 3 Plan
 
-Not run in Iteration 2; planned for Iteration 3.
+The product direction changed from a URL-first analysis flow to a reviewed news feed during Iteration 3. The current acceptance plan preserves the original intent—authentication, article reading, grounded comparison, recovery, and saved state—while testing the implemented product flow.
+
+The six frozen user stories and their concrete acceptance criteria and procedures are versioned in [`specs/testing/acceptance-v1.spec.md`](https://github.com/snuhcs-course/swpp-2026-project-team-05/blob/main/specs/testing/acceptance-v1.spec.md). They cover account-session restoration, feed browsing, global search, article reading with optional analysis, grounded cross-publisher comparison, and per-account saved-article synchronization. Existing stories and criteria will not be removed or weakened after the Iteration 3 submission.
+
+### 4.3 Results
+
+Not run in Iteration 2. Per the course schedule, results for these frozen acceptance stories are due in Iteration 4.
 
 
 ## 5. Iteration 3 Results and Evaluation
@@ -250,6 +273,16 @@ The enforced coverage measurements also passed:
 | Android data layer | 83.0% | at least 80% |
 | Android presentation state | 97.0% | at least 85% |
 | Android ViewModel | 83.3% | at least 60% |
+
+Coverage reports produced by the same successful run are shown below.
+
+**Backend coverage.py report**
+
+![Iteration 3 backend coverage report](images/iter3-backend-coverage.png)
+
+**Android JaCoCo report**
+
+![Iteration 3 Android coverage report](images/iter3-android-coverage.png)
 
 Evidence: [PR #87](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/87) and [GitHub Actions Verify run 42159845335](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/42159845335).
 

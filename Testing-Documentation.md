@@ -195,7 +195,126 @@ This section records the additional testing and evaluation completed during Iter
 ### 5.1 Automated and Integration Testing
 
 **Owner:** Kim Seungmin  
-**Status:** Pending final result record
+**Status:** Completed on 2026-11-06
+
+#### Scope
+
+Iteration 3 tested both the individual software components and the current
+end-to-end reading path. The automated suites cover authentication, article
+feeds and search, followed publishers, saved articles, analysis-data mapping,
+and Reader state. A separate six-article release smoke checked that reviewed
+production data travelled through the deployed API and rendered correctly in
+the installed Android app.
+
+This section evaluates software behavior and integration. Whether an expression
+was editorially appropriate or correctly classified under the A–G rubric is a
+separate human-evaluation question and is reported in Section 5.2.
+
+#### Success Criteria
+
+The release candidate was required to meet all of the following conditions:
+
+- all required Django, Web, and Android JVM tests pass;
+- the enforced backend and Android coverage thresholds pass;
+- Web lint and the production build succeed;
+- Android lint reports no errors and the debug APK is assembled successfully;
+- all six frozen stories match their expected finding and comparison-passage
+  structure in the production API;
+- all six stories complete the installed Reader flow without a crash, ANR,
+  blank article, or infinite loading; and
+- analysis preference and save/remove state transitions behave as specified.
+
+Deterministic CI does not call a live LLM, publisher page, or production
+credential. Those external boundaries are checked separately through the
+release smoke and the human evaluation.
+
+#### Automated Results
+
+The GitHub Actions release-candidate run passed all required jobs.
+
+| Area | Test boundary | Result |
+| --- | --- | ---: |
+| Django | API, persistence, validation, search, analysis adapters, and failure handling | 381 passed |
+| Web | API requests, search state, saved articles, and page behavior | 25 passed |
+| Android JVM | parsing, repositories, ViewModels, Reader state, and pure UI logic | 84 passed |
+| Web static checks | lint and production build | Passed |
+| Android static checks | lint and debug APK build | Passed with 0 lint errors |
+
+The enforced coverage measurements also passed:
+
+| Coverage target | Result | Required |
+| --- | ---: | ---: |
+| Django endpoint and v2 adapter | 88.7% | at least 85% |
+| v2 analysis package | 82.5% | at least 65% |
+| Reader analysis and response contract | 91.5% | at least 65% |
+| Android data layer | 83.0% | at least 80% |
+| Android presentation state | 97.0% | at least 85% |
+| Android ViewModel | 83.3% | at least 60% |
+
+Evidence: [GitHub Actions Verify run 42027115443](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/42027115443).
+
+After the release-candidate smoke, the final demo branch received small search
+and HE follow-up changes. We reran the same deterministic checks on that branch:
+381 Django tests, 27 Web tests, and 84 Android JVM tests passed, along with the
+Web lint/build, Android lint/build, and all enforced coverage gates. The later
+changes did not rerun the live six-article smoke, so the integration result below
+remains tied to the November 5 candidate.
+
+#### Six-Article Release Smoke
+
+Six reviewed stories were frozen before the run to cover one-to-one and
+one-to-many comparisons, multiple findings, and mixed single- and multi-source
+structures. The APK came from the named CI run and was installed on an API 36
+Android emulator. The API projection used the deployed service and the reviewed
+database seed.
+
+| Frozen story | Expected findings / comparison passages | Observed | API detail + analysis | Installed Reader |
+| --- | ---: | ---: | ---: | --- |
+| HD Hyundai Electric quarterly revenue | 2 / 3 | 2 / 3 | 281 ms | Single- and multi-source previews opened |
+| Shubao's first public appearance | 1 / 3 | 1 / 3 | 260 ms | Three distinct publishers paged |
+| Hong Joon-pyo resumes legal practice | 3 / 8 | 3 / 8 | 279 ms | Three findings and multi-source paging worked |
+| Hongdae and Itaewon right-side walking | 3 / 3 | 3 / 3 | 241 ms | Switching findings left no stale explanation |
+| Hanwha's first U.S. Navy ship order | 3 / 5 | 3 / 5 | 264 ms | Multi-source preview and grounded passage opened |
+| Goheung space-launch industrial complex | 1 / 1 | 1 / 1 | 256 ms | Single-source detail showed no misleading pager |
+
+The API result matched the expected structure in all six cases, and the
+installed Reader flow passed in all six cases. No crash, ANR, blank article, or
+infinite loading occurred. Turning analysis off and on preserved the visible
+body position. Saving and reopening the Hong Joon-pyo story from Saved worked,
+and removing it made it disappear from the Saved list.
+
+The timing column is the sum of the authenticated article-detail and analysis
+requests, not tap-to-render UI latency. The median was 262 ms and the maximum
+was 280 ms when calculated from the unrounded measurements. Per-story values in
+the table sum individually rounded request times.
+
+The frozen procedure and detailed evidence are versioned in the repository:
+
+- [Iteration 3 release-smoke specification](https://github.com/snuhcs-course/swpp-2026-project-team-05/blob/iteration-3-demo/specs/testing/iteration-3-release-smoke.spec.md)
+- [Testing result record](https://github.com/snuhcs-course/swpp-2026-project-team-05/blob/iteration-3-demo/docs/testing-documentation.md)
+
+#### Reproducibility Check
+
+A final clean-environment run exposed one setup defect: the OpenRouter client
+imported `httpx` directly, but the package was not declared as a direct project
+dependency. It had previously been supplied transitively by another library,
+which made the omission easy to miss. We added the dependency explicitly and
+reran all 381 Django tests and the backend coverage checks successfully. This
+change makes the documented test command reproducible on a fresh environment.
+
+#### Interpretation and Limitations
+
+These results support the claim that the release candidate's API contracts,
+client state, APK build, reviewed-data projection, and main Android Reader flow
+were working together. They do not show that every one of the 30 reviewed
+articles has semantically correct analysis. The six-story smoke is an
+integration sample, not an AI-accuracy experiment.
+
+Compose rendering and gesture coverage is still limited compared with the JVM
+layers. The highest-risk Reader and search interactions are covered by targeted
+instrumentation and manual checks, but broader device automation remains future
+work. AI accuracy, category correctness, and comparison grounding are evaluated
+separately in Section 5.2.
 
 
 

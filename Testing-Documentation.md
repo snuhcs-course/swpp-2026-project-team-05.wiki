@@ -13,8 +13,13 @@
 | 1.2 | 2026-10-23 | Mapped the functional acceptance criteria to the evidence recorded for Iteration 2. |
 | 1.3 | 2026-10-23 | Clarified follow-up work for Iteration 3 and streamlined evidence-status notes. |
 | 1.4 | 2026-10-23 | Removed speculative plans beyond Iteration 3. |
+| 2.0 | 2026-11-06 | Added Iteration 3 testing and evaluation evidence: automated/integration testing, human evaluation of AI comparison results, in-class heuristic evaluation, and physical-device regression testing. |
 
-FrameLESS helps readers compare extracted text from articles about the same event. Iteration 2 testing covered the analysis API, deterministic parts of the retrieval and comparison pipeline, and the Android Reader. Automated tests check software behavior and failure handling; they do not establish the semantic accuracy of AI-generated comparisons.
+FrameLESS helps readers compare how articles about the same event are expressed. This document records cumulative testing evidence across Iterations 2 and 3.
+
+Iteration 2 focused on the analysis API, deterministic retrieval/comparison behavior, and the Android Reader. Iteration 3 expanded this with systematic evaluation of the current release: automated and integration checks, independent human review of AI-generated comparison results, heuristic evaluation of usability, and an end-to-end walkthrough on a physical Android device.
+
+Automated tests verify software behavior and failure handling. The separate human evaluation assesses whether AI-generated comparison results are appropriate, while the heuristic evaluation assesses usability; neither should be interpreted as proving every comparison is semantically correct.
 
 ## 1. Test Responsibility and Schedule
 

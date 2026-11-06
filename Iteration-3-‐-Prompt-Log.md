@@ -49,6 +49,30 @@ Full contribution record: [`docs/ai-collaboration/iteration-3/seungmin.md`](http
 
 **Human review and decision:** Seungmin kept the article, not a topic cluster, as the primary user-facing object. He repeatedly asked what each proposed table supported in the current product, removed a run-centric schema that was not yet needed, kept URL analysis only as a non-primary path, and deferred personalization and automatic ingestion. The accepted baseline is represented by commits [`0ddaa20`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/0ddaa20), [`04a3937`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/04a3937), [`9a38587`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/9a38587), and [`a5c58f9`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/a5c58f9).
 
+### Plan → reviewed specification → implementation
+
+**Prompt sequence** (Korean; spacing normalized):
+
+```text
+일단 검색부터 하자. 그런데 바로 구현하지 말고 계획부터 세워보자.
+우리 DB에 있는 보여지는 기사를 전부 검색하게 해도 효율적인가?
+최근 며칠로 제한해야 하나? 장기적으로 보되 필요 이상으로 복잡하게 만들지는 마.
+```
+
+```text
+그럼 검색은 백엔드에서 수행하는 거지? 프론트가 최근 기사만 가지고
+있어도 전체 기사를 검색할 수 있게. 최종 검색 기능 스펙 계획을 다시
+정리해봐. 개선할 부분이 더 없으면 그때 스펙을 작성하자.
+```
+
+```text
+그럼 이제 구현해볼까? UI 부분도 스펙에 정리해 놓은 거 맞지?
+```
+
+**AI-assisted output:** Codex kept the first response at the planning level, separated backend and client responsibilities, and identified scaling and pagination decisions. After Seungmin approved the plan, it wrote the search specification ([`e8b2f90`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/e8b2f90)); only after a second review did it implement the Django query and Android/Web clients with tests ([`efa9c90`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/efa9c90)). The same plan/spec/implementation order was then recorded in the repository guidance and test-specification workflow ([`481dd5b`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/481dd5b)).
+
+**Human review and decision:** Seungmin chose server-side search over filtering the client’s currently loaded articles, kept all feed-visible records searchable instead of inventing a recent-date cutoff, and excluded hidden/comparison-only records. He deferred semantic search, typo correction, suggestions, and an external search service. Later IME and filter regressions did not bypass the document: the reviewed search behavior, tests, and implementation were revised together.
+
 ### Reader and search correction loop
 
 **Prompt excerpts** (Korean; spacing normalized):

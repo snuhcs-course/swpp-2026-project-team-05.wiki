@@ -1,6 +1,6 @@
 # FrameLESS Testing Documentation - Iteration 2 Onwards
 
-**Updated:** 23 October 2026 (KST)
+**Updated:** 6 November 2026 (KST)
 
 **Latest CI revision reviewed:** [07586b0](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/07586b0f4a78ef08580379666e2abed60743c80d)
 

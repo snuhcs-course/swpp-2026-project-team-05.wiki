@@ -285,3 +285,51 @@
 - ⚠️ Blockers: 팀원 다수의 AI 토큰 소진으로 11/1까지 작업 지연
 
 ---
+
+## Date: 2026-11-09 (19:59-21:58 · Iteration 4 UAT 문서 및 HE 피드백 반영 분담 · Zoom)
+
+**참석자:** 도서영, 김승민, 이진솔, 허준서<br>**안건·정리:** UAT user story 5개와 UAT document 초안을 마무리하고, HE 피드백을 바탕으로 Iteration 4 작업을 나눔. URL 입력 기능은 잠정 폐기하고, 다음 회의(11/16) 전까지 기능 구현을 마친 뒤 그다음 주에는 UI 조정에 집중하기로 함.
+
+### 🎨 Frontend (김승민, 이진솔)
+- ✅ Yesterday: HE 진행, TA·교수님·타 팀(현우, 장아, 시은 님) 피드백 수령 (이진솔)
+- ✅ Yesterday: 메인 화면을 기사 목록 중심으로 전환, 기사 저장(북마크)·언론사 팔로우 필터 구현 (김승민)
+- 🔧 Today: HE 피드백 반영: 루브릭 항목 툴팁/물음표, 하이라이트 의미가 한눈에 보이게 개선
+- 🔧 Today: 로그인 없이 사용 가능하게, 오프라인 시 최근 기사 표시 검토 (김승민)
+- 🔧 Today: split screen 대신 기사 동시 보기 절충안 찾기 (TA 피드백)
+- 🔧 Today: 튜토리얼 콘텐츠 작성 — 앱 사용법 + 평가표 의미, 단계별 안내 + skip 버튼 (도서영)
+- 🔧 Today: 토큰 충전 후 UI 보완 (진행 여부 미확인) (이진솔)
+- ⚠️ Blockers: 기본 UI가 먼저 다듬어져야 튜토리얼 UI 제작 가능
+
+### 🛠️ Backend (김승민)
+- ✅ Yesterday: 사전 분석 기사 30건 DB 구축
+- 🔧 Today: DB를 최신 기사로 계속 업데이트되게 확장, 그룹 분석 결과를 DB에 연결
+- 🔧 Today: 주제 찾기 pipeline 구상 — 최근 1시간 기사 제목 → LLM으로 상위 주제 선정 → 언론사별 기사 수집 → 분석
+- 🔧 Today: 주제는 세분화, 중복보다 누락 방지 우선
+- 🔧 Today: 크롤링 오류 원인 파악, 언론사 리스트 반영 (진행 여부 미확인)
+- ⚠️ Blockers: 주제 자동 선정 방식 미정 (중복 주제, 기사 게시 시간차)
+- ⚠️ Blockers: 토큰 잔량 부족(약 10–15%) — 작업 속도 제한 (지속)
+
+### 🤖 LLM (허준서, 이진솔)
+- ✅ Yesterday: 그룹 분석 결과가 적은 원인 파악 — 찾은 Finding이 이후 단계에서 많이 버려짐 (허준서)
+- 🔧 Today: 그룹 분석 pipeline 수정, DB 형태로 출력 — 11/13(금)까지, 목요일 목표 (허준서)
+- 🔧 Today: 경제 기사용 루브릭 항목 추가 시험 — 1–2건 돌려 보고 결과 좋으면 다음 회의 공유 (이진솔)
+- 🔧 Today: 루브릭 I(unique content) 항목 제외 — 기능 복잡도 우려
+- 🔧 Today: 30건 단독 분석 결과 공유 (진행 여부 미확인) (허준서)
+- ⚠️ Blockers: 그룹 분석 pipeline 완성이 다른 기능 개선의 병목
+- ⚠️ Blockers: 모든 기사가 같은 강한 표현을 쓸 때 fact/framing 구분 (지속)
+
+### 📋 General (허준서)
+- ✅ Yesterday: HE 피드백·Iteration 4 개선안 정리 후 카톡 공유 (김승민)
+- ✅ Yesterday: UAT user story 3개 작성
+- 🔧 Today: Iteration 4 PM 허준서, PM 리마인드 담당 (도서영)
+- 🔧 Today: UAT user story 5개 완성 — 새 story 2개 추가, risk 순 정렬; article import story 제외 (도서영)
+- 🔧 Today: UAT document 검토 — test case 40여 개, negative case 추가, URL 관련 항목(3.1, 3.3) 삭제, 영어로 작성 (허준서, 이진솔)
+- 🔧 Today: URL 입력 기능 잠정 폐기 — 뉴스 앱 형태로 전환
+- 🔧 Today: 연예 기사는 명예훼손 우려로 제외, 속보 기능은 주제 찾기 이후로 보류
+- 🔧 Today: Ground News 차별점 — 문장 단위 framing visualization, 필요한 기능만 (less is more) → Iteration 5에서 UI로 강조
+- 🔧 Today: UAT 제출은 수요일 lab 시간에 함께 마무리
+- 🔧 Today: 11/16(월) 회의 전 기능 구현 마무리; 다음 회의 안건 ① UI ② 주제 찾기 방식 (Slack 정리)
+- ⚠️ Blockers: 이번 iteration 공지가 아직 없음
+- ⚠️ Blockers: Iteration 5 이후 배포·포스터 일정이 불명확 — 기능 추가는 이번 iteration 안에 끝내야 함 (?)
+
+---

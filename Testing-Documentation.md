@@ -1,8 +1,8 @@
 # FrameLESS Testing Documentation - Iteration 2 Onwards
 
-**Updated:** 6 November 2026 (KST)
+**Updated:** 20 November 2026 (KST)
 
-**Latest CI revision reviewed:** [d8df691](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/d8df6918d05931810e2120c7fa7b47eba97db22d) ([Verify run 42159845335](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/42159845335))
+**Latest release revision reviewed:** [806283a](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/806283a100ba9dc018f2ee1e339b364e84ca8ecb) ([Verify run 44695281510](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/44695281510))
 
 ## Document Revision History
 
@@ -14,10 +14,13 @@
 | 1.3 | 2026-10-23 | Clarified follow-up work for Iteration 3 and streamlined evidence-status notes. |
 | 1.4 | 2026-10-23 | Removed speculative plans beyond Iteration 3. |
 | 1.5 | 2026-11-06 | Added Iteration 3 testing and evaluation evidence: automated/integration testing, human evaluation of AI comparison results, in-class heuristic evaluation, and physical-device regression testing. |
+| 1.6 | 2026-11-20 | Added Iteration 4 release evidence: final CI and coverage, UAT cycle 1, dataset-aware production smoke, physical-device walkthrough, and remaining manual-test gaps. |
 
-FrameLESS helps readers compare how articles about the same event are expressed. This document records cumulative testing evidence across Iterations 2 and 3.
+FrameLESS helps readers compare how articles about the same event are expressed. This document records cumulative testing evidence from Iteration 2 onward.
 
 Iteration 2 focused on the analysis API, deterministic retrieval/comparison behavior, and the Android Reader. Iteration 3 expanded this with systematic evaluation of the current release: automated and integration checks, independent human review of AI-generated comparison results, heuristic evaluation of usability, and an end-to-end walkthrough on a physical Android device.
+
+Iteration 4 separates release evidence into three complementary layers: repeatable CI over fixed inputs, a production smoke that records the exact mutable-data sample it observed, and user/device evaluation for behavior that deterministic tests cannot establish on their own.
 
 Automated tests verify software behavior and failure handling. The separate human evaluation assesses whether AI-generated comparison results are appropriate, while the heuristic evaluation assesses usability; neither should be interpreted as proving every comparison is semantically correct.
 
@@ -471,6 +474,116 @@ Feed → Reader → expression-analysis toggle → highlighted expression → co
 **Result:** All HE demo flows completed successfully on the physical device. The APK was installable and connected to the deployed service during the walkthrough.
 
 **Scope note:** This regression run verifies the user-facing release flow on a physical device. Semantic correctness of AI-generated comparison results is evaluated separately in Section 5.2.
+
+
+## 6. Iteration 4 Release Verification
+
+Iteration 4 used one release identity across the final automated run, deployed
+clients, production API smoke, and Android build. The main candidate was commit
+[`806283a`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/806283a100ba9dc018f2ee1e339b364e84ca8ecb), tested on 20 November 2026.
+
+### 6.1 Test Design
+
+The release decision combines three types of evidence rather than treating one
+large test count as sufficient:
+
+1. **Deterministic CI** checks API and persistence behavior, client state,
+   parsing, coverage gates, lint, production Web build, and APK assembly with
+   fixed inputs.
+2. **Dataset-aware production smoke** checks that the deployed API and current
+   database still form a usable Reader projection. It selects six structurally
+   valid articles and stores their IDs, content hashes, analysis versions,
+   evidence offsets, latency, and a sample fingerprint so the run remains
+   auditable even when production articles later change.
+3. **UAT and device evidence** checks end-user flows and usability. Cases that
+   require a prepared failure state remain untested when that state is not
+   available; they are not counted as automated passes or silently classified
+   as product defects.
+
+The historical Iteration 3 smoke remains unchanged. Its six fixed titles were
+useful for that reviewed dataset, but they are no longer the Iteration 4 release
+oracle because the production corpus was replaced.
+
+### 6.2 Final Automated Results
+
+All required jobs passed in
+[Verify run 44695281510](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/44695281510).
+
+| Area | Result | Coverage result |
+| --- | --- | --- |
+| Django | 421 tests passed; configuration and coverage checks passed | Endpoint + v2 adapter 88.7% (goal 85%); v2 analysis 82.5% (goal 65%); Reader contract 91.5% (goal 65%) |
+| Web | 37 tests in 9 files passed; lint reported 0 warnings/errors; production build passed | No Web coverage threshold is used |
+| Android JVM | 122 tests passed with no failures or skips; lint reported 0 errors and 36 warnings; debug APK built | Data 83.8% (goal 80%); presentation state 97.0% (goal 85%); ViewModel 85.0% (goal 60%) |
+
+Compose views and theme measured 4.9% JVM line coverage. This remains a device-
+and instrumentation-test gap; it is not included in a misleading aggregate pass
+percentage. The CI APK SHA-256 is
+`1b5dc105666789434b73cf5de2a19e4b27948c117a0678bb50ebc58c88d4c251`.
+
+Robolectric requires a large Android runtime JAR. During release verification,
+its independent runtime downloader failed before any test method ran. The build
+now resolves that pinned JAR through Gradle and gives Robolectric a local
+directory. The same 122 tests then passed locally, on the pull request, and on
+the final main workflow.
+
+### 6.3 UAT Cycle 1
+
+Three testers used a Galaxy S22 to execute five current user stories. They
+completed 128 of 144 planned step executions and accepted 109/128 (85.2%). All
+92 positive-path executions passed. Negative paths accepted 17/36 (47.2%), and
+16 planned executions were not run.
+
+| User story | Accepted / executed | Acceptance rate |
+| --- | ---: | ---: |
+| Expression analysis and cross-publisher comparison | 28 / 28 | 100% |
+| Source traceability | 20 / 26 | 76.9% |
+| Home-feed browsing | 18 / 25 | 72.0% |
+| Article search and category filtering | 25 / 27 | 92.6% |
+| Save and revisit articles | 18 / 22 | 81.8% |
+
+Most of the 19 rejected executions were negative cases whose prerequisites were
+not available in the session, including dead publisher links, an empty category,
+a single-request failure, and a second account. The next cycle should prepare
+these states before testing and use **Not Tested** when a prerequisite is
+missing. One reproducible issue was observed outside the scripted cases: an
+empty search query combined with a category change left the displayed list
+unfiltered. The later search-state redesign removed that mode, and current Web
+regression tests cover normal category navigation, corpus-wide search, category
+filters, retry, and query reset.
+
+### 6.4 Production API Smoke
+
+The final smoke passed all six sampled articles, taking two each from Politics,
+Society, and Economy. It checked article identity and body, analysis freshness,
+stored source and comparison offsets, at least one comparison-backed finding,
+and the ability to open the compared article as a first-class Reader article
+with its own ready analysis.
+
+The observed feed contained 81 articles (39 Politics, 29 Society, 13 Economy).
+Median article-detail plus analysis latency was 278 ms and the maximum was 292
+ms. No scan request failed. The exact six records and sample fingerprint are
+preserved in the repository's
+[smoke evidence](https://github.com/snuhcs-course/swpp-2026-project-team-05/blob/main/docs/evidence/iteration-4-release-api-smoke.json).
+
+### 6.5 Physical-Device Walkthrough and Remaining Gaps
+
+The Iteration 4 recording on a Samsung Galaxy S22 covers global search, normal
+article reading, analysis markers, expression comparison, opening a compared
+article in the internal Reader, saving it, and reopening the complete Saved
+article offline. The environment and flow are documented on the
+[`iteration-4-demo`](https://github.com/snuhcs-course/swpp-2026-project-team-05/tree/iteration-4-demo)
+branch.
+
+The walkthrough does not replace unexecuted failure cases. Two-account
+isolation, forced single-request failures, and every staged link-analysis error
+partition were not repeated manually on the physical device. Their deterministic
+tests passed, but their manual results remain open.
+
+No new frozen semantic-accuracy experiment was completed in Iteration 4. The
+release evidence supports schema validity, content-hash freshness, stored-text
+grounding, comparison provenance, and recoverable software behavior. It does not
+claim that every generated editorial label or explanation is correct; the human
+evaluation in Section 5.2 remains the latest semantic-quality evidence.
 
 
 

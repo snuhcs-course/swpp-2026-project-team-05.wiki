@@ -19,7 +19,7 @@
 | 0.3 | October 23, 2026 | Refined the Iteration 2 evidence conditions and specified which article page opens from a comparison result. |
 | 0.4 | October 23, 2026 | Defined the comparison-set independence rule and linked measurable requirement targets to their recorded Iteration 2 evidence status. |
 | 0.5 | November 6, 2026 | Updated the document for the Iteration 3 application: Web client, news feed, search, saved articles, and account registration. |
-| 0.6 | November 20, 2026 | Updated the document for the Iteration 4 application: reading without an account and offline Saved reading on Android; opening compared coverage in the Reader; article-link analysis; the Economy section and economic lens; the event issue view on the Web; and the Android Home lead cover, reading-guide rail, and paired-expression card. |
+| 0.6 | November 20, 2026 | Updated the document for the Iteration 4 application: reading without an account and offline Saved reading on Android; opening compared coverage in the Reader; article-link analysis; the Economy section and economic lens; the event issue view on the Web; and the Android Home lead cover, reading-guide rail, paired-expression card, and comparison points above the Reader title. |
 
 # 2. Project Abstract
 
@@ -61,7 +61,7 @@ FrameLESS is a read-focused application on Android and Web. In the current scope
 
 The core experience is the Reader: A–G marks indicate supported expression differences between matched passages, and a compared article opens in the same Reader. On the Web, an event analysed across about ten outlets adds a frame box and an issue view, and economy articles add an economic lens. Topic recommendation, outlet political-label visualization, automatic article collection, and analysis during a read request are outside the current scope.
 
-**Iteration 4 Android UI addition.** In the normal online, non-search feed with at least one article, the first existing article is presented once as an editorial lead. The Home screen exposes Politics, Society, and Economy category tabs and a compact reading-guide rail that opens the existing tutorial. In the Reader comparison sheet, when both stored expression sides are available, a paired-expression card presents the current article's expression and one compared report's expression together with publisher names and short stored context. This UI does not create a comparison, rank an outlet, or make a truth or political-bias judgment.
+**Iteration 4 Android UI addition.** In the normal online, non-search feed with at least one article, the first existing article is presented once as an editorial lead. The Home screen exposes Politics, Society, and Economy category tabs and a compact reading-guide rail that opens the existing tutorial. In the Reader comparison sheet, when both stored expression sides are available, a paired-expression card presents the current article's expression and one compared report's expression together with publisher names and short stored context. Above the article title, the Reader shows up to two comparison points that open the existing comparison sheet. This UI does not create a comparison, rank an outlet, or make a truth or political-bias judgment.
 
 ## User Stories and Acceptance Criteria
 
@@ -267,6 +267,16 @@ The stories chosen for the user acceptance test are frozen in `specs/testing/acc
 - **AC-20.4.** Given an economy article with both an economic lens and an issue table, when the Reader opens, then the economic lens stays on top and the issue view is titled "Issue by issue across outlets".
 - **AC-20.5.** Given an article without a reviewed frame or whose event has no issue table, when the Reader opens, then neither the Frame box nor the issue view is shown.
 
+### FR-21. Reach a comparison from the top of the Reader (Android)
+
+**User story.** As a reader opening an analysed article, I want to see a few comparisons before I find a highlighted sentence, so that I can go straight to how another outlet worded the same content.
+
+**Acceptance criteria.**
+
+- **AC-21.1.** Given an article with at least one finding whose own expression and a compared article's expression are both stored, when the Reader opens on Android, then a `비교 포인트` section between the publisher line and the title shows at most two points in reading order. Each point shows the current publisher with its exact stored expression, the first compared publisher with its exact stored expression, and the action `표현 비교 보기`.
+- **AC-21.2.** Given that I tap a point, when the action completes, then the existing comparison sheet opens for that exact finding, in the same state as selecting its highlight and choosing to compare.
+- **AC-21.3.** Given that no finding qualifies, when the Reader opens, then the section is absent rather than empty. Turning `표현 분석` off and on does not add or remove it, and a point that would repeat the same lines appears once.
+
 # 6. Non-Functional Requirements
 
 ## Quality Attributes and Measurable Targets
@@ -295,6 +305,7 @@ The targets below are requirements, not claims that they have all been met. Reco
 | NFR-18 | A link-analysis caller that is not a developer account shall be limited to **3** new analyses per client address per day, and all such callers to **30** per day; usage records shall store **0** raw client addresses. | Backend tests of the daily limits and code review of the usage record. |
 | NFR-19 | **0** articles stored by a link analysis shall appear in the feed or feed search. | Backend tests of feed and search after a link import. |
 | NFR-20 | **100%** of economic-lens phrases, Frame box quotes and fact phrases, and issue-view wording shall be words of the stored article they belong to, and every outlet in an issue table shall be an article of the same event; a mismatch shall be rejected at import or left out at read time. | Import validation tests and per-article projection tests. |
+| NFR-21 | The `비교 포인트` section shall show at most **2** points, and **100%** of its text shall be stored publisher names and stored expressions; it shall render **0** overview, explanation, A–G code or label, count, or judgment strings. | Unit tests of point selection and strings (`ReaderComparisonSummaryTest`) and Android instrumentation tests. |
 
 # 7. User Interface Requirements
 
@@ -328,6 +339,8 @@ The interface uses evidence-oriented language.
 The Android Home screen keeps the feed article-first while making the comparison path easier to discover. In the normal online, non-search feed with at least one article, it shows a compact reading-guide rail below the category tabs and the first existing article as a lead cover. The rail explains that selecting a purple expression in an article can show wording from another report; activating the rail opens the existing tutorial.
 
 The Reader comparison sheet keeps its stored overview, highlighted source passage, pager, article action, original-link action, and dismissal behavior. When both stored expression sides exist, it additionally shows a compact paired-expression card: `현재 기사` and `다른 보도`, each with the relevant publisher, quoted stored phrase, and short source context. The current side remains fixed while paging changes only the compared side. If either stored phrase is unavailable, the card is omitted rather than completed with invented text.
+
+Between the publisher line and the title, the Reader shows a `비교 포인트` section with up to two points: the current publisher and its stored expression, then a compared publisher and its stored expression. Tapping a point opens the existing comparison sheet for that finding. The section is absent when no comparison qualifies.
 
 Category artwork is decorative. It is a topic cue, not a chart, metric, outlet ranking, political-bias label, or factual verdict.
 
@@ -373,6 +386,7 @@ flowchart TD
     A["Normal feed: category tabs, guide rail, lead cover, rows"] -->|"tap lead or row"| B["Reader: stored article"]
     A -->|"tap guide rail"| C["Existing tutorial"]
     B -->|"select highlighted expression"| D["Existing finding preview"]
+    B -->|"tap a comparison point"| E
     D -->|"compare other reports"| E["Comparison sheet"]
     E -->|"both stored phrases exist"| F["Paired-expression card"]
     E -->|"phrase missing"| G["No card; retain overview, pager, article actions"]
@@ -388,7 +402,7 @@ flowchart TD
 | **1. Login and Registration** | Login takes an email or username and a password. Registration takes an email, username, password, and password confirmation. Reached from the account action or from a sign-in explanation. | Valid credentials return to the screen the reader came from. Invalid credentials show a concise inline message and remain on Login. |
 | **2. Feed** | Politics, Society, and Economy tabs; Latest and Following scopes; on Android, the normal-feed reading-guide rail, one lead cover for the first existing article, text-led latest-article rows, the `+` link action, and the existing search and saved affordances. | Selecting the guide opens the existing tutorial. Selecting the lead or a row opens that exact stored article. Following without a session opens the sign-in explanation. Search, loading, offline, and empty states keep their existing messages and do not render a synthetic lead cover or guide rail. |
 | **3. Search** | Query field, All, Politics, Society, and Economy filters, and article rows. | Clearing search restores the previous feed. A search with no result offers the article-link preview, which sends no request. |
-| **4. Reader** | Exact stored title and body, publisher, time, category, original link, A–G highlights, and save action. Android has a marker toggle. Web has an always-visible analysis rail. When available: the Frame box (Web) or Economic lens box under the publisher line, and the issue view (Web) or the other outlets' lens views. | Selecting a highlighted A–G passage opens source-linked evidence. Selecting an outlet in the issue view or lens list opens that article in the Reader. An absent mark is explained rather than interpreted as “no difference.” |
+| **4. Reader** | Exact stored title and body, publisher, time, category, original link, A–G highlights, and save action. Android has a marker toggle and up to two `비교 포인트` above the title. Web has an always-visible analysis rail. When available: the Frame box (Web) or Economic lens box under the publisher line, and the issue view (Web) or the other outlets' lens views. | Selecting a highlighted A–G passage or a comparison point opens source-linked evidence. Selecting an outlet in the issue view or lens list opens that article in the Reader. An absent mark is explained rather than interpreted as “no difference.” |
 | **5. Source-Linked Comparison Sheet** | One stored overview, a paired-expression card when both stored sides exist (Android), publisher page, pager, related article action, original link, and highlighted source passage. Each card side contains role, publisher, quoted phrase, and short context. | Paging changes the compared page only; `이 기사 읽기` opens the selected related article in the Reader with the compared passage marked, and `원문 보기` uses its existing URL action. Dismissing returns to Reader. If either phrase is missing, only the paired card is omitted; the rest of the sheet remains usable. |
 | **6. Analysis States** | A concise explanation when no expression is displayable, analysis is partial or unavailable, or a request failed. | The article stays readable, and the user can return to the Feed. The app never treats unavailable evidence as proof that no difference exists. |
 | **7. Saved Articles and Account Menu** | Saved articles in recent-save order, and account actions including login or logout. On Android offline, only locally complete Saved articles, with an offline notice. | Saved state follows the account across clients. Without a session, Saved opens the sign-in explanation. Logging out keeps public reading available. |

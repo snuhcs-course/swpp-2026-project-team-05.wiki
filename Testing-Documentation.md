@@ -2,7 +2,7 @@
 
 **Updated:** 20 November 2026 (KST)
 
-**Latest release revision reviewed:** [806283a](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/806283a100ba9dc018f2ee1e339b364e84ca8ecb) ([Verify run 44695281510](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/44695281510))
+**Latest release revision reviewed:** [ffc093c](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/ffc093c1301bf1ac3070e5925e74d8852fcdef9b) ([Verify run 44697780855](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/44697780855))
 
 ## Document Revision History
 
@@ -480,7 +480,7 @@ Feed → Reader → expression-analysis toggle → highlighted expression → co
 
 Iteration 4 used one release identity across the final automated run, deployed
 clients, production API smoke, and Android build. The main candidate was commit
-[`806283a`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/806283a100ba9dc018f2ee1e339b364e84ca8ecb), tested on 20 November 2026.
+[`ffc093c`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/ffc093c1301bf1ac3070e5925e74d8852fcdef9b), tested on 20 November 2026.
 
 ### 6.1 Test Design
 
@@ -507,7 +507,7 @@ oracle because the production corpus was replaced.
 ### 6.2 Final Automated Results
 
 All required jobs passed in
-[Verify run 44695281510](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/44695281510).
+[Verify run 44697780855](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/44697780855).
 
 | Area | Result | Coverage result |
 | --- | --- | --- |
@@ -518,7 +518,7 @@ All required jobs passed in
 Compose views and theme measured 4.9% JVM line coverage. This remains a device-
 and instrumentation-test gap; it is not included in a misleading aggregate pass
 percentage. The CI APK SHA-256 is
-`1b5dc105666789434b73cf5de2a19e4b27948c117a0678bb50ebc58c88d4c251`.
+`23ce07d220c0c37ca4ff44283b6af85f2e3fe8daa4ba5b4f656f92ecf18694f7`.
 
 Robolectric requires a large Android runtime JAR. During release verification,
 its independent runtime downloader failed before any test method ran. The build
@@ -559,9 +559,9 @@ stored source and comparison offsets, at least one comparison-backed finding,
 and the ability to open the compared article as a first-class Reader article
 with its own ready analysis.
 
-The observed feed contained 81 articles (39 Politics, 29 Society, 13 Economy).
-Median article-detail plus analysis latency was 278 ms and the maximum was 292
-ms. No scan request failed. The exact six records and sample fingerprint are
+The public feed projection exposed eight entries (3 Politics, 3 Society, 2
+Economy). Median article-detail plus analysis latency was 282 ms and the
+maximum was 309 ms. No scan request failed. The exact six records and sample fingerprint are
 preserved in the repository's
 [smoke evidence](https://github.com/snuhcs-course/swpp-2026-project-team-05/blob/main/docs/evidence/iteration-4-release-api-smoke.json).
 

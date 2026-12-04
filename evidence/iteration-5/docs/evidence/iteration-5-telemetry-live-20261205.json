@@ -1,0 +1,110 @@
+{
+  "verified_at": "2026-12-05T00:13:20.583717+09:00",
+  "source_commit": "e0658e54ca331bf992d6bc8262de684fac25ad71",
+  "build_type": "debug",
+  "version_name": "1.0.0",
+  "version_code": 10,
+  "apk_sha256": "dd5cf45529b3515a69d05551040c381cbe9732e3946bca058a909d3bbb266867",
+  "device": "Samsung Galaxy S22 (SM-S901N), physical USB device",
+  "firebase_project": "frameless-261e1",
+  "package": "com.swpp.team5.frameless",
+  "configuration_source": "User-provided google-services.json; local git-ignored file, not included in evidence",
+  "firebase_initialization": "Successful; app-scoped FirebaseInitProvider log at 12-05 00:09:32.117",
+  "actions": [
+    "Open Home",
+    "Search for a known article",
+    "Open the matching article",
+    "Wait for analysis",
+    "Open comparison dock",
+    "Advance comparison page"
+  ],
+  "events": [
+    {
+      "timestamp": "12-05 00:09:32.783",
+      "name": "screen_view"
+    },
+    {
+      "timestamp": "12-05 00:10:16.543",
+      "name": "search_submit"
+    },
+    {
+      "timestamp": "12-05 00:10:16.909",
+      "name": "search_result"
+    },
+    {
+      "timestamp": "12-05 00:10:45.044",
+      "name": "article_open"
+    },
+    {
+      "timestamp": "12-05 00:10:45.051",
+      "name": "screen_view"
+    },
+    {
+      "timestamp": "12-05 00:10:45.517",
+      "name": "analysis_view"
+    },
+    {
+      "timestamp": "12-05 00:11:20.112",
+      "name": "comparison_open"
+    },
+    {
+      "timestamp": "12-05 00:12:03.668",
+      "name": "comparison_page"
+    }
+  ],
+  "uploads": [
+    {
+      "started": "12-05 00:09:33.386",
+      "completed": "12-05 00:09:33.471",
+      "http_status": 204,
+      "response_bytes": 0,
+      "app_package": "com.swpp.team5.frameless"
+    },
+    {
+      "started": "12-05 00:10:17.066",
+      "completed": "12-05 00:10:17.236",
+      "http_status": 204,
+      "response_bytes": 0,
+      "app_package": "com.swpp.team5.frameless"
+    },
+    {
+      "started": "12-05 00:10:45.557",
+      "completed": "12-05 00:10:45.658",
+      "http_status": 204,
+      "response_bytes": 0,
+      "app_package": "com.swpp.team5.frameless"
+    },
+    {
+      "started": "12-05 00:11:20.648",
+      "completed": "12-05 00:11:20.856",
+      "http_status": 204,
+      "response_bytes": 0,
+      "app_package": "com.swpp.team5.frameless"
+    },
+    {
+      "started": "12-05 00:12:04.221",
+      "completed": "12-05 00:12:04.429",
+      "http_status": 204,
+      "response_bytes": 0,
+      "app_package": "com.swpp.team5.frameless"
+    }
+  ],
+  "scope": "Manual debug-device Firebase Analytics transport verification. App-scoped GmsCore upload starts and same-worker HTTP 204 responses are retained. No event parameters or device/account identifiers are published.",
+  "not_verified": [
+    "Firebase console DebugView visibility (account additional authentication pending)",
+    "Every one of the 19 event types",
+    "Crash/ANR report receipt",
+    "Performance dashboard trace receipt",
+    "Signed store/release APK receipt"
+  ],
+  "unit_test_results": {
+    "tests": 53,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build_command": "JAVA_HOME='<Android Studio JBR>' ANDROID_HOME='<Android SDK>' ./gradlew :app:testDebugUnitTest --tests '*NewsViewModelTest*' :app:assembleDebug --console=plain",
+  "phone_install": "adb install -r -t; succeeded without clearing app data",
+  "debug_mode": "Temporarily enabled for this app; restored after collection",
+  "date_note": "Follow-up verification on 2026-12-05; not presented as part of the 2026-12-04 submission snapshot."
+}

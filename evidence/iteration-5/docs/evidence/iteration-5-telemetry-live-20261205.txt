@@ -1,0 +1,25 @@
+FrameLESS — physical-device Firebase Analytics transport evidence
+Date: 2026-12-05 (Asia/Seoul)
+Source: app-scoped Android/GmsCore measurement logs
+Project: frameless-261e1 | package: com.swpp.team5.frameless
+
+Observed app events (all parameter values omitted):
+12-05 00:09:32.783  screen_view
+12-05 00:10:16.543  search_submit
+12-05 00:10:16.909  search_result
+12-05 00:10:45.044  article_open
+12-05 00:10:45.051  screen_view
+12-05 00:10:45.517  analysis_view
+12-05 00:11:20.112  comparison_open
+12-05 00:12:03.668  comparison_page
+
+App-scoped upload receipts (same-worker successful responses):
+12-05 00:09:33.386 -> 12-05 00:09:33.471  HTTP 204 / 0 response bytes
+12-05 00:10:17.066 -> 12-05 00:10:17.236  HTTP 204 / 0 response bytes
+12-05 00:10:45.557 -> 12-05 00:10:45.658  HTTP 204 / 0 response bytes
+12-05 00:11:20.648 -> 12-05 00:11:20.856  HTTP 204 / 0 response bytes
+12-05 00:12:04.221 -> 12-05 00:12:04.429  HTTP 204 / 0 response bytes
+
+Debug build / physical Galaxy S22 / main e0658e5
+53 NewsViewModel tests passed; build and install succeeded.
+This establishes upload acceptance, not console visibility or crash/performance receipt.

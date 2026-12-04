@@ -819,10 +819,35 @@ account details, search text, article IDs and article contents. Known coverage
 limits remain: Home/News/MY share a legacy route code, and the portal category
 control does not yet emit `category_select`.
 
-Implementation verification is distinct from release-build receipt and beta
-outcomes. The [beta plan](Beta-Testing-Plan#6-telemetry-performance-and-privacy)
-requires dashboard receipt checks on the exact distributed build. No such
-FrameLESS release-build receipt evidence was available in this documentation
-update, so no zero-crash rate, measured task funnel or production latency is
-claimed. Beta testing is scheduled for December 7–11; its observed usage and
-interview results will be added after collection.
+The [beta plan](Beta-Testing-Plan#6-telemetry-performance-and-privacy) requires
+receipt checks on the exact distributed build. Beta testing is scheduled for
+December 7–11; observed usage and interview results will follow collection.
+
+### Follow-up device verification — 2026-12-05
+
+The installed configuration-free APK could not initialize Firebase. Rebuilding
+unchanged main `e0658e5` with the team's local, git-ignored configuration resolved
+that installation issue. The configured debug APK was installed on a physical
+Galaxy S22 without clearing app data.
+
+| Check | Observed result |
+| --- | --- |
+| Firebase initialization | Successful |
+| Product events | Seven distinct events: `screen_view`, `search_submit`, `search_result`, `article_open`, `analysis_view`, `comparison_open`, `comparison_page` |
+| Firebase Analytics uploads | **Five app-scoped uploads received HTTP 204 responses**, 00:09:33–00:12:04 KST |
+| Related unit tests | **53 passed**, zero failures/errors/skips; APK assembly and installation succeeded |
+
+![Physical-device event and upload evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.png)
+
+The [sanitized log extract](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.txt) and [build/test evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.json) retain timestamps,
+APK hash and verification scope. The figure summarizes actual Android/GmsCore
+logs; it is not a Firebase Console screenshot. App-scoped upload starts are
+paired with successful responses on the same service worker. These are manual
+debug events, not organic user activity or beta results. Debug logging was
+turned off after collection; the configured APK remains installed.
+
+This verifies Analytics transport acceptance. Console DebugView visibility,
+all 19 event types, Crashlytics/ANR delivery, Performance dashboard traces and
+the signed store build still require their separate checks. No zero-crash rate
+or measured production latency is claimed. This follow-up is dated December 5
+and is not represented as part of the December 4 submission snapshot.

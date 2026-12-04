@@ -88,6 +88,18 @@
     "evidence/iteration-5/specs/features/telemetry.md": {
       "sha256": "1a9442dade2dc20476a9374ef5d8826c96182f4a1b56b2596467c0954e3231cd",
       "purpose": "UAT cycle 2, alpha follow-up or telemetry source record"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.json": {
+      "sha256": "c70e4ca3a5646adabc439ee50a774cc7923de0ae0d86935a3b3a6a232da09af3",
+      "purpose": "2026-12-05 physical-device Firebase Analytics transport verification"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.txt": {
+      "sha256": "ba3f174343e1b58353741035943d978e519c1578df2e8fd5b48e8261ed4208b6",
+      "purpose": "2026-12-05 physical-device Firebase Analytics transport verification"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.png": {
+      "sha256": "be6d50e90a61a83b41045949544b1137489f26e5311924b8045b409bcd07a5d7",
+      "purpose": "2026-12-05 physical-device Firebase Analytics transport verification"
     }
   }
 }

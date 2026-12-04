@@ -7,7 +7,9 @@
     },
     "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-judgments-v2.csv": {
       "source": "docs/ai-evaluation/iteration-5/results/corpus18-semantic-judgments-v2.csv",
-      "sha256": "915d0e095948675866a80054cf77729aa162051f29464257dec3637b0973a3ba"
+      "sha256": "915d0e095948675866a80054cf77729aa162051f29464257dec3637b0973a3ba",
+      "published_sha256": "993de71aa133146208f40d9505a9fc4e1ba7f14833f07fc2f305f374e9a8182f",
+      "export_note": "CSV record delimiters normalized to LF; parsed cell values verified unchanged. sha256 above identifies the original source bytes."
     },
     "evidence/iteration-5/tests/fixtures/ai_evaluation/iteration5-30events-20261204.zip": {
       "source": "tests/fixtures/ai_evaluation/iteration5-30events-20261204.zip",
@@ -31,7 +33,9 @@
     },
     "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-pairs.csv": {
       "source": "docs/ai-evaluation/iteration-5/results/correlation-v2-pairs.csv",
-      "sha256": "b06a4666726e5102929ffe718ce4b3059fcd91694dfc4161729452811791bf97"
+      "sha256": "b06a4666726e5102929ffe718ce4b3059fcd91694dfc4161729452811791bf97",
+      "published_sha256": "58321924cba0c76ce5896def43ecaf42c5e7ff707fe1d33aabef25e53b8838ec",
+      "export_note": "CSV record delimiters normalized to LF; parsed cell values verified unchanged. sha256 above identifies the original source bytes."
     },
     "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-readback-audit.json": {
       "source": "docs/ai-evaluation/iteration-5/results/correlation-v2-readback-audit.json",
@@ -55,7 +59,9 @@
     },
     "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-llm-judgments.csv": {
       "source": "docs/ai-evaluation/iteration-5/results/corpus18-llm-judgments.csv",
-      "sha256": "c0ee8e5d20f0e60c554ed1c1740a04c00b1b3175bd4be9da8aa6cb999fb0911e"
+      "sha256": "c0ee8e5d20f0e60c554ed1c1740a04c00b1b3175bd4be9da8aa6cb999fb0911e",
+      "published_sha256": "27de2cca25245f1746ff17b39fbf7b29614d7c304be19851006039be150adee7",
+      "export_note": "CSV record delimiters normalized to LF; parsed cell values verified unchanged. sha256 above identifies the original source bytes."
     },
     "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-validation.json": {
       "source": "docs/ai-evaluation/iteration-5/results/corpus18-validation.json",

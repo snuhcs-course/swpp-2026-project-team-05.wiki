@@ -70,6 +70,22 @@
     "evidence/iteration-5/docs/ai-evaluation/iteration-5/corpus18-input-manifest.json": {
       "source": "docs/ai-evaluation/iteration-5/corpus18-input-manifest.json",
       "sha256": "7691afe85b7f8da8a77d2074b3c38b11d4ab3344981d97080f1dd13c00798470"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-uat-cycle2-readback-20261204.json": {
+      "sha256": "ed88d9357934b044b6ef8d01ebcd9bee2c1967ad01e8a25da5adb67b57b6d513",
+      "purpose": "UAT cycle 2, alpha follow-up or telemetry source record"
+    },
+    "evidence/iteration-5/specs/testing/alpha-feedback-ui.spec.md": {
+      "sha256": "4869955e95879266de32d82e7e0c13e9f78beea07c4fb0898d6052af04cce767",
+      "purpose": "UAT cycle 2, alpha follow-up or telemetry source record"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-alpha-summary-20261130.md": {
+      "sha256": "a014707b4ae9a8987c92201dae4ad7e3b70f435042543c6072c0d2eea907d79f",
+      "purpose": "UAT cycle 2, alpha follow-up or telemetry source record"
+    },
+    "evidence/iteration-5/specs/features/telemetry.md": {
+      "sha256": "1a9442dade2dc20476a9374ef5d8826c96182f4a1b56b2596467c0954e3231cd",
+      "purpose": "UAT cycle 2, alpha follow-up or telemetry source record"
     }
   }
 }

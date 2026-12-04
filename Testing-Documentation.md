@@ -739,3 +739,87 @@ The evaluation tooling passed 33 offline tests. Live model calls remain separate
 from application CI. Numerical acceptance thresholds were not finalized, so
 these results identify quality levels and repair priorities without declaring
 formal release acceptance.
+
+## 9. Iteration 5 UAT, alpha testing and telemetry
+
+### 9.1 UAT cycle 2
+
+Cycle 2 reused the five user stories from cycle 1: expression comparison, source
+traceability, feed browsing, search/category filtering, and saved articles.
+Testers followed the source sheet's Given/When/Then acceptance criteria,
+including normal use, boundaries, network failure and recovery. The three
+completed tester tabs record Galaxy S22/S25 devices.
+
+| Measure | Recorded result |
+| --- | --- |
+| Accepted / executed step executions | **113/113 (100%)** |
+| Executed / planned step executions | **113/114 (99.1%)** |
+| Not tested | **1**: unavailable-article detail, step 3.8 in Tester1 |
+| Satisfaction | **4.91/5 across 77 recorded item ratings** |
+
+Cycle 1 accepted 109/128 executed steps (85.2%). Cycle 2 records fewer
+unexecuted cases and higher acceptance, but the builds and prepared data differ;
+this is a descriptive comparison, not a controlled improvement experiment.
+Accepted steps still carry minor usability feedback about comparison separation,
+action labels, navigation context and search filters. These comments are not
+silently converted into failures or claimed resolved.
+
+[Cycle 2 source sheet](https://docs.google.com/spreadsheets/d/1BbBRFc4wzC3m7xY0IXb9M3TBZcyk4XEN1fpqdhUJ_Ko/edit?usp=drivesdk)
+contains the scenarios and individual answers. The source dates include
+2026-11-23 and a conflicting `2025.12.04` entry; the original cells are preserved.
+The [readback](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-uat-cycle2-readback-20261204.json) records the actual rows and denominators. These are
+functional acceptance results, not AI semantic-accuracy scores.
+
+### 9.2 In-class alpha and verified follow-up
+
+Four course participants tested FrameLESS on **2026-11-30**, completing five
+scenarios each without assistance: **20/20 completed tasks**. The team alpha
+summary records SUS scores 57.5, 77.5, 82.5 and 80.0: **74.4/100 on average
+(n=4)**. Task completion did not mean an absence of usability problems.
+
+| Feedback area | Change / verification |
+| --- | --- |
+| Clipped authentication actions | Increased usable button height and checked labels at normal/enlarged font sizes in both themes. |
+| Tutorial persistence and guidance | Hide completed Reader guidance, retain explicit replay and align coaching with automatic selection. |
+| Unclear expression interaction | Add temporary press feedback, including repeated presses and scroll cancellation. |
+| Comparison context and visual consistency | Restore category/current-publisher context; remove trailing separators and align headings/search styling. |
+
+The [11/30 regression record](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/specs/testing/alpha-feedback-ui.spec.md) reports **264 JVM tests and 18
+physical-device cases passed** on a Galaxy S22, with build, lint and coverage
+tasks completed. [PR #141](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/141)
+links the initial implementation. Remaining manual checks are listed in that
+record; this is not a claim that every alpha suggestion is closed. Analysis
+usefulness, redundant contrasts and comparison readability also motivated the
+separate AI evaluation in Sections 7–8. No issue severity is invented where the
+source summary did not assign one. The [alpha evidence summary](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-alpha-summary-20261130.md)
+preserves the source counts and follow-up boundaries.
+
+### 9.3 Telemetry: implemented collection and beta measures
+
+**Android telemetry is implemented** with Firebase Analytics, Crashlytics and
+Performance Monitoring. Analytics records the fixed core interaction events;
+Crashlytics captures crashes/ANRs and handled request failures; Performance
+Monitoring records startup, HTTP requests and the `analysis_display` trace.
+Firebase is enabled in configured builds; builds without the ignored
+`google-services.json` use a no-op implementation.
+
+| User goal | Recorded signals / intended measure |
+| --- | --- |
+| Read and compare coverage | `article_open`, `analysis_view`, `comparison_open`, `comparison_page`: comparison engagement/depth and analysis display time. |
+| Check original reporting | `original_open`: source-checking use after comparison. |
+| Find and save articles | `search_submit`, `search_result`, `save_toggle`: search outcomes and successful save actions. |
+| Use a stable, responsive app | Crash/ANR reports, `api_error`, startup/HTTP/analysis traces: failures and latency distributions. |
+
+The [telemetry specification](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/specs/features/telemetry.md) documents all 19 event names,
+parameter/privacy rules, targets and deterministic ViewModel tests. It excludes
+account details, search text, article IDs and article contents. Known coverage
+limits remain: Home/News/MY share a legacy route code, and the portal category
+control does not yet emit `category_select`.
+
+Implementation verification is distinct from release-build receipt and beta
+outcomes. The [beta plan](Beta-Testing-Plan#6-telemetry-performance-and-privacy)
+requires dashboard receipt checks on the exact distributed build. No such
+FrameLESS release-build receipt evidence was available in this documentation
+update, so no zero-crash rate, measured task funnel or production latency is
+claimed. Beta testing is scheduled for December 7–11; its observed usage and
+interview results will be added after collection.

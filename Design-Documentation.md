@@ -3,21 +3,19 @@
 ## Table of contents
 
 * [1. Document Revision History](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#1-document-revision-history)
-* [2. System Design](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#2-system-design)
-  * [2.1. System Architecture](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#21-system-architecture)
-  * [2.2. Components and Technologies](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#22-components-and-technologies)
-  * [2.3. Main Request Flow](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#23-main-request-flow)
-  * [2.4. Comparison Method](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#24-comparison-method)
-  * [2.5. Evidence Validation and Analysis States](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#25-evidence-validation-and-analysis-states)
-  * [2.6. Data Models and API](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#26-data-models-and-api)
-  * [2.7. Android and Web Apps](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#27-android-and-web-apps)
-  * [2.8. Design Decisions and Neutrality](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#28-design-decisions-and-neutrality)
-  * [2.9. Security and Privacy](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#29-security-and-privacy)
-* [3. Iteration 4 Status and Planned Design Changes](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#3-iteration-4-status-and-planned-design-changes)
-* [4. Design Patterns](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#4-design-patterns)
-* [Appendix. Iteration 1 Design (History)](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#appendix-iteration-1-design-history)
-* [Appendix. Iteration 2 Design (History)](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#appendix-iteration-2-design-history)
-* [Appendix. Iteration 3 Design (History)](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#appendix-iteration-3-design-history)
+* [2. System Design]()
+  * [2.1. System Architecture]()
+  * [2.2. Components and Technologies]()
+  * [2.3. Main Request Flows]()
+  * [2.4. Analysis Data]()
+  * [2.5. Evidence Validation and Analysis States]()
+  * [2.6. Data Models and API]()
+  * [2.7. Android and Web Apps]()
+  * [2.8. Design Decisions and Neutrality]()
+  * [2.9. Security and Privacy]()
+* [3. Iteration 5 Status and Remaining Work]()
+* [4. Design Patterns]()
+* [Appendix. Iteration 1–4 Design (History)]()
 
 Testing plans and results are in the separate **Testing Documentation** page.
 
@@ -32,138 +30,115 @@ Testing plans and results are in the separate **Testing Documentation** page.
 | Rev.2.1 | 2026-10-23 | Updated the design to reflect the integrated login and analysis history, Reader evidence rules, API behavior, and current implementation status. |
 | Rev.3.0 | 2026-11-06 | Replaced the Iteration 2 flow with the news reading app: analysis prepared offline and stored in the database (rubric v5), news tables and `/api/v1`, Web client, search, saved articles, and followed publishers. Kept Iteration 2 as an appendix. |
 | Rev.4.0 | 2026-11-20 | Added guest reading, Android offline reading of saved articles (Room), link analysis with the staged A–G pipeline (v6) and daily limits, the Economy category and economic lens, the first-run tutorial, and in-app reading of compared articles. Recorded the planned event-level analysis redesign and reading-interaction changes from the 2026-11-19 team meeting. Kept Iteration 3 as an appendix. |
+| Rev.5.0 | 2026-12-04 | Described the event-batch analysis data (event-level issues, reciprocal comparisons, every noticeable comparison with its own reason, view cards, wording tone), the Android four-tab portal with topic feed, Home trends and highlights, images, reactions, annotation dock and comparison sheet, verified email and Google and Kakao sign-in, login throttling, telemetry and problem reports. Retired the link-analysis UI. Documented two design patterns in detail. Kept Iterations 1–4 as appendices. |
 
-This revision describes branch `iteration-4-demo` at commit [`[9da4d12](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/9da4d12)`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/9da4d12) (2026-11-20). Its application code is the same as `main` at [`[71bfe87](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/71bfe87)`](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/71bfe87) (2026-11-18); later commits on the branch add documentation and the demo video. Work merged into `main` after the demo branch, and Android UI branches not yet merged, are listed in §3.
+This revision describes `main` at commit [e0658e5](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/e0658e5) (2026-12-04, PR #160). The `iteration-5-demo` branch was cut from `main` at `eaece99` (PR #157) and adds only its README; PRs #159 and #160 are on `main` but not in the demo branch. Work on branches not merged into `main` is listed in §3.
 
 # 2. System Design
 
 ## 2.1. System Architecture
 
-FrameLESS is an Android app and a Web client backed by a Django API deployed as a Vercel function in the Seoul region (`icn1`). Anyone can browse, search, and read stored articles with their stored analysis; signing in adds saved articles and followed publishers. Analysis for the feed is prepared offline and written to PostgreSQL through import commands, so reading an article never calls a model.
+FrameLESS is an Android news app with a Web client, backed by a Django API deployed as a Vercel function in the Seoul region (`icn1`) and a Supabase PostgreSQL database. Readers browse news topics, open one publisher's article, and read stored annotations that show how other outlets worded the same point. Anyone can read without an account; an account adds saved articles, publisher subscriptions, and reactions.
 
-The one exception is **link analysis** (Android): a reader pastes an article link, and the server finds related coverage, runs the staged A–G analysis with a model during that request, and imports the result. These clusters are hidden from the feed.
+All analysis is prepared before reading. The team's event-batch pipeline gathers the coverage of one event, analyzes it with a strong model, and writes reviewed rows to PostgreSQL through an import command. **No read request calls a model.** The only request-time model path left is the legacy link-analysis API, which no longer has a UI in either client.
 
 ```mermaid
 flowchart LR
-    ANDROID["Android app<br/>Room cache for saved articles"] --> API["Django API /api/v1"]
-    WEBAPP["Web app"] --> API
-    API --> DB[("PostgreSQL")]
-    PIPE["Offline analysis code<br/>Claude Opus, outside the repository"] --> GOLD["JSON files<br/>server/fixtures/gold_v5"]
-    GOLD --> IMPORTER["import_gold_dataset"]
-    ECON["Offline economic pipeline<br/>outside the repository"] --> NEWSIMP["import_news_dataset"]
-    IMPORTER --> DB
-    NEWSIMP --> DB
-    API -->|"link analysis only"| STAGED["Staged A-G analysis v6<br/>server/analysis/staged"]
-    STAGED --> SEARCH["NAVER search,<br/>article websites"]
-    STAGED --> LLM["Gemini via OpenRouter"]
+    subgraph Clients
+        AND["Android app<br/>Kotlin, Compose, MVVM, Room"]
+        WEB["Web app<br/>React, TanStack Query"]
+    end
+    AND --> API["Django API /api/v1<br/>Vercel icn1"]
+    WEB --> API
+    API --> DB[("Supabase PostgreSQL")]
+    API --> WX["Open-Meteo<br/>weather"]
+    API --> MK["NAVER stock API<br/>market quotes"]
+    API --> MAIL["Gmail SMTP<br/>verification codes"]
+    AND --> IDP["Google and Kakao<br/>sign-in"]
+    AND --> FB["Firebase<br/>Analytics, Crashlytics, Performance"]
+    AND --> IMG["Supabase Storage<br/>article images"]
+    PIPE["Event-batch analysis pipeline<br/>Claude Opus, NAVER search"] --> DS["Reviewed dataset JSON"]
+    DS --> IMP["import_news_dataset<br/>and patch steps"]
+    IMP --> DB
+    CRON["Vercel cron, daily"] --> API
 ```
 
 ## 2.2. Components and Technologies
 
 | Component | Responsibility | Main code |
 | --- | --- | --- |
-| News API | Validate input, require a session, build JSON responses | `server/api_v1.py` |
-| Read queries | Feed pages, signed cursors, article detail, analysis projection | `server/news_queries.py` |
-| Search, saved articles, follows | Search rules, saved articles, followed publishers | `server/article_search.py`, `server/saved_articles.py`, `server/publisher_follows.py` |
-| Accounts | Registration, login, sessions | `server/api_v1.py`, `server/authentication.py`, `ui/viewmodel/AuthViewModel.kt`, `data/AuthRepository.kt` |
-| Data import | Convert `gold_v5` files and other reviewed datasets and write validated rows | `server/gold_dataset.py`, `server/news_import.py`, `import_gold_dataset`, `import_news_dataset` |
-| Link analysis | Validate the link, check stored URLs, discover related coverage, run the staged analysis, import the result, enforce daily limits | `server/api_v1.py` (`link_analyses`), `server/analysis/staged/` |
-| Economic lens | Validate the stored lens and project it for the Reader | `server/economic_lens.py` |
-| Stored analysis source | The JSON files the importer reads | `server/fixtures/gold_v5/` |
-| Android | Feed, Reader, saved screens, link-analysis sheet, tutorial, with their state and data access | `ui/FrameLESSApp.kt`, `ui/screens/NewsFeedScreen.kt`, `ui/screens/NewsReaderScreen.kt`, `ui/screens/NewsSavedScreen.kt`, `ui/screens/LinkAnalysisSheet.kt`, `ui/screens/OnboardingScreen.kt`, `ui/viewmodel/NewsViewModel.kt`, `ui/viewmodel/TutorialViewModel.kt`, `data/NewsRepository.kt`, `data/NewsApi.kt` |
-| Android offline cache | Keep the body and analysis of saved articles on the device | `data/NewsCache.kt`, `data/local/` (Room database, DAO, entities) |
-| Web | Login and guest entry, feed and search, Reader with analysis rail and economic lens, saved list | `web/src/pages/` |
+| News API | Topic feed, article feed and search, article detail, analysis, saved articles, subscriptions | `server/api_v1.py`, `server/news_queries.py`, `server/article_search.py`, `server/saved_articles.py`, `server/publisher_follows.py`, `server/publisher_ordering.py` |
+| Home data | Recent-read trends, reaction-based issues, breaking keywords, weather, market quotes | `server/trends.py`, `server/reactions.py`, `server/weather.py`, `server/markets.py` |
+| Analysis projections | Turn stored JSON into the Reader payload after validation: view card, event frame and issues, economic lens, wording tone | `server/view_card.py`, `server/event_issues.py`, `server/economic_lens.py`, `server/wording_tone.py` |
+| Accounts | Registration with email verification, login, password reset, Google and Kakao sign-in, sessions, throttling | `server/auth_api.py`, `server/authentication.py`, `server/auth_throttle.py`, `server/auth_ownership.py` |
+| Data import and repair | Validate and write reviewed datasets, article images, body formatting; offline repair of reciprocal comparisons | `server/news_import.py`, `server/article_images.py`, `server/article_body_formatting.py`, `server/comparison_repair.py`, `import_news_dataset`, `set_article_images` |
+| Legacy link analysis | Staged A–G pipeline for a pasted URL (API only) | `server/analysis/staged/` |
+| Android | Four-tab portal, Reader, comparison sheet, accounts, tutorial, telemetry | `ui/FrameLESSApp.kt`, `ui/screens/*`, `ui/viewmodel/*`, `data/*`, `telemetry/*` |
+| Android local data | Room cache of article detail, analysis, and saved articles; in-memory read cache | `data/NewsCache.kt`, `data/NewsReadCache` (in `data/`), Room entities |
+| Web | Guest and email login, article feed and search, Reader with analysis rail, frame box, issues, view card, economic lens, saved list | `web/src/pages/` |
 
-**Technologies.** Android: Kotlin, Jetpack Compose, Material 3, `ViewModel`, `HttpURLConnection`, `org.json`. Server: Python, Django 5.2, `trafilatura` and `lxml` (extraction), `jsonschema` (output validation), `psycopg` (PostgreSQL), `google-genai`. Web: React 19, `react-router-dom`, TanStack Query, Tailwind CSS, Vite. Android adds `androidx.security:security-crypto`, `material-icons-core`, and Room 2.8 (local cache). The staged analysis adds `kiwipiepy` (Korean morphological analysis) and `httpx`. GitHub Actions runs the Web, backend, and Android jobs.
+**Technologies.** Server: Python, Django 5.2, PostgreSQL (`psycopg`), Supabase Storage for images. Android: Kotlin, Jetpack Compose, Material 3, `ViewModel` with `StateFlow`, Room, `androidx.security:security-crypto` (session), Credential Manager (Google) and the Kakao SDK, Firebase Analytics, Crashlytics, and Performance Monitoring (only when the build has `google-services.json`). Web: React 19, TanStack Query, Tailwind, Vite. Offline pipeline: Claude Opus through the Claude Code CLI, NAVER News Search, KR-SBERT sentence similarity. CI: GitHub Actions runs the Web, backend, and Android jobs on every pull request.
 
-## 2.3. Main Request Flow
+## 2.3. Main Request Flows
+
+**Discovery.** Android's Home and News tabs read **topics**, not articles: `GET /api/v1/stories` returns one entry per story cluster with a representative article and the number of publishers, so coverage of one event does not repeat as adjacent rows. Home adds `GET /api/v1/trends` (five topics ordered by distinct readers in the last three hours, topped up with the latest topics), `GET /api/v1/home-highlights` (Issue: topics with the most reactions in 24 hours; Breaking: recent articles matched by title keywords), `GET /api/v1/weather`, and `GET /api/v1/markets`. Weather and market responses are cached by the Vercel CDN (60 seconds in the client, up to 15 and 5 minutes at the edge). Web keeps the article-level feed `GET /api/v1/articles`.
+
+**Reading.**
 
 ```mermaid
 sequenceDiagram
-    participant C as Android or Web client
+    participant C as Android or Web
     participant A as Django API
     participant D as PostgreSQL
-    C->>A: GET /api/v1/articles
-    A->>D: Feed query
-    A-->>C: Article rows and next cursor
     C->>A: GET /api/v1/articles/{id}
-    A-->>C: Exact title and body
+    A->>D: Article, images, formatting, saved state
+    A-->>C: Exact title and body, images, body_formatting, economic lens
     C->>A: GET /api/v1/articles/{id}/analysis
-    A->>D: Findings, propositions, comparisons
-    A-->>C: State and findings, with up to three publisher pages each
+    A->>D: Findings, comparisons, cluster contexts
+    A-->>C: findings with comparison pages, view_card, frame, economic
+    C->>A: POST /api/v1/articles/{id}/view (Android)
+    A->>D: Upsert one view per reader and article
+    C->>A: GET or PUT /api/v1/articles/{id}/reactions (Android)
 ```
 
-Selecting a marker uses data already loaded and sends no request. A failed analysis request leaves the article readable. The bearer token is optional on these three requests: a guest gets the same article and analysis, and a signed-in reader also gets saved state. The feed loads its next page when the reader taps a "more" button.
+Selecting a highlight uses data already loaded and sends no request. A failed analysis request leaves the article readable. Reading endpoints accept an optional bearer token. A guest is identified for trends only by an opaque `X-Guest-Viewer` value from which the server derives `viewer_key`.
 
-**Offline (Android).** When the network fails, a signed-in Android reader can reopen a saved article whose body and verified analysis are already in the Room cache. Search, the Following feed, and saving or unsaving do not work offline.
+**Caching and offline (Android).** `NewsRepository` keeps recent responses in memory (lists, search, and Saved for 60 seconds; publishers for 5 minutes; article detail and verified analysis for 5 minutes) and shares concurrent identical requests. Article detail and analysis are also kept in Room, and analysis is accepted only if its `source_content_hash` matches the article. Without a network, a signed-in reader can reopen saved articles whose body and analysis are already cached; search, feeds, and writes need the network. The cache key never contains the bearer token.
 
-**Link analysis (Android).**
+**Daily maintenance.** A Vercel cron calls `GET /api/internal/trends/cleanup` once a day with `CRON_SECRET` to delete old view rows.
 
-```mermaid
-sequenceDiagram
-    participant C as Android app
-    participant A as Django API
-    participant D as PostgreSQL
-    participant W as NAVER and article websites
-    participant M as Gemini via OpenRouter
-    C->>A: POST /api/v1/link-analyses {url}
-    A->>D: Stored URL?
-    alt already stored
-        A-->>C: article_id, status existing
-    else new link
-        A->>A: Check daily limits and the analysis slot
-        A->>W: Fetch source, discover and verify up to three related articles
-        A->>M: Staged A-G questions (S2, S4a, S4b)
-        A->>D: Import as a cluster hidden from the feed, record usage
-        A-->>C: article_id, status created, highlight_count
-    end
-    C->>A: GET /api/v1/articles/{id} and /analysis
-```
+## 2.4. Analysis Data
 
-The request is synchronous (the Android read timeout is five minutes), and one link analysis runs at a time per server process.
+### 2.4.1. Event-batch pipeline
 
-## 2.4. Comparison Method
-
-The data in the database is generated by the team's offline analysis code with Claude Opus. That code is outside this repository: `gold2_tools.py` searches, fetches, and selects articles; `gold_brief.md` and `issue_brief.md` are the model instructions; `gold_to_app_json.py` writes the JSON in `server/fixtures/gold_v5/`.
+The data in the database is produced in batches of about ten events (batches `ps_matrix4` to `ps_matrix9`) by the team's pipeline, run with Claude Opus. Its scripts are being moved into the repository on the unmerged branch `feat/staged-enrichment` (`pipeline/`); on `main`, the repository contains the import, validation, projection, and repair code.
 
 ```mermaid
 flowchart TD
-    A["Input: one source article S"] --> B
-
-    subgraph SEARCH["1. Find related coverage"]
-        B["LLM: read S, write 2-4 search queries"] --> C["Code: NAVER News search"]
-        C --> D["Code: fetch candidate bodies, split sentences"]
-        D --> E["LLM: choose up to 5 same-event articles from other publishers"]
-        E --> F["Code: write the numbered input<br/>S + A1-A5"]
-    end
-
-    F --> G
-
-    subgraph RUBRIC["2. Rubric analysis"]
-        G["LLM annotation<br/>find same-content sentences, separate reporter wording,<br/>assign A-G code and strength"] --> H["LLM review (separate call)<br/>recheck quotes, speaker, same content, code"]
-        H --> I{"Item passes?"}
-        I -- "No" --> W["Withheld: dropped<br/>reason recorded, not stored in the database"]
-        I -- "Yes" --> J["A-G result<br/>different / same / absent per comparison article"]
-    end
-
-    J --> K
-    J --> N
-
-    subgraph MAP["3. Issue map"]
-        K["LLM build: issues x outlets, headline framing,<br/>issue-level findings"] --> L["LLM verify (separate call)"]
-        L --> M["Code: render page, check quotes"]
-    end
-
-    subgraph STORE["4. Product data"]
-        N["Code: app-format JSON, gold_v5"] --> O["Code: import_gold_dataset<br/>validate sentence and marker positions, atomic write"]
-        O --> P[("PostgreSQL")]
-        P --> Q["Android, Web: read stored analysis only<br/>no LLM call on read requests"]
-    end
+    D["days: list the day's politics and society articles<br/>group those that share title words into events with 3 or more outlets"] --> P["pick: a person chooses events and a reference article"]
+    P --> AN["analyze, per event:<br/>collect other outlets with NAVER search and same-event checks<br/>issues and positions across outlets<br/>A-G highlights in reporter wording"]
+    AN --> EX["expand: for each highlight, keep every comparison a reader would notice<br/>KR-SBERT candidates, then model judgment<br/>tone of each wording"]
+    EX --> DSET["dataset: convert to the import schema<br/>check the import on local SQLite"]
+    DSET --> CARD["cards: a view card per article"]
+    CARD --> QC{"qc: a separate model call<br/>reads each comparison and card"}
+    QC -- "fail" --> DROP["drop the item or the event"]
+    QC -- "pass" --> IMP["import: backup, dry run, import_news_dataset"]
+    IMP --> PATCH["patch: store comparisons in both directions,<br/>tones and view cards"]
+    PATCH --> DB[("PostgreSQL")]
 ```
 
-The issue map (stage 3) is a review artifact and is not stored in the database. Finding counterpart sentences, separating reporter wording from attributed speech, and assigning a code are model decisions, made in one annotation call and rechecked in a separate review call.
+What changed from Iteration 4:
 
-**Comparison rubric (v5).** The rubric distinguishes information differences (what an article includes) from expression differences (how the same content is worded). Only expression differences are coded A–G. A candidate pair must pass every condition below:
+- **Event level.** Issues, positions, and the view card are computed over all collected outlets of an event, not from one source article's point of view.
+- **Both directions.** When article A has a comparison to article B, the reverse comparison from B to A is stored too, so a reader who follows a comparison lands on an analyzed article. `comparison_repair.py` adds missing reverse rows to existing data conservatively (inserts only, reusing existing evidence).
+- **Every noticeable comparison.** A highlight can carry comparisons to every outlet that words the same point differently; the API returns one page per publisher, with no limit of three.
+- **Per-comparison reason.** Each comparison stores its own category and reason (`comparison_summary`), because two outlets can differ from the source in different ways.
+
+### 2.4.2. Comparison rubric (A–G, v5)
+
+The A–G rubric of Rev.3.0 is unchanged and still decides what becomes a highlight.
+
+The rubric distinguishes information differences (what an article includes) from expression differences (how the same content is worded). Only expression differences are coded A–G. A candidate pair must pass every condition below:
 
 | Step | Question | Rule |
 | --- | --- | --- |
@@ -185,49 +160,37 @@ The issue map (stage 3) is a review artifact and is not stored in the database. 
 
 A candidate is withheld if it fails any condition above or falls under its code's exclusions. A withheld candidate is not stored or displayed; this does not mean that no difference exists. Strength (1 or 2) stays in the source files and is not stored in the database.
 
+### 2.4.3. Article-level and event-level views
+
+| View | Stored as | Shown in | Content |
+| --- | --- | --- | --- |
+| View card | `Article.frame_context["view_card"]` | Android, Web (politics, society, and economy) | One sentence on what this article focuses on about its event, and the other outlets grouped by side: this article's side, neutral or fact, the other side (or favor, neutral, blame when the article itself takes no side). Outlets appear as logos that open their articles |
+| Wording tone | `Article.frame_context["wording_tone"]` | Android comparison sheet, Web | For each highlighted wording and each compared wording: `POS` (기대·긍정), `FACT` (사실 전달), `NEG` (우려·비판). Used to group the comparison list |
+| Event frame and issues | `StoryCluster.issue_table`, `Article.frame_context` | Web | The event in one line, what this article puts in front (its own position, the voices it foregrounds, or the fact its headline adds), its frame (Media Frames Corpus categories), and the event's issues with the positions outlets take |
+| Economic lens | `Article.economic_context` | Android, Web (economy) | The event keyword and the article's view in its own words with a stance; the view card replaced the former table of other outlets |
+
+All four are produced offline and reviewed; the API validates them against the stored text and passes them on, and drops any part that refers to an invisible article.
+
 **Known limits.**
 
-- A–G covers only the same content worded differently. Inclusion, voice selection, and headline framing are visible only in the issue map, which is not stored.
-- Comparisons are anchored on one source article, so a difference between two comparison articles is not captured.
-- The verb groups and certainty stages are the team's working hypothesis. The literature provides marker lists, not grades.
-- The evidence base for the rubric categories is Recasens et al. (2013); Martin and White (2005); Saurí and Pustejovsky (2012); and Korean media-language studies such as 김병건 (2016) and 김병홍 (2018).
-
-**Staged A–G analysis (v6, link analysis only).** Link analysis cannot wait for the offline Opus workflow, so it uses a pipeline in the repository where code builds every structure and the model only chooses among options:
-
-| Stage | Done by | Work |
-| --- | --- | --- |
-| S0 | Code | Tokenize sentences with Kiwi (content words, parts of speech, quotations, clause endings) |
-| S1 | Code | Pair source and comparison sentences by character-pair similarity |
-| S2 | Model (low effort) | For each pair: actor, action, scene, and kind of each sentence; code decides same event, naming pair, or no pair |
-| S3 | Code | Candidates: runs of up to three words in one sentence that the other lacks |
-| S4a | Model (low effort) | For each candidate: counterpart words, whose words, kind of difference |
-| S5a | Code | Word lists (staged lexicon) and parts of speech decide what is and is not a difference and assign the A–G letter |
-| S4b | Model (medium effort) | Whether the two expressions name the same thing, which is stronger, whether a reader would notice |
-| S5b–S6 | Code | Keep at most two items per sentence pair; write explanations from templates |
-
-The model is `google/gemini-3.8-flash` through OpenRouter (`FRAMELESS_STAGED_MODEL`). Feed data still comes from the offline v5 workflow above, so the two paths can judge the same kind of wording differently.
-
-**Economic lens (Economy category).** Economy articles often agree on facts and differ in what they put in front. For an economy cluster, each article may carry an `economic_context`: the event as a keyword (for example 한은 기준금리 2.50%로 인하) and one or two views in the article's own words, each with a stance (`CONCERN`, `OPTIMISM`, `LIMITED`, `OBSERVED`) and, for observed changes, a direction (`UP`, `DOWN`, `SWING`). The lens is produced by an offline economic pipeline and reviewed before import; the API never computes it. Rules extract the event keyword and the view phrase, and a model answers only the closed questions the rules leave open. The importer rejects a lens outside economy clusters or one whose phrase is not in the cited sentence. The lens does not judge whether an article is right or biased.
+- A–G covers only the same content worded differently. Inclusion and voice selection appear only as issue positions and view-card groups.
+- A person chooses each event and its reference article, so coverage follows the team's choices, not all news.
+- Tone and view-card sides are model judgments checked by a second model call and spot-checked by a person, not by a full human evaluation (NFR-04, NFR-05).
+- The verb groups and certainty stages of the rubric remain the team's working hypothesis.
 
 ## 2.5. Evidence Validation and Analysis States
 
-JSON becomes database rows only through the importer.
+JSON becomes database rows only through the importer and the patch steps.
 
 ```sh
-python manage.py import_gold_dataset server/fixtures/gold_v5 --dry-run
-python manage.py import_gold_dataset server/fixtures/gold_v5 --replace-news
+python manage.py import_news_dataset reviewed-news.json --dry-run
+python manage.py import_news_dataset reviewed-news.json
+python manage.py set_article_images images.json --dry-run
 ```
 
-The importer fetches article text first, then writes everything in one transaction. It rejects the dataset unless:
+The importer writes in one transaction and rejects the dataset unless every sentence and marker occurs at its offsets in the stored title or body, categories are distinct A–G codes, every comparison target is a visible article of the same event, an existing article's text is unchanged (`content_hash`), and the optional economic, frame, view-card, and formatting fields pass their own validators. Images are registered separately and never change the body or analysis offsets. Passing proves grounding, not semantic correctness.
 
-- each sentence occurs exactly once in the stored title or body, and each marker occurs exactly once in its sentence;
-- `categories` holds distinct A–G codes;
-- a comparison target is another article in the same cluster, with a shared proposition;
-- an existing article's text has not changed (`content_hash`).
-
-Passing proves grounding, not semantic correctness.
-
-`--replace-news` also deletes saved articles and follows, because they reference the replaced rows.
+When a later import moves an article to another cluster, comparisons that were analyzed together are kept (PR #138).
 
 | Analysis state | Reader behavior |
 | --- | --- |
@@ -238,18 +201,6 @@ Passing proves grounding, not semantic correctness.
 
 ## 2.6. Data Models and API
 
-**Persistent data.** The server stores accounts, sessions, news articles, stored analysis, saved articles, and followed publishers.
-
-| Model | Purpose and stored data |
-| --- | --- |
-| `UserAccount` (`frameless_user_account`) | Stores the account name, optional email, developer flag, and password hash. |
-| `AuthSession` (`frameless_auth_session`) | Stores a SHA-256 digest of the opaque bearer token and its expiry; sessions expire after 30 days. |
-| `AnalysisRecord` (`frameless_analysis_record`) | Reused to count link analyses: one row per paid run with a hash of the caller's address, not tied to an account. |
-
-`StoryCluster.category` now includes `ECONOMY` (migration `0011`). `Article.economic_context` holds the economic lens (nullable JSON). A short-lived `StoryCluster.economic_comparison` field was removed in migration `0012`.
-
-**Android local data.** A Room database (`FrameLESSDatabase`) caches saved articles and their analysis per account: `CachedArticleEntity`, `CachedAnalysisEntity`, and `CachedSavedArticleEntity`. It is a read cache, not a second news database; the server remains the source of truth.
-
 ```mermaid
 erDiagram
     Publisher ||--o{ Article : "publishes"
@@ -259,32 +210,31 @@ erDiagram
     SharedProposition |o--o{ ExpressionFinding : "shared by"
     ExpressionFinding ||--o{ FindingComparison : "compared by"
     Article ||--o{ FindingComparison : "target of"
+    Article ||--o{ ArticleImage : "has"
+    Article ||--o{ ArticleView : "read as"
+    Article ||--o{ ArticleReaction : "reacted to"
+    UserAccount ||--o{ ArticleReaction : "reacts"
     UserAccount ||--o{ SavedArticle : "saves"
     Article ||--o{ SavedArticle : "saved as"
     UserAccount ||--o{ UserPublisherFollow : "follows"
     Publisher ||--o{ UserPublisherFollow : "followed by"
+    UserAccount ||--o{ AuthSession : "signs in"
+    UserAccount ||--o{ AuthIdentity : "linked to"
 
-    Publisher {
-        string code UK
-        string name_ko
-    }
     StoryCluster {
         string category
         string analysis_status
         string analysis_version
+        json issue_table
     }
     Article {
         string canonical_url UK
-        string title
         text body_text
         string content_hash
-        datetime published_at
         bool is_feed_visible
         json economic_context
-    }
-    SharedProposition {
-        text normalized_proposition
-        text comparison_overview
+        json frame_context
+        json body_formatting
     }
     ExpressionFinding {
         text source_sentence_text
@@ -296,164 +246,236 @@ erDiagram
         text target_sentence_text
         text target_marker_text
         string target_owner
+        text comparison_summary
         int display_rank
+    }
+    ArticleImage {
+        int display_order
+        int body_offset
+        string url
+    }
+    ArticleReaction {
+        string kind
+        datetime reacted_at
+    }
+    ArticleView {
+        string viewer_key
+        datetime last_viewed_at
+    }
+    UserAccount {
+        string username UK
+        string email
+        datetime email_verified_at
+    }
+    AuthIdentity {
+        string provider
+        string subject
     }
 ```
 
-A finding is one displayable marker in one source sentence. A comparison is one sentence and marker in another article. Offsets are stored with both.
+| New in Iteration 5 | Purpose |
+| --- | --- |
+| `ArticleImage` (0018) | Ordered images with size, caption, and position in the body; files live in the public `article-images` bucket |
+| `Article.body_formatting` (0019) | Summary and caption ranges, bound to the article's `content_hash` |
+| `ArticleView`, `TrendState` (0014) | One row per reader and article for trends; a singleton with the current and previous trend snapshot |
+| `ArticleReaction` (0015) | One reaction per account and article: `RECOMMEND`, `LIKE`, `MOVED`, `ANGRY`, `SAD` |
+| `AuthThrottleBucket` (0016) | Short-lived counters for login and registration attempts, keyed by a hash |
+| `AuthIdentity`, `AuthChallenge`, `UserAccount.email_verified_at` (0020) | Google and Kakao identities; hashed one-time codes for email verification, password reset, and social sign-in |
+| `StoryCluster.issue_table`, `Article.frame_context` (0013) | Event issues and per-article frame, view card, and wording tone |
 
-**API.** Base URL `https://frameless-team05-api.vercel.app`. JSON over HTTPS. Login and registration return a bearer token. Reading endpoints (publishers, feed and search, article, analysis) accept an optional token; saved articles, followed publishers, the `FOLLOWING` feed scope, and `me` require one. The full contract, including error codes, is in `specs/product/news-app-v1.md`.
+Migration 0017 restricts tables to the backend role. Android's Room database (version 3) caches article detail, analysis, and saved articles per account; the server remains the source of truth.
 
-| Endpoint | Request | Response |
+**API.** Base URL `https://frameless-team05-api.vercel.app`, JSON over HTTPS, opaque bearer sessions (30 days). The full contract and error codes are in `specs/product/news-app-v1.md` and the feature specifications.
+
+| Area | Endpoints | Token |
 | --- | --- | --- |
-| `POST /api/v1/auth/register` | `email`, `username`, `password`, `password_confirmation` | `201` with bearer token, expiry, and account summary |
-| `POST /api/v1/auth/login` | `identifier` (email or username), `password` | Bearer token, expiry, and account summary |
-| `POST /api/v1/auth/logout` | Optional bearer token | `204`; deletes the session |
-| `GET /api/v1/auth/me` | Bearer token required | Current account summary |
-| `GET /api/v1/publishers` | Optional bearer token | Publishers, with follow state when signed in |
-| `PUT /api/v1/me/followed-publishers` | `publisher_codes` array | Followed publisher codes |
-| `GET /api/v1/articles` | Optional `category` (`POLITICS`, `SOCIETY`, `ECONOMY`), `scope` (`FOLLOWING` needs a token), `publisher`, `q`, `cursor`, `limit` (1–50) | Article rows and next cursor |
-| `GET /api/v1/articles/{id}` | Optional bearer token | Exact title and body, publisher, category, time, original URL, and economic lens where present |
-| `GET /api/v1/articles/{id}/analysis` | Optional bearer token | Analysis state and findings with comparisons |
-| `POST /api/v1/link-analyses` | `url`; optional bearer token | `article_id`, `status` (`existing` or `created`), `highlight_count`. `429 DAILY_LIMIT` over the daily limit, `429` with `Retry-After: 30` while busy |
-| `GET /api/v1/saved-articles` | Optional `cursor`, `limit` (1–50) | Saved article rows and next cursor |
-| `PUT`, `DELETE /api/v1/saved-articles/{id}` | Bearer token required | `PUT`: saved state and time. `DELETE`: `204` |
+| Discovery | `GET /api/v1/stories`, `GET /api/v1/articles` (`category`, `scope`, `publisher`, `q`, `cursor`, `limit`), `GET /api/v1/publishers` | Optional (`FOLLOWING` scope needs one) |
+| Home | `GET /api/v1/trends`, `GET /api/v1/home-highlights`, `GET /api/v1/weather`, `GET /api/v1/markets` | Optional or none |
+| Reading | `GET /api/v1/articles/{id}`, `GET /api/v1/articles/{id}/analysis`, `POST /api/v1/articles/{id}/view` | Optional |
+| Reactions | `GET`, `PUT`, `DELETE /api/v1/articles/{id}/reactions` | Required to change |
+| Library | `GET /api/v1/saved-articles`, `PUT`, `DELETE /api/v1/saved-articles/{id}`, `PUT /api/v1/me/followed-publishers` | Required |
+| Accounts | `register`, `login`, `logout`, `me`, `options`, `methods`, `email/start`, `email/verify`, `password/reset`, `social/challenge`, `social` under `/api/v1/auth/` | Mixed |
+| Legacy | `POST /api/v1/link-analyses` (no client UI), `POST /api/analyze` | Optional |
+| Internal | `GET /api/internal/trends/cleanup` | `CRON_SECRET` |
 
 ## 2.7. Android and Web Apps
 
-The Android app uses MVVM. `AuthViewModel` manages sign-in, `NewsViewModel` owns feed, search, saved, link-analysis, and Reader state, and `TutorialViewModel` owns the tutorial. `FrameLESSApp` routes between the feed, saved list, and Reader. Session data is kept in encrypted storage.
+The Android app uses MVVM. `NewsViewModel` owns feeds, search, saved articles, and Reader state; `AuthViewModel` accounts; `TutorialViewModel` the tutorial; `AppearanceViewModel` the light, dark, or system theme. View models expose `StateFlow` and depend on data-source interfaces (§4).
 
 | Area | Android behavior |
 | --- | --- |
-| Guest | Feed, search, Reader, and analysis work without signing in. Following, Saved, and saving show a sign-in prompt |
-| Feed | Politics, Society, and Economy tabs. A "more" button loads the next page. The header has `?` (tutorial), `+` (link analysis), and search. Search shows only a prompt until a query is typed |
-| Reader | A toggle turns markers on and off. Selecting a marker opens a short preview, then a comparison sheet with one overview and up to three publisher pages. `이 기사 읽기` opens the compared article inside the app; `원문 보기` opens the publisher site. Economy articles show the economic lens |
-| Link analysis | A bottom sheet validates the URL, shows progress for about one to two minutes, and opens the result in the Reader. A server without the API shows an update message instead of a raw error |
-| Tutorial | Three onboarding pages on first launch, then three coach marks on the first article with findings. Skippable at every step and replayable from `?`. Includes an A–G label guide |
-| Offline | Saved articles with a complete cached body and analysis reopen without a network |
+| Shell | Native splash while the session restores, then four tabs: 홈, 뉴스, 저장, MY |
+| 홈 | Rolling headlines, 실시간 트렌드 (numbered 1–5), 이슈 and 속보, weather and market quotes, photo pairs and headline sections |
+| 뉴스 | Politics, Society, and Economy topic feeds with thumbnails; publisher directory sorted by name or subscription order, with search |
+| Reader | Exact body with images, summary and caption styling, view card at the top, highlights (toggle on or off), reactions at the end. A fixed 118 dp annotation dock below the article shows the finding at the reading position and never covers text; an optional vibration marks each new finding. Tapping a highlight or the dock opens the comparison sheet directly |
+| Comparison sheet | A glance list grouped by wording tone (the current article in its own box, other outlets as logos with their words), then one page per outlet: its category and reason, outlet, time, title, the compared sentence with one sentence before and after (marked words in bold), `이 기사 읽기` (opens it in the Reader, with a working return path) and `원문 보기` |
+| Accounts | Guest by default. Email signup with a six-digit code, password reset, Google and Kakao sign-in; one entry point opened from any action that needs an account |
+| MY | Subscriptions, analysis settings (including vibration), appearance, tutorial replay, `문제 신고` (opens a mail draft with app version and device), account |
+| Telemetry | Firebase events, crashes, ANRs, and traces when configured; no account, text, or article identity is recorded |
 
-The Web client is a React single-page app with TanStack Query. Guests can read without signing in. The Reader keeps an analysis rail beside the article, has no toggle, and shows the economic lens on economy articles. Link analysis, the tutorial, and offline reading are Android only. Screens and states are specified in `specs/ui/news-app-v1-ui.md` and the feature specifications in `specs/features/`.
+The Web client is a React single-page app. Guests can read; login is by email. The Reader keeps the analysis rail beside the article and shows the view card, the event frame box and issues, the economic lens, and each comparison's own category and reason. Web keeps the article-level feed and has no reactions, social sign-in, tutorial, offline reading, or telemetry.
 
 ## 2.8. Design Decisions and Neutrality
 
 | Decision | Reason and trade-off |
 | --- | --- |
-| Use the team's rubric (A–G) instead of free relation labels | The rubric has defined categories and judgment questions, so results can be reviewed consistently. It is still applied by a model and needs human evaluation |
-| Prepare analysis before reading | Reading never waits for a model. Coverage is limited to imported data |
-| Store exact article text and offsets | A marker can be checked against the text at import and at read. A changed article is rejected, not overwritten |
-| One finding per marker, with optional comparisons | Equivalent or merely related sentences do not become rows |
-| The feed shows only source articles | The feed stays simple. Comparison articles are support data |
-| Allow reading without an account | Lowers the barrier to trying the app. Saved and Following stay account-specific, so there are no guest bookmarks to merge later |
-| Offline reading only for saved articles, read-only | Keeps the offline surface honest (every visible headline opens) and avoids a synchronization engine. No offline search or writes |
-| Link analysis with a separate staged pipeline | A pasted link cannot wait for the offline Opus workflow. Code makes most decisions so a cheaper model is enough. The two analysis paths can disagree |
-| Daily limits instead of sign-in for link analysis | Every new link is a paid model run. Limits per client address and in total keep cost bounded without requiring an account. Address hashes are stored, not addresses |
-| Hide link-analysis clusters from the feed | Avoids mixing reviewed feed data with unreviewed runtime results, and limits republication of fetched articles |
-| Economic lens as stored, reviewed data | Economy coverage differs in emphasis more than in wording. The lens is prepared and reviewed offline, so the API stays model-free for reading |
-| Keep the URL-analysis code | The product specification allows it. It leaves extra modules and a public endpoint |
+| Prepare analysis before reading | Reading never waits for a model and every result is reviewed. Coverage is limited to imported events |
+| Analyze an event as a whole and store comparisons both ways | Readers move between articles; every destination must be analyzed, and a difference between two outlets should appear on both. Costs more model calls per event |
+| Strong model in one pass per step, with a separate checking call | Fewer hand-built stages to maintain; quality is controlled by the QC call, import validation, and person spot checks. Depends on one provider's model |
+| Topic feed on Android | Removes repeated rows for one event. The reader still opens one real article; there is no synthetic summary article |
+| Annotation dock instead of pop-ups | Keeps the reading flow: the explanation follows the reading position without covering text. Uses 118 dp of screen height |
+| Group comparisons by tone, show neighbouring sentences | Readers see at a glance which outlets present the fact positively, neutrally, or critically, and can judge a wording in its context. Tone is a model label |
+| Popularity only in Home trends and issues | Feeds stay in publication order; popularity never decides which analysis is shown |
+| Retire the link-analysis UI, keep the API | The reviewed batch data is more reliable than request-time analysis; the endpoint remains for compatibility |
+| Native social sign-in on Android only | Lowers sign-in friction where most readers are. Web keeps email login |
+| Telemetry off unless configured | CI and local builds never send data; the event vocabulary excludes personal data |
 
-Neutrality is defined by procedure and evaluated by measurement, not guaranteed by the model. FrameLESS does not judge truth, assign political leaning, or compute bias scores.
+FrameLESS does not judge truth, assign political leaning to outlets, or compute bias scores.
 
 | Component | Criterion and mechanism | Known limitation |
 | --- | --- | --- |
-| Article selection | Same concrete event, verified from full bodies. Outlet leaning is not an input | Search ranking can favor some publishers |
-| Expression (A–G) | The rubric is in §2.4. Only the reporter's wording about the same content is compared; neutral reporting verbs alone are excluded from A | Comparisons are anchored on one source article, so a marker on the source does not mean that outlet is more loaded |
-| Economic lens | Event keyword and each outlet's view in its own words; stance from explicit evaluative words only | Stance categories are coarse; the lens covers only economy clusters |
-| Presentation | Categories and cited passages only. No right/wrong labels, outlet scores, or political colors. The tutorial states that FrameLESS shows wording differences, not bias | Category explanations and evidence still need review with readers |
+| Event selection | Events with three or more outlets and divided positions, chosen by a person | Selection reflects the team's choices |
+| Article collection | Same concrete event, checked from full bodies; outlet leaning is not an input | Search ranking can favor some publishers |
+| Expression (A–G) | Rubric in §2.4.2; only reporter wording about the same content | Category boundaries need human evaluation |
+| View card and tone | Sides and tones describe what an article puts in front, per event, without naming any outlet biased | Model labels; reviewed by a second call |
+| Presentation | Categories, reasons, and cited passages; no right or wrong labels, outlet scores, or political colors | — |
 
 ## 2.9. Security and Privacy
 
-* `OPENROUTER_API_KEY`, `GOOGLE_API_KEY`/`GEMINI_API_KEY`, NAVER credentials, `DATABASE_URL`, and `DJANGO_SECRET_KEY` exist only as server environment variables. They are not in the repository or the Android or Web client.
-* **SSRF.** The server rejects local names, IP literals, credentials, custom ports, and non-HTTP(S) URLs, including at redirects. It now resolves the host, requires every resolved address to be a public IP, and connects directly to the checked address. User article URLs do not use the system HTTP proxy. Redirects from the NAVER search API are blocked so the credentials are not forwarded.
-* The database is a Supabase project in Seoul with the Data API disabled.
-* Login uses opaque bearer sessions that expire after 30 days; only a token digest is stored. Reading endpoints are public; account, saved-article, and follow endpoints require a valid session.
-* **Link analysis.** URLs are validated before any fetch (scheme, host, no local or IP hosts, ports, or user info), and the fetcher pins checked public DNS results. Callers that are not developer accounts are limited per client address (`FRAMELESS_LINK_ANALYSIS_PER_CLIENT_DAILY`, default 3) and in total (`FRAMELESS_LINK_ANALYSIS_DAILY`, default 30). Usage rows store a hash of the address, never the address, and are not linked to accounts.
-* **Android cache.** The Room cache holds saved article text and analysis on the device, keyed by account.
-* **Open risk.** The daily limits are counted in the database but the analysis slot protects one process only, so concurrent link analyses on different instances are not serialized. The legacy `/api/analyze` endpoint is still public.
-* **Open risk.** The `missing_configuration` error message lists server environment-variable names. Replace it with a user-facing message before wider release.
-* **Open risk.** Registration and login have no rate limit, and password reset and account deletion do not exist. Stored full text, including articles fetched by link analysis, needs a publisher-policy review before public release.
+* Keys and secrets (database URL, NAVER, OpenRouter, Gmail app password, Google and Kakao client settings, `CRON_SECRET`, `DJANGO_SECRET_KEY`) exist only as server or build environment values. `google-services.json` is ignored by git.
+* Sessions are opaque bearer tokens stored only as SHA-256 digests. Login and registration are throttled per address and account (`AuthThrottleBucket`); verification and reset codes are six digits, hashed, short-lived, and limited in attempts. Logs never contain passwords, codes, ID tokens, or mail content.
+* Google and Kakao ID tokens are verified on the server and exchanged for the same opaque session; existing accounts keep their IDs.
+* Trends store an opaque server-derived `viewer_key`, not an address or device identifier. Telemetry records fixed event codes, counts, durations, and publisher codes only.
+* Android excludes session and cache data from backup. Room holds article text and analysis on the device per account.
+* Weather and market endpoints accept no parameters and send nothing about the reader upstream.
+* **Open risk.** Web stores its session in `localStorage`; the browser cookie and CSRF migration (Stage 2) is deferred. Stored full text and images need a publisher-policy review before public release. Account deletion is not implemented.
 
-# 3. Iteration 4 Status and Planned Design Changes
+# 3. Iteration 5 Status and Remaining Work
 
-## 3.1. Status at `iteration-4-demo`
+## 3.1. Status at `e0658e5`
 
 | Area | Status |
 | --- | --- |
-| Feed data | 30 politics and society cases from the offline v5 workflow. Economy clusters come from the offline economic pipeline. Human evaluation (NFR-04, NFR-05) is pending |
-| Guest and offline reading | Implemented (Android and Web guest; Android offline for saved articles) |
-| Link analysis | Implemented on Android with the staged v6 pipeline and daily limits. Deprioritized after the 2026-11-19 meeting (§3.2) |
-| Economy category and economic lens | Implemented on Android and Web |
-| First-run tutorial | Implemented on Android. Its specification is still marked as needing a team product decision, because earlier specifications listed onboarding as a non-goal |
-| Heuristic-evaluation fixes | In-app reading of compared articles, comparison navigation, feed "more" button, search prompt, search recovery |
-| Offline analysis code (v5) | Still outside the repository. The staged v6 code is in the repository |
+| Event-level analysis, reciprocal comparisons, every noticeable comparison | Implemented in data and API (planned in Rev.4.0 §3.2 item 1) |
+| Frame box and issues | Web implemented; Android shows the view card instead (item 2) |
+| Fewer interruptions while reading | Android annotation dock and haptics implemented (item 4) |
+| Feed with several articles per event | Android topic feed implemented (item 5) |
+| Link analysis | UI removed; API kept (item 6) |
+| Home, images, reactions, trends, accounts, telemetry, problem report | Implemented on Android (accounts and images partly on Web) |
+| Pipeline code in the repository | On unmerged branch `feat/staged-enrichment` |
+| Human evaluation of analysis (NFR-04, NFR-05) | Not complete |
+| Account deletion, Web cookie sessions | Not implemented |
 
-**Unmerged Android UI branches (2026-11-19, based on `71bfe87`).** Each adds a draft specification and tests and changes presentation only (no API, database, or pipeline change).
+## 3.2. Work Not in `main`
 
 | Branch | Change |
 | --- | --- |
-| `feat/iter4-feed-ui-refresh` | Home feed visual refresh (menu for link analysis and tutorial, off-white and navy palette, serif headlines, drawn category artwork) and a paired-expression panel at the top of each comparison page |
-| `feat/iter4-paired-comparison` | A `표현 비교` card in the comparison sheet showing the source expression and the compared expression together |
-| `feat/iter4-reader-issue-summary` | A `비교 포인트` section above the article that lists comparisons before the reader finds a highlight |
+| `feat/staged-enrichment` | The event-batch pipeline (`pipeline/`), links between comparisons of the same fact, and bulk database writes |
+| `feat/fact-bundle`, `feat/pair-rationale` | Group every outlet's wording of a highlight into bundles with their own pages. PR #152 merged this into `main` and PR #153 reverted it the same day |
+| `feat/glance-opens-article` | Open an article directly from the glance list |
+| `feat/android-issue-view` | Event issues on Android |
+| `fix/my-profile-social-id` | Hide generated social identifiers on MY |
 
-The first two branches both add a paired-expression view, so the team needs to choose one before merging.
-
-## 3.2. Planned Design Changes (team meeting, 2026-11-19)
-
-Feedback after Iteration 3 was that FrameLESS compares very similar articles only sentence by sentence, while readers come for different perspectives on one event. The team agreed on the following direction. **None of it is in `iteration-4-demo`.**
-
-**Started after the demo branch.** PR #105 (merged into `main` on 2026-11-20, after `iteration-4-demo` was created) implements a first Web version of items 1 and 2 for events analyzed offline over about ten outlets: a nullable `StoryCluster.issue_table` (the event in one line, its issues with each outlet's position or "reports facts only", the facts reported alike, and A–G wording differences between two outlets inside each issue) and a nullable `Article.frame_context` (the article's frame from the Media Frames Corpus categories with one supporting sentence), added in migration `0013`. The importer validates them against the article text, the analysis API returns a per-article `frame`, and the Web Reader shows a frame box under the publisher line and the issues below the article. Its specification (`specs/features/event-issue-view.md`) is a draft, and Android support and the dataset are not done. This revision describes it only here; the next revision will move it into §2.
-
-**1. Event-level analysis without a source article.** The current analysis is anchored on one source article. Moving from article A to compared article B can land on an article with little analysis, and differences between two comparison articles (B and C) are never found. The planned analysis:
-
-- analyzes all articles of one event together, with no source article at analysis time (the article a reader opens becomes the reference only in the UI);
-- finds A–G differences in every article, extracts a list of **issues that belong to the event**, and assigns each article's sentences to issues;
-- ends only when every displayed article is analyzed, with symmetric links (if A links to B, B links to A);
-- uses a strong model in one pass (Claude Opus) to produce the demo dataset, instead of a fine-grained multi-stage pipeline;
-- caps the number of publishers per event (5–6 or up to 10, to be decided by experiment) and splits events by date.
-
-```mermaid
-flowchart TD
-    E["One event, articles from up to N publishers"] --> X["Strong model, one pass"]
-    X --> AG["A-G differences in every article"]
-    X --> IS["Event-level issue list"]
-    AG --> MAP["Assign sentences to issues"]
-    IS --> MAP
-    MAP --> CHK{"Every article analyzed,<br/>links symmetric?"}
-    CHK -- "No" --> X
-    CHK -- "Yes" --> IMP["Import"]
-```
-
-Expected data-model impact: issues become event-level rows linked to sentences in several articles, and findings no longer need a source article. The exact schema is open.
-
-**2. Event and frame summary box.** A box at the top of the Reader shows the event in one line and how this article frames it. Comparison with other outlets stays at the bottom, like related articles. This generalizes the economic lens to politics and society. It should be produced inside the analysis above, not as a separate step, so that its quality stays consistent.
-
-**3. Finding articles with different stances.** Related-coverage search should prefer articles with different stances on the event, not only similar wording.
-
-**4. Fewer interruptions while reading.** Opening a sheet for each marker breaks reading. Candidates: on Web, a hover tooltip with the other outlets' expressions; on Android, an adjustable reading line around two-thirds down the screen that shows a small bubble when a marked expression stays on it for 0.5–1 second. Tapping the bubble opens a one-glance comparison table, then the original or the explanation. A card-by-card reading mode was rejected because it breaks the continuity of an article. A prototype is planned before deciding.
-
-**5. Feed with several articles per event.** Without a source article, the feed needs a rule for showing one event covered by many publishers (for example one article per event, or an event tab with publishers to swipe). Open.
-
-**6. Link analysis is deprioritized.**
-
-**Risk.** Showing every A–G difference can produce too many highlights in one article. Differences that change the frame (for example 윽박질렀다 vs 얘기했다) need priority over descriptive ones.
+**Documentation to align.** `specs/product/news-app-v1.md` still says comparisons return at most three publisher pages; the code returns one page per publisher. `specs/features/event-issue-view.md` lists Web as its only client, which matches the code.
 
 # 4. Design Patterns
 
-| Pattern | Implementation | Purpose |
+| Pattern | Where | Role |
 | --- | --- | --- |
-| MVVM | `AuthViewModel` and `NewsViewModel` expose screen state to Compose UI | Keeps login, feed, search, Reader, and save state out of screen rendering code |
-| Repository | `AuthRepository` and `NewsRepository` sit between view models and API or local session storage | Gives the app one place to retrieve account and news data |
-| Data Access Object | `NewsCacheDao` behind `NewsCache` (Room) | Keeps offline cache queries out of the repository and screens |
+| MVVM | Android view models and Compose screens | Screens render `StateFlow` state and send events; view models hold no Android views |
+| Repository | `NewsRepository`, `AuthRepository` (§4.1) | One data API over remote, memory, and Room sources |
+| Strategy with Null Object | `Telemetry` (§4.2) | Swap the telemetry backend without changing callers |
+| Data Access Object | `NewsCache` over Room | Keeps SQL and cache rules out of the repository |
+| Adapter | `view_card_payload`, `frame_payload`, `economic_payload` (server); `toUi` mappers (Android) | Convert stored JSON or DTOs into the shape each layer needs, dropping invalid parts |
+| Observer | `StateFlow` collected by Compose | Screens update when state changes |
 
-At least two patterns will be documented in detail (location, motivation and alternatives, benefit, code, roles) in Iteration 5.
+## 4.1. Repository: `NewsRepository`
+
+**Where.** `android/app/src/main/java/com/swpp/team5/frameless/data/NewsRepository.kt` (interface `NewsDataSource`, class `NewsRepository`); used by `NewsViewModel`.
+
+**Problem and choice.** The Reader needs one article from three possible places: the in-memory read cache, the Room cache, and the API. The rules are subtle: cached analysis is valid only for the same `content_hash`, a different account must not see another account's cached results, offline reading is allowed only for saved articles, and identical concurrent requests should share one network call. Putting these rules in view models would repeat them for every screen. Calling the API directly from view models (the alternative) was simpler but could not support offline reading or the loading-cache requirements.
+
+**Benefit.** View models ask for `article(id)` or `analysis(article)` and get a result or a typed `NewsApiException`. Cache policy changes in one class. Tests replace the whole data layer with an in-memory `NewsDataSource` (for example in `ArticleInteractionTest` and `NewsViewModelTest`), so screen logic is tested without a network or database.
+
+```kotlin
+internal class NewsRepository(
+    context: Context,
+    private val service: NewsService = NewsApi,              // remote source
+    private val auth: AuthDataSource = AuthRepository(context.applicationContext),
+    private val cache: NewsCacheDataSource = NewsCache(context.applicationContext), // Room
+    private val reads: NewsReadCache = NewsReadCache(),       // memory, shared requests
+) : NewsDataSource {
+    override suspend fun analysis(article: ArticleDetail, refresh: Boolean): ArticleAnalysisUi =
+        read("analysis", listOf(article.id, article.contentHash), refresh = refresh, freshFor = 300_000) { token, reuseDisk ->
+            val cached = if (refresh || !reuseDisk) null else local { cache.freshAnalysis(article, 300_000) }
+            cached?.toUi(article) ?: service.analysis(token, article.id).also {
+                if (it.sourceContentHash != article.contentHash) throw NewsApiException("ANALYSIS_VERSION_MISMATCH", "…")
+                local { cache.storeAnalysis(article, it) }
+            }.toUi(article)
+        }
+}
+```
+
+*(Simplified from the source.)*
+
+| Role | Component |
+| --- | --- |
+| Repository interface | `NewsDataSource` |
+| Concrete repository | `NewsRepository` |
+| Remote data source | `NewsService` (`NewsApi`) |
+| Local data sources | `NewsCacheDataSource` (`NewsCache`, Room), `NewsReadCache` (memory) |
+| Client | `NewsViewModel` |
+
+## 4.2. Strategy with Null Object: `Telemetry`
+
+**Where.** `android/app/src/main/java/com/swpp/team5/frameless/telemetry/Telemetry.kt` (interface and `Telemetry.None`), `FirebaseTelemetry.kt` (concrete strategy and factory); injected into `NewsViewModel` and `TutorialViewModel`.
+
+**Problem and choice.** Beta testing needed crash, performance, and usage data, but CI, local builds, and unit tests have no Firebase configuration, and the event vocabulary must stay free of personal data. Calling Firebase directly from view models (the alternative) would make every caller check whether Firebase exists and would tie tests to Firebase. A `Telemetry` interface lets the app choose the backend once at startup.
+
+**Benefit.** Callers record events the same way whether Firebase is on or off. Builds without `google-services.json` use `Telemetry.None`, which drops every event, so no null checks are needed. Tests pass a recording implementation (`RecordingTelemetry` in `NewsViewModelTest`) to assert which events a screen sends. All event names live in `TelemetryEvent`, so the code and the dashboard agree.
+
+```kotlin
+internal fun interface Telemetry {
+    fun record(event: String, params: Map<String, Any>)
+    fun recordError(where: String, error: Throwable) {}
+    fun startTrace(name: String): TelemetryTrace = TelemetryTrace.None
+    companion object { val None = Telemetry { _, _ -> } }            // Null Object
+}
+
+internal class FirebaseTelemetry(/* analytics, crashlytics, performance */) : Telemetry {
+    override fun record(event: String, params: Map<String, Any>) { analytics.logEvent(event, bundleOf(params)) }
+    companion object {
+        fun create(context: Context): Telemetry =                     // chooses the strategy
+            if (FirebaseApp.initializeApp(context) != null) FirebaseTelemetry(/* … */) else Telemetry.None
+    }
+}
+```
+
+*(Simplified from the source.)*
+
+| Role | Component |
+| --- | --- |
+| Strategy interface | `Telemetry`, `TelemetryTrace` |
+| Concrete strategies | `FirebaseTelemetry`, `Telemetry.None`, test `RecordingTelemetry` |
+| Context (client) | `NewsViewModel`, `TutorialViewModel` |
+| Factory | `FirebaseTelemetry.create` |
+
+## 4.3. Refactoring Candidates
+
+`NewsReaderScreen.kt` (about 1,600 lines) and `NewsViewModel.kt` (about 1,700 lines) hold several features each. Splitting the comparison sheet into its own composable file and moving Reader state into a separate state holder would make them easier to test and review. This is not done in this iteration.
 
 # Appendix. Iteration 1 Design (History)
 
-Iteration 1 (Rev.1.2) used one synchronous request with no database. The server extracted claims from the input article, retrieved passages from up to three same-event articles by local keyword ranking, and labelled each match `same`, `opposes`, or `different_interpretation`. The app showed claim cards in two groups. Iteration 2 changed this because comparison was limited to extracted claims, related-only content was lost, and the relation labels had no shared rubric. The full Rev.1.2 text is available in this page's revision history.
+Iteration 1 (Rev.1.2) used one synchronous request with no database. The server extracted claims from the input article, matched passages from up to three same-event articles, and labelled each match `same`, `opposes`, or `different_interpretation`.
 
 # Appendix. Iteration 2 Design (History)
 
-Iteration 2 (Rev.2.1) ran the analysis during one synchronous `POST /api/analyze` request: the server fetched the input article, searched for related coverage, and applied rubric v0.2.1 with Gemini. Iteration 3 changed this because users waited for one long request and results depended on live search and model providers. The code remains under `server/analysis/` and its routes still respond, but the apps do not call them. The full Rev.2.1 text is available in this page's revision history.
+Iteration 2 (Rev.2.0, Rev.2.1) compared the full text of a submitted article with up to three related articles at request time, marked A–G and I1 differences, and added login and analysis history.
 
 # Appendix. Iteration 3 Design (History)
 
-Iteration 3 (Rev.3.0) turned FrameLESS into a news reading app: analysis was prepared offline with Claude Opus (rubric v5), imported into PostgreSQL, and read through `/api/v1` by Android and Web clients that required sign-in. Iteration 4 kept this structure and added guest and offline reading, link analysis, the Economy category, and the tutorial. The full Rev.3.0 text is available in this page's revision history.
+Iteration 3 (Rev.3.0) turned FrameLESS into a news reading app: analysis prepared offline with Claude Opus (rubric v5), imported into PostgreSQL, and read through `/api/v1` by Android and Web clients.
+
+# Appendix. Iteration 4 Design (History)
+
+Iteration 4 (Rev.4.0) added guest and offline reading, link analysis with a staged pipeline, the Economy category and economic lens, and the first-run tutorial, and recorded the plan to analyze events as a whole. The full text of earlier revisions is in this page's revision history.

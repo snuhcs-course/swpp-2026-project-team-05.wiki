@@ -81,7 +81,9 @@
     },
     "evidence/iteration-5/docs/evidence/iteration-5-alpha-summary-20261130.md": {
       "sha256": "a014707b4ae9a8987c92201dae4ad7e3b70f435042543c6072c0d2eea907d79f",
-      "purpose": "UAT cycle 2, alpha follow-up or telemetry source record"
+      "purpose": "UAT cycle 2, alpha follow-up or telemetry source record",
+      "published_sha256": "33672e0422ad9433a472eae1a8bc05257a99c05c9ee1d5e4b6b9ca26845727d5",
+      "export_note": "Original alpha sheet linked; SUS figures aligned with verified tester-tab responses and calculated I32 cells. Original source-note hash retained."
     },
     "evidence/iteration-5/specs/features/telemetry.md": {
       "sha256": "1a9442dade2dc20476a9374ef5d8826c96182f4a1b56b2596467c0954e3231cd",

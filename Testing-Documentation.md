@@ -773,9 +773,10 @@ functional acceptance results, not AI semantic-accuracy scores.
 ### 9.2 In-class alpha and verified follow-up
 
 Four course participants tested FrameLESS on **2026-11-30**, completing five
-scenarios each without assistance: **20/20 completed tasks**. The team alpha
-summary records SUS scores 57.5, 77.5, 82.5 and 80.0: **74.4/100 on average
-(n=4)**. Task completion did not mean an absence of usability problems.
+scenarios each without assistance: **20/20 completed tasks**. The
+[original alpha testing sheet](https://docs.google.com/spreadsheets/d/1plC3651gxnpU3YBc_uMQ7_2s5A5JSP1W2W0dU7i33dU/edit?usp=drivesdk) records SUS scores of 65.0, 77.5, 82.5 and
+80.0: **76.3/100 on average (n=4)**. Task completion did not mean an absence of
+usability problems.
 
 | Feedback area | Change / verification |
 | --- | --- |
@@ -790,9 +791,7 @@ tasks completed. [PR #141](https://github.com/snuhcs-course/swpp-2026-project-te
 links the initial implementation. Remaining manual checks are listed in that
 record; this is not a claim that every alpha suggestion is closed. Analysis
 usefulness, redundant contrasts and comparison readability also motivated the
-separate AI evaluation in Sections 7–8. No issue severity is invented where the
-source summary did not assign one. The [alpha evidence summary](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-alpha-summary-20261130.md)
-preserves the source counts and follow-up boundaries.
+separate AI evaluation in Sections 7–8.
 
 ### 9.3 Telemetry: implemented collection and beta measures
 

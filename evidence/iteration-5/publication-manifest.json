@@ -100,6 +100,30 @@
     "evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.png": {
       "sha256": "be6d50e90a61a83b41045949544b1137489f26e5311924b8045b409bcd07a5d7",
       "purpose": "2026-12-05 physical-device Firebase Analytics transport verification"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-ci-e0658e5/summary.json": {
+      "sha256": "5d0fe72e008efd94badc3d5e2848dfc258470f575271769376ab8c1d76e10999",
+      "purpose": "Original main e0658e5 Verify CI test/coverage evidence, 2026-12-04"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-ci-e0658e5-source-audit.json": {
+      "sha256": "aeb7403ae0e8ea3133cbe45dfcf86f9b4e4ed4ee1f82d2bb80ba607ac6ba9341",
+      "purpose": "Original main e0658e5 Verify CI test/coverage evidence, 2026-12-04"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-ci-e0658e5/backend-coverage-e0658e5.zip": {
+      "sha256": "bab190c830605632a1390ab929aeca762464437346d500b77f6980d3e63107b8",
+      "purpose": "Original main e0658e5 Verify CI test/coverage evidence, 2026-12-04"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-ci-e0658e5/android-test-evidence-e0658e5.zip": {
+      "sha256": "eb9d6410deae789cdc5c5d10643b49d338db48fce83ad7e35c6ac5850fc8c0e1",
+      "purpose": "Original main e0658e5 Verify CI test/coverage evidence, 2026-12-04"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-android-coverage-e0658e5.png": {
+      "sha256": "c6de2a006b8d94040c615e2b548f2924a05904fdcefd15ee5fc01c5fdcc61c51",
+      "purpose": "Original main e0658e5 Verify CI test/coverage evidence, 2026-12-04"
+    },
+    "evidence/iteration-5/docs/evidence/iteration-5-backend-coverage-e0658e5.png": {
+      "sha256": "837655b202004b10678e92c950017f761785554bdf403ca2e6c8ce8651e368d2",
+      "purpose": "Original main e0658e5 Verify CI test/coverage evidence, 2026-12-04"
     }
   }
 }

@@ -590,30 +590,97 @@ grounding, comparison provenance, and recoverable software behavior. It does not
 claim that every generated editorial label or explanation is correct; the human
 evaluation in Section 5.2 remains the latest semantic-quality evidence.
 
+## Iteration 5 overview
+
+| Evaluation | Scope | Main outcome |
+| --- | --- | --- |
+| Automated release checks | Main e0658e5, Verify CI | Django 554 run (14 skips), PostgreSQL subset 65 passed, Web 48 passed, Android 284 passed; six coverage gates passed. |
+| Human–LLM validation | 12 events; 538 usable response pairs | 86.0–93.7% agreement on Yes/No criteria; weaker agreement on 1–5 scores. |
+| Additional AI quality review | 18 separate events; 94 article texts; 523 ratings | Context matching 91.5%; useful expression contrast 47.9%, the main improvement priority. |
+| UAT cycle 2 | Three tester tabs; five user stories | 113/113 executed steps accepted; one not tested; satisfaction 4.91/5 across 77 item ratings. |
+| In-class alpha | Four testers, five scenarios each | 20/20 tasks completed; mean SUS 76.3/100; UI fixes and regressions recorded. |
+| Telemetry follow-up, Dec. 5 | Configured debug APK on a physical Galaxy S22 | Seven event types observed; five Firebase uploads returned HTTP 204. Console and store-build checks remain open. |
+
+### Automated release checks — 2026-12-04
+
+[Verify run 47304051967](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/47304051967)
+passed all three jobs on main **`e0658e5`**, using Ubuntu 24.04, Python 3.12,
+Node 24, Java 21 and PostgreSQL 17. Results below come from the CI logs and
+original artifacts, not the number of test declarations in source code.
+
+| Area | Test result | Other checks |
+| --- | --- | --- |
+| Django / SQLite | **554 run: 540 passed, 14 skipped**, no failures | Configuration, coverage-gate self-tests and all backend coverage gates passed. |
+| PostgreSQL subset | **65 passed** | Exercises locking/concurrency and DB-specific behavior; overlaps the main suite. |
+| Web | **48 passed in 10 files** | Lint and production build passed. |
+| Android JVM | **284 passed in 47 suites**, no failures/errors/skips | Lint: 0 errors, 70 warnings. Debug APK and AndroidTest APK assembled. |
+
+The SQLite skips require PostgreSQL and are exercised by the dedicated DB job;
+these overlapping runs are not added into a single test count. AndroidTest APK
+compilation is not evidence of an instrumentation run; device results are
+reported separately in Section 9.
+
+| Line-coverage group | Goal | Actual | Status |
+| --- | ---: | ---: | --- |
+| Django endpoint + v2 adapter | ≥85% | **88.8%** | Pass |
+| v2 analysis | ≥65% | **82.5%** | Pass |
+| Reader analysis + response contract | ≥65% | **91.5%** | Pass |
+| Android data | ≥80% | **81.0%** | Pass |
+| Android presentation state | ≥85% | **97.0%** | Pass |
+| Android ViewModel | ≥60% | **89.5%** | Pass |
+| Compose views/theme, host JVM | Tracking only | **34.8%** | Open device-coverage gap |
+
+All six enforced gates passed without changing targets. UI/theme coverage and
+lint warnings remain visible limitations. The [coverage gate policy](https://github.com/snuhcs-course/swpp-2026-project-team-05/blob/e0658e54ca331bf992d6bc8262de684fac25ad71/ci/check_coverage.py) fixes the measured groups; AI quality scores
+and live telemetry are separate checks.
+
+<details>
+<summary>Commands, original coverage reports and reproducible evidence</summary>
+
+The [frozen CI workflow](https://github.com/snuhcs-course/swpp-2026-project-team-05/blob/e0658e54ca331bf992d6bc8262de684fac25ad71/.github/workflows/verify.yml)
+contains the exact setup, PostgreSQL command and coverage-gate invocations.
+Core commands, with dependencies installed, are:
+
+```sh
+FRAMELESS_USE_SQLITE=1 python -m coverage run --branch --source=server manage.py test --verbosity 1
+(cd web && npm test && npm run lint && npm run build)
+(cd android && ./gradlew :app:jacocoDebugUnitTestReport :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon)
+```
+
+[Machine-readable summary](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-ci-e0658e5/summary.json) and [source/job audit](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-ci-e0658e5-source-audit.json)
+preserve counts, covered/total lines, artifact hashes and job provenance.
+Original [backend coverage artifact](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-ci-e0658e5/backend-coverage-e0658e5.zip) and [Android test artifact](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-ci-e0658e5/android-test-evidence-e0658e5.zip)
+are archived here so evidence outlives GitHub's artifact-retention period.
+
+![Original Android JaCoCo report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-android-coverage-e0658e5.png)
+
+The JaCoCo screenshot's `Cov.` columns are instruction and branch coverage;
+the table above independently uses its **LINE** counters.
+
+![Original backend coverage.py report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-backend-coverage-e0658e5.png)
+
+Backend overall coverage is 81.5% for lines and 68.9% for branches (78.1%
+combined). The six release gates use the line groups above, not a substituted
+overall or branch percentage. CI remains offline and carries no Firebase
+configuration or live model/publisher credentials.
+
+</details>
+
 ## 7. Iteration 5 human–LLM validation — 2026-12-04
 
-### Method and agreement results
+### Method and results
 
-**Human and LLM judgments agreed on 86.0–93.7% of the Yes/No decisions.**
-Four team members evaluated the same article material and seven-criterion
-rubric as the LLM. The 12-event calibration set covers Politics, Society and
-Economy, with 65 article texts. The
-[completed evaluation document](https://docs.google.com/document/d/1ueKbv564mShv-1NXdLbMwQ9C3SVdYbLH8_SWCMVxjbM/edit?tab=t.7i6u2t6ykgty)
-contains the reading material, individual responses, LLM judgments and v2
-validation summary. The comparison includes **538 usable human–LLM pairs**,
-excluding missing and Unsure responses.
+Four team members and the LLM used the same [seven-criterion rubric](Iteration-5-AI-Rubric)
+on 12 events covering Politics, Society and Economy, with 65 article texts.
+The comparison contains **538 usable human–LLM response pairs**, excluding
+missing and Unsure responses. Individual reviewer answers are retained; these
+are not 538 independent events or adjudicated reference labels.
 
 | Criterion | Comparable pairs | Exact agreement | Gwet AC1 |
 | --- | ---: | ---: | ---: |
 | C1 Context matching | 63 | 93.7% | 0.932 |
 | C4 Expression-tone classification | 114 | 86.0% | 0.827 |
 | V2 Relative article placement | 69 | 91.3% | 0.900 |
-
-The high agreement on context matching and classification supports using LLM
-judgments to assist the additional article review. Most responses are Yes, so
-agreement on this sample does not establish how reliably the judge catches rare
-errors. The [detailed report](Iteration-5-AI-Validation) gives response
-distributions and Cohen κ alongside AC1.
 
 | Scored criterion | Comparable pairs | Spearman ρ | MAE (1–5 scale) | Within ±1 point |
 | --- | ---: | ---: | ---: | ---: |
@@ -622,58 +689,37 @@ distributions and Cohen κ alongside AC1.
 | V1 Article-summary faithfulness | 94 | 0.312 | 0.73 | 89.4% |
 | V3 Placement-description support | 70 | 0.276 | 1.01 | 72.9% |
 
-Agreement is weaker on the 1–5 scales: LLM scores tend to be higher and do not
-closely reproduce human rankings. Section 8 therefore uses them to describe
-quality patterns and identify cases for review, rather than as a substitute for
-human grades.
+Classification agreement supports using the LLM to assist further review, but
+Yes-heavy responses limit conclusions about rare errors. The low ordinal
+correlations and generally higher LLM scores mean the grades are descriptive
+assessments rather than substitutes for human grades.
 
-The table uses the source document's **v2 corrected judgments**. Two revised
-LLM C1 verdicts increased observed agreement from 87.3% to 93.7%; the original
-run is retained. The [detailed report](Iteration-5-AI-Validation#source-revisions-and-metric-audit)
-records these changes and the source AC2 figures that did not reproduce.
-[Paired ratings](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-pairs.csv) and
-the [metric audit](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-readback-audit.json)
-support the tables above.
+These tables use the source document's v2 judgments, including two revised C1
+verdicts that raised agreement from 87.3% to 93.7%. The original run and metric
+corrections remain in the [detailed audit](Iteration-5-AI-Validation#source-revisions-and-metric-audit),
+including Cohen κ, response distributions and unreproduced AC2 figures.
+Evidence: [team evaluation document](https://docs.google.com/document/d/1ueKbv564mShv-1NXdLbMwQ9C3SVdYbLH8_SWCMVxjbM/edit?tab=t.7i6u2t6ykgty),
+[paired ratings](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-pairs.csv) and [readback audit](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-readback-audit.json).
 
 ## 8. Iteration 5 additional-corpus LLM quality evaluation — 2026-12-04
 
-### Purpose, scope and criteria
+### Plan and execution
 
-This stage evaluates the app's stored reader-facing analysis on **18 additional
-recent events**, separate from the 12-event human–LLM calibration study. Six
-latest unused public events were selected per category using frozen publication
-order, deterministic ties and seed-based card-target selection. Sparse events
-were retained; Q17 has three actual comparisons rather than four. No selected
-event or article overlaps the calibration inputs.
+Select six latest unused public events per category, excluding the 12
+calibration events and retaining sparse cases. The frozen set contains
+**18 events, 94 judge-input article texts, 273 case units and 523 criterion
+ratings**. The [pre-run plan](Iteration-5-AI-Corpus-Plan) and
+[specification](Iteration-5-AI-Corpus-Specification) document selection and units.
 
-The LLM received **72 primary articles and 22 required context articles: 94
-unique texts**. The capture preserved 104 article candidates; ten supplementary
-context candidates were not needed by the selected comparisons and were not
-supplied to the judge. Actual units: 71 expression pairs, 130 distinct labeled
-expressions, 72 own-article summaries and 54 relative placements/descriptions,
-for **273 case units and 523 criterion judgments**.
+Stored outputs were captured at 22:55:54–22:56:13 KST on December 4. Three fresh
+contexts evaluated 36 batches using the calibration rubric, without human
+answers or earlier scores. Exact model/decoding settings were not exposed.
+All initial judgments passed ID, coverage, score-domain and quotation checks.
+The table uses 71 corrected C3 judgments and the unchanged 452 other judgments.
 
-The exact [seven-criterion rubric](Iteration-5-AI-Rubric)
-defines all 1–5 anchors, Yes/No/Unsure, source evidence and missing-output rules.
-C1/C4/V2 use Yes/No/Unsure; C2/C3/V1/V3 use anchored 1–5/Unsure. Criteria were
-not changed after observing scores. The [frozen-scope specification](Iteration-5-AI-Corpus-Specification)
-and [pre-run plan](Iteration-5-AI-Corpus-Plan) describe
-selection, units and denominators.
+### Results and findings
 
-### Execution and measured results
-
-The evaluation used stored analysis captured on 2026-12-04 at
-22:55:54–22:56:13 KST. It assesses those outputs without regenerating them.
-Three fresh evaluation contexts handled 36 batches using the calibration rubric
-and instructions, without human answers or earlier scores. The environment did
-not expose the exact model version or decoding settings.
-
-The initial run completed all 523 requested judgments. Each was checked for
-valid IDs and scores, complete coverage, and exact article quotations. C3 was
-then reassessed with corrected inputs, as explained below. The current table
-uses those 71 C3 judgments and the unchanged 452 judgments for the other criteria.
-
-![LLM classification rates and ordinal score distributions for the additional 18 events](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/assets/corpus18-semantic-quality-summary.png)
+![Additional-set classification rates and score distributions](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/assets/corpus18-semantic-quality-summary.png)
 
 | Criterion | Rated units | Mean (1–5) | Yes or 4–5 count | Yes or 4–5 rate |
 | --- | ---: | ---: | ---: | ---: |
@@ -685,169 +731,116 @@ uses those 71 C3 judgments and the unchanged 452 judgments for the other criteri
 | V2 Relative article placement | 54 | — | 47 | 87.0% |
 | V3 Placement-description support | 54 | 4.44 | 50 | 92.6% |
 
-For nominal criteria the rate is Yes/all applicable units; for scored criteria
-it is 4–5/all applicable units. C4 has one Unsure; it remains in the denominator
-and is not counted positive. There were zero missing model judgments. These are
-**LLM-rated quality results**; human–LLM agreement is reported separately in
-Section 7.
+Rates use all applicable units: Yes for C1/C4/V2, and 4–5 for scored criteria.
+The one C4 Unsure remains in the denominator; no model judgments are missing.
+C3 was reassessed because the original extractor omitted existing explanation
+text. The [source correction](Iteration-5-AI-Explanation-Specification) preserves
+the original inputs/results and unchanged scoring anchors.
 
-### C3 evaluation-input correction
+**The main repair priority is useful contrast:** passages often match in
+context but differ only in synonyms, such as “소송전” versus “법적 대응”. C2's
+47.9% positive rate is below the calibration set's 88.9%. Explanation consistency
+and article-summary focus also need work: 31/71 C3 cases scored 2–3, and only
+58.3% of V1 summaries scored 4–5. These are identified repair priorities, not
+completed fixes; [failure examples](Iteration-5-AI-Quality#representative-failures-and-repair-cases)
+connect each finding to article quotations.
 
-The initial C3 input extraction omitted all 71 nonempty stored explanations
-because it accepted only a category-prefixed format. Those 1-point results do
-not measure explanation quality. Re-evaluating the same pairs with their stored
-explanations and unchanged scoring anchors yielded **3.93/5**, with **40/71
-(56.3%)** rated 4–5. The other six criteria are unchanged; original inputs and
-judgments remain archived with the [source correction](Iteration-5-AI-Explanation-Specification).
-This was not a physical-device display test, and no 71-case UI failure or app fix
-is claimed.
+### Evidence and limits
 
-### Findings and follow-up
+These are LLM-rated quality results; Section 7 separately reports human–LLM
+agreement. Numerical acceptance thresholds were not finalized, so no formal
+release pass is declared. Evaluation tooling passed **33 offline tests**.
 
-Context matching was usually appropriate (91.5%), but fewer than half of the
-pairs showed a useful expression contrast (C2: 47.9%). A pair can describe the
-same action while differing only in synonymous wording: Q01-C01 compares
-“소송전” with “법적 대응”. Filtering these pairs is the clearest improvement target.
-The contrast rate is also lower than the calibration set's 88.9%, which is why
-the additional set is reported separately rather than only as a combined score.
+- [Detailed results and distributions](Iteration-5-AI-Quality), including the separate calibration cohort and secondary 30-event summary.
+- [Current 523 ratings with reasons/evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-judgments-v2.csv) and [result JSON](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-quality-report-v2.json).
+- [Original 30-event input/output package](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/tests/fixtures/ai_evaluation/iteration5-30events-20261204.zip), [inventory/hash](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/tests/fixtures/ai_evaluation/iteration5-30events-20261204.manifest.json) and [supplementary C3 validation](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-c3-semantic-validation-v2.json).
 
-C3's mean of 3.93 also needs its distribution: 35 explanations scored 5, five
-scored 4, and 31 scored 2–3. The average therefore does not imply consistently
-strong explanations. Article summaries (V1: 58.3% rated 4–5) have a similar need
-for improvement; some use generic labels instead of the article's main focus.
-The [failure examples](Iteration-5-AI-Quality#representative-failures-and-repair-cases)
-connect each finding to article evidence. These are repair priorities from the
-evaluation, not completed fixes.
-
-### Evidence and scope
-
-The primary result is the additional 18-event set above. The detailed report
-also retains the earlier 12 events as a separate cohort and provides a secondary
-30-event summary. Its calibration ratings come from the original blind run;
-the two later C1 verdict corrections in Section 7 are not applied to that table.
-
-- [Detailed results, distributions and failure examples](Iteration-5-AI-Quality)
-- [Current 523 ratings with reasons and article evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-judgments-v2.csv)
-- [Current semantic results (JSON)](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-quality-report-v2.json)
-- [Original 30-event input/output package](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/tests/fixtures/ai_evaluation/iteration5-30events-20261204.zip) and [inventory/hash](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/tests/fixtures/ai_evaluation/iteration5-30events-20261204.manifest.json)
-- [Supplementary C3 validation](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-c3-semantic-validation-v2.json) and [superseded extraction results](Iteration-5-AI-Quality-Archived-v1)
-
-The original package contains 814 ratings across 30 events and was replayed
-offline. It excludes the 71 supplementary C3 judgments; those replace the
-original C3 slots in the current table and are retained separately. The detailed
-report records the input versions and reproduction procedure.
-
-The evaluation tooling passed 33 offline tests. Live model calls remain separate
-from application CI. Numerical acceptance thresholds were not finalized, so
-these results identify quality levels and repair priorities without declaring
-formal release acceptance.
+The original package retains 814 ratings and was replayed offline. The current
+semantic view replaces 71 C3 slots with separately preserved supplementary
+judgments; the two later C1 verdict edits in Section 7 are not applied to this
+quality table. Full source/version and reproduction details remain in the
+linked report.
 
 ## 9. Iteration 5 UAT, alpha testing and telemetry
 
 ### 9.1 UAT cycle 2
 
-Cycle 2 reused the five user stories from cycle 1: expression comparison, source
-traceability, feed browsing, search/category filtering, and saved articles.
-Testers followed the source sheet's Given/When/Then acceptance criteria,
-including normal use, boundaries, network failure and recovery. The three
-completed tester tabs record Galaxy S22/S25 devices.
+Three testers used Galaxy S22/S25 devices to evaluate the same five user stories:
+expression comparison, source traceability, feed browsing, search/filtering and
+saved articles. The [source sheet](https://docs.google.com/spreadsheets/d/1BbBRFc4wzC3m7xY0IXb9M3TBZcyk4XEN1fpqdhUJ_Ko/edit?usp=drivesdk)
+contains Given/When/Then criteria for normal use, boundaries and failure recovery.
 
 | Measure | Recorded result |
 | --- | --- |
-| Accepted / executed step executions | **113/113 (100%)** |
-| Executed / planned step executions | **113/114 (99.1%)** |
-| Not tested | **1**: unavailable-article detail, step 3.8 in Tester1 |
-| Satisfaction | **4.91/5 across 77 recorded item ratings** |
+| Accepted / executed steps | **113/113 (100%)** |
+| Executed / planned steps | **113/114 (99.1%)** |
+| Not tested | **1**: unavailable-article detail, Tester1 step 3.8 |
+| Satisfaction | **4.91/5 across 77 item ratings** |
 
-Cycle 1 accepted 109/128 executed steps (85.2%). Cycle 2 uses a revised
-38-step procedure per tester, compared with 48 steps in cycle 1, under the same
-five user stories. The builds, prepared data and case mix differ, so the higher
-acceptance rate is a descriptive comparison rather than a controlled improvement
-measurement.
-Accepted steps still carry minor usability feedback about comparison separation,
-action labels, navigation context and search filters. These comments are not
-silently converted into failures or claimed resolved.
+Cycle 1 accepted 109/128 executed steps (85.2%). Cycle 2 revised the procedure
+from 48 to 38 steps per tester; builds, fixtures and case mix also differ, so
+the rates are not a controlled before/after comparison. Minor feedback remains
+about comparison separation, action labels, navigation context and search
+filters. The [readback](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-uat-cycle2-readback-20261204.json) retains the individual results and original
+source-date inconsistencies; the source sheet was not edited.
 
-[Cycle 2 source sheet](https://docs.google.com/spreadsheets/d/1BbBRFc4wzC3m7xY0IXb9M3TBZcyk4XEN1fpqdhUJ_Ko/edit?usp=drivesdk)
-contains the scenarios and individual answers. The source dates include
-2026-11-23 and a conflicting `2025.12.04` entry; the original cells are preserved.
-The [readback](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-uat-cycle2-readback-20261204.json) records the actual rows and denominators. These are
-functional acceptance results, not AI semantic-accuracy scores.
+### 9.2 In-class alpha and follow-up
 
-### 9.2 In-class alpha and verified follow-up
+On **November 30**, four course participants completed five scenarios each
+without assistance: **20/20 tasks**. The [original alpha sheet](https://docs.google.com/spreadsheets/d/1plC3651gxnpU3YBc_uMQ7_2s5A5JSP1W2W0dU7i33dU/edit?usp=drivesdk)
+records SUS scores of 65.0, 77.5, 82.5 and 80.0: **76.3/100 on average (n=4)**.
 
-Four course participants tested FrameLESS on **2026-11-30**, completing five
-scenarios each without assistance: **20/20 completed tasks**. The
-[original alpha testing sheet](https://docs.google.com/spreadsheets/d/1plC3651gxnpU3YBc_uMQ7_2s5A5JSP1W2W0dU7i33dU/edit?usp=drivesdk) records SUS scores of 65.0, 77.5, 82.5 and
-80.0: **76.3/100 on average (n=4)**. Task completion did not mean an absence of
-usability problems.
-
-| Feedback area | Change / verification |
+| Feedback | Change |
 | --- | --- |
-| Clipped authentication actions | Increased usable button height and checked labels at normal/enlarged font sizes in both themes. |
-| Tutorial persistence and guidance | Hide completed Reader guidance, retain explicit replay and align coaching with automatic selection. |
-| Unclear expression interaction | Add temporary press feedback, including repeated presses and scroll cancellation. |
-| Comparison context and visual consistency | Restore category/current-publisher context; remove trailing separators and align headings/search styling. |
+| Authentication labels clipped | Increased usable button height; checked enlarged text and both themes. |
+| Tutorial persistence and mismatch | Hide completed guidance, retain replay and align copy with automatic selection. |
+| Unclear expression interaction | Add press feedback, repeated-press response and scroll cancellation. |
+| Comparison context and inconsistent styling | Restore category/current-publisher context; align headings/search and remove trailing separators. |
 
-The [11/30 regression record](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/specs/testing/alpha-feedback-ui.spec.md) reports **264 JVM tests and 18
-physical-device cases passed** on a Galaxy S22, with build, lint and coverage
-tasks completed. [PR #141](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/141)
-links the initial implementation. Remaining manual checks are listed in that
-record; this is not a claim that every alpha suggestion is closed. Analysis
-usefulness, redundant contrasts and comparison readability also motivated the
-separate AI evaluation in Sections 7–8.
+The [11/30 regression record](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/specs/testing/alpha-feedback-ui.spec.md) reports **264 JVM tests and 18 physical-device
+cases passed**, plus successful build, lint and coverage tasks.
+[PR #141](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/141)
+links the initial fixes. Manual gaps remain in the record; task completion does
+not close every usability concern. Analysis usefulness and redundant comparisons
+also informed the AI quality review in Section 8.
 
-### 9.3 Telemetry: implemented collection and beta measures
+### 9.3 Telemetry implementation and metrics
 
-**Android telemetry is implemented** with Firebase Analytics, Crashlytics and
-Performance Monitoring. Analytics records the fixed core interaction events;
-Crashlytics captures crashes/ANRs and handled request failures; Performance
-Monitoring records startup, HTTP requests and the `analysis_display` trace.
-Firebase is enabled in configured builds; builds without the ignored
-`google-services.json` use a no-op implementation.
+Android implements Firebase Analytics, Crashlytics and Performance Monitoring
+in Firebase-configured builds. The [specification](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/specs/features/telemetry.md) defines 19
+fixed events, parameter/privacy rules, targets and deterministic ViewModel tests.
 
-| User goal | Recorded signals / intended measure |
+| User goal | Signals / measures |
 | --- | --- |
-| Read and compare coverage | `article_open`, `analysis_view`, `comparison_open`, `comparison_page`: comparison engagement/depth and analysis display time. |
-| Check original reporting | `original_open`: source-checking use after comparison. |
-| Find and save articles | `search_submit`, `search_result`, `save_toggle`: search outcomes and successful save actions. |
-| Use a stable, responsive app | Crash/ANR reports, `api_error`, startup/HTTP/analysis traces: failures and latency distributions. |
+| Read and compare coverage | `article_open`, `analysis_view`, `comparison_open`, `comparison_page`: engagement, depth and analysis display time. |
+| Check original reporting | `original_open`: source checking after comparison. |
+| Find and save articles | `search_submit`, `search_result`, `save_toggle`: search outcomes and save actions. |
+| Use a stable, responsive app | Crash/ANR reports, `api_error`, startup/HTTP/analysis traces: failures and latency. |
 
-The [telemetry specification](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/specs/features/telemetry.md) documents all 19 event names,
-parameter/privacy rules, targets and deterministic ViewModel tests. It excludes
-account details, search text, article IDs and article contents. Known coverage
-limits remain: Home/News/MY share a legacy route code, and the portal category
-control does not yet emit `category_select`.
-
-The [beta plan](Beta-Testing-Plan#6-telemetry-performance-and-privacy) requires
-receipt checks on the exact distributed build. Beta testing is scheduled for
-December 7–11; observed usage and interview results will follow collection.
+No account details, search text, article IDs or article contents are recorded.
+Home/News/MY still share a legacy route code, and the portal category control
+does not emit `category_select`. The [beta plan](Beta-Testing-Plan#6-telemetry-performance-and-privacy)
+requires receipt checks on the distributed build; beta usage and interview
+results will follow the December 7–11 collection period.
 
 ### Follow-up device verification — 2026-12-05
 
-The installed configuration-free APK could not initialize Firebase. Rebuilding
-unchanged main `e0658e5` with the team's local, git-ignored configuration resolved
-that installation issue. The configured debug APK was installed on a physical
-Galaxy S22 without clearing app data.
+The original installed APK lacked Firebase configuration. Rebuilding unchanged
+main `e0658e5` with the team's git-ignored configuration resolved initialization;
+the debug APK was installed on a physical Galaxy S22 without clearing app data.
 
 | Check | Observed result |
 | --- | --- |
-| Firebase initialization | Successful |
-| Product events | Seven distinct events: `screen_view`, `search_submit`, `search_result`, `article_open`, `analysis_view`, `comparison_open`, `comparison_page` |
-| Firebase Analytics uploads | **Five app-scoped uploads received HTTP 204 responses**, 00:09:33–00:12:04 KST |
-| Related unit tests | **53 passed**, zero failures/errors/skips; APK assembly and installation succeeded |
+| App events | Seven distinct event types observed |
+| Firebase Analytics uploads | **Five app-scoped uploads returned HTTP 204**, 00:09:33–00:12:04 KST |
+| Related unit tests | **53 NewsViewModel tests passed**, zero failures/errors/skips; APK assembly and installation succeeded |
 
 ![Physical-device event and upload evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.png)
 
-The [sanitized log extract](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.txt) and [build/test evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.json) retain timestamps,
-APK hash and verification scope. The figure summarizes actual Android/GmsCore
-logs; it is not a Firebase Console screenshot. App-scoped upload starts are
-paired with successful responses on the same service worker. These are manual
-debug events, not organic user activity or beta results. Debug logging was
-turned off after collection; the configured APK remains installed.
-
-This verifies Analytics transport acceptance. Console DebugView visibility,
-all 19 event types, Crashlytics/ANR delivery, Performance dashboard traces and
-the signed store build still require their separate checks. No zero-crash rate
-or measured production latency is claimed. This follow-up is dated December 5
-and is not represented as part of the December 4 submission snapshot.
+The [sanitized log](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.txt) and [build/test evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.json) retain
+timestamps, APK hash and scope. The figure summarizes actual Android/GmsCore
+logs, not a Console screenshot. It establishes debug Analytics upload acceptance;
+Console DebugView, other event types, crash/ANR reports, Performance traces and
+the signed store build remain separate checks. These are manual test events;
+debug logging was turned off afterward. This December 5 follow-up is separate
+from the December 4 submission snapshot.

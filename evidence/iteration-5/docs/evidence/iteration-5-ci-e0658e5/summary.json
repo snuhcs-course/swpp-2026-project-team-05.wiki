@@ -1,0 +1,112 @@
+{
+  "source_commit": "e0658e54ca331bf992d6bc8262de684fac25ad71",
+  "run_id": 47304051967,
+  "run_url": "https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/47304051967",
+  "test_date": "2026-12-04",
+  "android": {
+    "suite_count": 47,
+    "junit": {
+      "tests": 284,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "Fatal": 0,
+      "Error": 0,
+      "Warning": 70
+    }
+  },
+  "django": {
+    "sqlite_run": 554,
+    "sqlite_passed": 540,
+    "sqlite_skipped": 14,
+    "postgresql_subset_passed": 65,
+    "overlapping_subsets_not_added": true,
+    "coverage_totals": {
+      "covered_lines": 8073,
+      "num_statements": 9907,
+      "percent_covered": 78.08926595352268,
+      "percent_covered_display": "78",
+      "missing_lines": 1834,
+      "excluded_lines": 0,
+      "percent_statements_covered": 81.48783688301201,
+      "percent_statements_covered_display": "81",
+      "num_branches": 3648,
+      "num_partial_branches": 620,
+      "covered_branches": 2512,
+      "missing_branches": 1136,
+      "percent_branches_covered": 68.85964912280701,
+      "percent_branches_covered_display": "69"
+    }
+  },
+  "web": {
+    "passed": 48,
+    "test_files": 10,
+    "lint": "passed",
+    "production_build": "passed"
+  },
+  "line_coverage": [
+    {
+      "layer": "Django endpoint + v2 adapter",
+      "covered": 427,
+      "total": 481,
+      "actual": 88.8,
+      "target": 85,
+      "status": "PASS"
+    },
+    {
+      "layer": "v2 analysis package",
+      "covered": 3275,
+      "total": 3968,
+      "actual": 82.5,
+      "target": 65,
+      "status": "PASS"
+    },
+    {
+      "layer": "Reader analysis + response contract",
+      "covered": 581,
+      "total": 635,
+      "actual": 91.5,
+      "target": 65,
+      "status": "PASS"
+    },
+    {
+      "layer": "Android data",
+      "covered": 1858,
+      "total": 2294,
+      "actual": 81.0,
+      "target": 80,
+      "status": "PASS"
+    },
+    {
+      "layer": "Android presentation state",
+      "covered": 196,
+      "total": 202,
+      "actual": 97.0,
+      "target": 85,
+      "status": "PASS"
+    },
+    {
+      "layer": "Android ViewModel",
+      "covered": 1704,
+      "total": 1903,
+      "actual": 89.5,
+      "target": 60,
+      "status": "PASS"
+    },
+    {
+      "layer": "Compose views/theme",
+      "covered": 2542,
+      "total": 7298,
+      "actual": 34.8,
+      "target": null,
+      "status": "OPEN GAP"
+    }
+  ],
+  "artifact_sha256": {
+    "android-test-evidence-e0658e5.zip": "eb9d6410deae789cdc5c5d10643b49d338db48fce83ad7e35c6ac5850fc8c0e1",
+    "backend-coverage-e0658e5.zip": "bab190c830605632a1390ab929aeca762464437346d500b77f6980d3e63107b8"
+  },
+  "calculation": "Existing ci/check_coverage.py groups; values independently derived from original coverage.py JSON and JaCoCo LINE counters. No thresholds modified."
+}

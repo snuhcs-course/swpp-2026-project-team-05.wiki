@@ -1,0 +1,382 @@
+{
+  "source": "GitHub Actions Verify run",
+  "run_id": 47304051967,
+  "run_url": "https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/47304051967",
+  "head_sha": "e0658e54ca331bf992d6bc8262de684fac25ad71",
+  "branch": "main",
+  "event": "push",
+  "date": "2026-12-04",
+  "environment": {
+    "runner": "Ubuntu 24.04",
+    "python": "3.12",
+    "node": "24",
+    "java": "21",
+    "postgresql": "17"
+  },
+  "jobs": [
+    {
+      "id": 144942454084,
+      "name": "Android JVM tests and APK",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47304051967,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-java@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run android-actions/setup-android@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install Android SDK platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run JVM tests, coverage, lint, and build APK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Enforce tested Android coverage goals",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Save Android test and coverage evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Save candidate debug APK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Explain APK scope",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Post Run actions/setup-java@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 144942454507,
+      "name": "Web lint, tests, and build",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47304051967,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Lint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Build production bundle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-node@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 144942454648,
+      "name": "Django tests",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47304051967,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check Django configuration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check the coverage gate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Test PostgreSQL concurrency and demo activity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run tests with coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Report coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Enforce tested backend coverage goals",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Save backend coverage evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15825127514,
+      "name": "backend-coverage",
+      "size_in_bytes": 891542,
+      "url": "https://api.github.com/repos/snuhcs-course/swpp-2026-project-team-05/actions/artifacts/15825127514",
+      "archive_download_url": "https://api.github.com/repos/snuhcs-course/swpp-2026-project-team-05/actions/artifacts/15825127514/zip",
+      "expired": false,
+      "created_at": "2026-12-04T09:12:20Z",
+      "expires_at": "2026-12-18T09:12:19Z",
+      "updated_at": "2026-12-04T09:12:20Z",
+      "digest": "sha256:bab190c830605632a1390ab929aeca762464437346d500b77f6980d3e63107b8",
+      "workflow_run": {
+        "id": 47304051967,
+        "repository_id": 1374365683,
+        "head_repository_id": 1374365683,
+        "head_branch": "main",
+        "head_sha": "e0658e54ca331bf992d6bc8262de684fac25ad71"
+      }
+    },
+    {
+      "id": 15824903128,
+      "name": "android-test-evidence",
+      "size_in_bytes": 1554036,
+      "url": "https://api.github.com/repos/snuhcs-course/swpp-2026-project-team-05/actions/artifacts/15824903128",
+      "archive_download_url": "https://api.github.com/repos/snuhcs-course/swpp-2026-project-team-05/actions/artifacts/15824903128/zip",
+      "expired": false,
+      "created_at": "2026-12-04T09:13:49Z",
+      "expires_at": "2026-12-18T09:13:47Z",
+      "updated_at": "2026-12-04T09:13:49Z",
+      "digest": "sha256:eb9d6410deae789cdc5c5d10643b49d338db48fce83ad7e35c6ac5850fc8c0e1",
+      "workflow_run": {
+        "id": 47304051967,
+        "repository_id": 1374365683,
+        "head_repository_id": 1374365683,
+        "head_branch": "main",
+        "head_sha": "e0658e54ca331bf992d6bc8262de684fac25ad71"
+      }
+    }
+  ],
+  "log_excerpts": [
+    {
+      "job_id": 144942454084,
+      "name": "Android JVM tests and APK",
+      "conclusion": "success",
+      "evidence_lines": [
+        "2026-12-04T09:13:46.6098650Z BUILD SUCCESSFUL in 2m 42s",
+        "2026-12-04T09:13:46.9993909Z Android data: 1858/2294 lines (81.0%), goal ≥80%: PASS",
+        "2026-12-04T09:13:46.9994507Z Android presentation state: 196/202 lines (97.0%), goal ≥85%: PASS",
+        "2026-12-04T09:13:46.9995028Z Android ViewModel: 1704/1903 lines (89.5%), goal ≥60%: PASS",
+        "2026-12-04T09:13:46.9995501Z Compose views/theme (device tests pending): 2542/7298 lines (34.8%), goal tracking only: OPEN GAP"
+      ]
+    },
+    {
+      "job_id": 144942454507,
+      "name": "Web lint, tests, and build",
+      "conclusion": "success",
+      "evidence_lines": [
+        "2026-12-04T09:11:02.3466259Z  Test Files  10 passed (10)",
+        "2026-12-04T09:11:02.3466968Z       Tests  48 passed (48)"
+      ]
+    },
+    {
+      "job_id": 144942454648,
+      "name": "Django tests",
+      "conclusion": "success",
+      "evidence_lines": [
+        "2026-12-04T09:11:09.5986659Z backend: 84/100 lines (84.0%), goal ≥85%: FAIL",
+        "2026-12-04T09:11:09.5987668Z backend: 85/100 lines (85.0%), goal ≥85%: PASS",
+        "2026-12-04T09:11:17.9923963Z Ran 65 tests in 7.421s",
+        "2026-12-04T09:12:14.5370346Z Ran 554 tests in 54.606s",
+        "2026-12-04T09:12:14.5370660Z OK (skipped=14)",
+        "2026-12-04T09:12:19.0482299Z Django endpoint + v2 adapter: 427/481 lines (88.8%), goal ≥85%: PASS",
+        "2026-12-04T09:12:19.0483278Z v2 analysis package: 3275/3968 lines (82.5%), goal ≥65%: PASS",
+        "2026-12-04T09:12:19.0483880Z Reader analysis + response contract: 581/635 lines (91.5%), goal ≥65%: PASS"
+      ]
+    }
+  ],
+  "scope_notes": [
+    "554 Django tests run includes 14 PostgreSQL-only skips in SQLite; 540 non-skipped, no failures.",
+    "Dedicated PostgreSQL subset ran 65 tests successfully, overlapping the main suite; do not sum as independent unique cases.",
+    "Android 284/284 derives from 47 JUnit XML suites, not the number of @Test declarations.",
+    "Android lint: zero errors/fatal issues and 70 warnings; compilation of AndroidTest APK is not a device-test run.",
+    "Coverage table uses line counters; JaCoCo screenshot Cov. columns refer to instructions/branches, not line percentages.",
+    "All six enforced coverage groups passed; UI/theme 34.8% is tracking only, not a passed gate.",
+    "The synthetic coverage-gate self-test deliberately prints an 84% FAIL example; the gate self-tests passed and all actual production coverage groups passed.",
+    "CI has no Firebase build configuration or live model/publisher access. Physical-device telemetry and AI semantic evaluations are separate."
+  ]
+}

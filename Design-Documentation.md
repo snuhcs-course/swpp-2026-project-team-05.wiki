@@ -14,7 +14,12 @@
   * [2.8. Design Decisions and Neutrality](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#28-design-decisions-and-neutrality)
   * [2.9. Security and Privacy](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#29-security-and-privacy)
 * [3. Iteration 5 Status and Remaining Work](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#3-iteration-5-status-and-remaining-work)
+  * [3.1. Status at e0658e5](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#31-status-at-e0658e5)
+  * [3.2. Work Not in main](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#32-work-not-in-main)
 * [4. Design Patterns](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#4-design-patterns)
+  * [4.1. Repository: NewsRepository](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#41-repository-newsrepository)
+  * [4.2. Strategy with Null Object: Telemetry](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#42-strategy-with-null-object-telemetry)
+  * [4.3. Refactoring Candidates](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#43-refactoring-candidates)
 * [Appendix. Iteration 1–4 Design (History)](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#appendix-iteration-1-design-history)
 
 Testing plans and results are in the separate **Testing Documentation** page.

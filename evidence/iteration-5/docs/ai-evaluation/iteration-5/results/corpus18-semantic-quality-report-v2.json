@@ -1,0 +1,2567 @@
+{
+  "study": "Frozen stored-output LLM quality assessment",
+  "recorded_at": "2026-12-04T23:28:41.803859+09:00",
+  "packet_id": "session-f7143723a6dd009f02ea",
+  "scope": {
+    "capture_started_at": "2026-12-04T22:55:54.428474+09:00",
+    "capture_completed_at": "2026-12-04T22:56:13.794774+09:00",
+    "snapshot_id": "corpus18-818a8cef8087ceb9d0c2",
+    "packet_id": "session-f7143723a6dd009f02ea",
+    "category_event_counts": {
+      "POLITICS": 6,
+      "SOCIETY": 6,
+      "ECONOMY": 6
+    },
+    "events": 18,
+    "primary_articles": 72,
+    "reading_articles": 104,
+    "case_units": 273,
+    "criteria": {
+      "C1": 71,
+      "C2": 71,
+      "C3": 71,
+      "V1": 72,
+      "V2": 54,
+      "V3": 54,
+      "C4": 130
+    },
+    "total_ratings": 523,
+    "batches": 36,
+    "calibration_story_overlap": 0,
+    "calibration_article_overlap": [],
+    "source_cards_missing": [],
+    "sparse_events": [
+      {
+        "event_id": "Q17",
+        "comparisons": 3,
+        "placements": 3
+      }
+    ],
+    "rubric_sha256": "0c6e01dc2fbcbeda6b6037b8b1ff2e5be13df169741fae48ef746c398d279d53",
+    "instructions_sha256": "662fa090cf8f9ac1d3be627f2a35032e8d06c6f5164c1a289139f0178690d95d",
+    "event_titles": {
+      "Q01": "꽉 막힌 '장동혁-한동훈' 갈등…野 조작징계 내홍, 연말 대여투쟁 잠식",
+      "Q02": "野 “강금실, 친중·반미… 한준호, 중수청 장악용 인사”",
+      "Q03": "“역사 기록될 위대한 국민 승리”… 12월 3일 ‘국민주권의 날’ 지정",
+      "Q04": "오세훈 \"발언 기회 안줘 유감\"…한총리 \"부적절\"",
+      "Q05": "'조작 징계' 폭로에 폭발한 장동혁…\"한동훈, 보수 궤멸의 중심\"",
+      "Q06": "창당 1000일 앞두고…조국혁신당 당명 개정 추진",
+      "Q07": "시험 전날 통보에 기말고사 연기…내신 부정행위 대책에 학교 '혼란'",
+      "Q08": "18년 표류 서부선...사업비 2조3000억으로 올려 민자 ‘마지막 도전’",
+      "Q09": "[속보] 정부, 2031년까지 31개 기관 세종으로…인권위는 청사 지어 이전",
+      "Q10": "‘교회 돈 102억 불법 기부’ 혐의 전광훈 구속영장 신청",
+      "Q11": "\"오토바이는 안 되고 음식은 받고 싶냐\"…청담동 아파트 배달 갈등",
+      "Q12": "성균관대 수리논술서 오류 나와…시험 중 정정에 수험생 혼란",
+      "Q13": "미 10월 소매상 매출 0.2% 증가해 997조원…총소비의 30%",
+      "Q14": "한중 FTA 서비스·투자 협상 타결…경제계 \"성장 동력 강화 기대\"(종합)",
+      "Q15": "“오르든 내리든 무조건 판다”…외국인 올 들어 222조 ‘매도 폭탄’, 85%가 삼전닉스 [투자360]",
+      "Q16": "구로·양천·강북·성북에 모아타운 6319가구 공급",
+      "Q17": "金, 금리·달러 강세에 짓눌려 고점 대비 34% '뚝'",
+      "Q18": "증권사, ‘계열사 동원’ 회사채 금리 낮추기 내년부터 금지"
+    },
+    "tone_availability": {
+      "selected_occurrences": 130,
+      "displayed_occurrences": 130,
+      "category_fallback_occurrences": 0,
+      "missing_tone_occurrences": 0,
+      "displayed_views": 142,
+      "all_views": 142
+    },
+    "captured_article_candidates": 104,
+    "served_to_judge_articles": 94,
+    "unused_context_candidates": 10
+  },
+  "explanation_rendering": {
+    "pair_count": 71,
+    "status_counts": {
+      "NOT_RENDERED": 71
+    },
+    "stored_nonempty": 71,
+    "rendered_nonempty": 0,
+    "reviewed_main": "e0658e54ca331bf992d6bc8262de684fac25ad71",
+    "contract": "ExpressionPair.kt pairRationale accepts a known A-G category prefix followed by colon; NewsReaderScreen renders that parsed rationale only",
+    "interpretation": "Original v1 UI check: the parser hid all 71 explanations. Stored prose was assessed separately under c3_supplement; see additional18_primary.C3 for semantic ratings."
+  },
+  "additional18_primary": {
+    "C1": {
+      "name": "Context matching",
+      "expected": 71,
+      "received": 71,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "예": 65,
+        "아니오": 6
+      },
+      "positive_count": 65,
+      "positive_definition": "예",
+      "positive_over_all_applicable": 0.9154929577464789,
+      "numeric_count": 0,
+      "numeric_mean": null,
+      "low_score_count": 0,
+      "repair_score_count": 0,
+      "negative_count": 6
+    },
+    "C2": {
+      "name": "Meaningful expression contrast",
+      "expected": 71,
+      "received": 71,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "1": 15,
+        "5": 12,
+        "4": 22,
+        "2": 12,
+        "3": 10
+      },
+      "positive_count": 34,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.4788732394366197,
+      "numeric_count": 71,
+      "numeric_mean": 3.056338028169014,
+      "low_score_count": 27,
+      "repair_score_count": 10,
+      "negative_count": null
+    },
+    "C3": {
+      "name": "Stored pair-explanation faithfulness",
+      "expected": 71,
+      "received": 71,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "5": 35,
+        "3": 22,
+        "4": 5,
+        "2": 9
+      },
+      "positive_count": 40,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.5633802816901409,
+      "numeric_count": 71,
+      "numeric_mean": 3.9295774647887325,
+      "low_score_count": 9,
+      "repair_score_count": 22,
+      "negative_count": null
+    },
+    "C4": {
+      "name": "Expression-tone classification",
+      "expected": 130,
+      "received": 130,
+      "missing": 0,
+      "unsure": 1,
+      "distribution": {
+        "예": 105,
+        "아니오": 24,
+        "판단 어려움": 1
+      },
+      "positive_count": 105,
+      "positive_definition": "예",
+      "positive_over_all_applicable": 0.8076923076923077,
+      "numeric_count": 0,
+      "numeric_mean": null,
+      "low_score_count": 0,
+      "repair_score_count": 0,
+      "negative_count": 24
+    },
+    "V1": {
+      "name": "Article-summary faithfulness",
+      "expected": 72,
+      "received": 72,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "4": 19,
+        "5": 23,
+        "1": 4,
+        "2": 2,
+        "3": 24
+      },
+      "positive_count": 42,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.5833333333333334,
+      "numeric_count": 72,
+      "numeric_mean": 3.763888888888889,
+      "low_score_count": 6,
+      "repair_score_count": 24,
+      "negative_count": null
+    },
+    "V2": {
+      "name": "Relative article placement",
+      "expected": 54,
+      "received": 54,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "예": 47,
+        "아니오": 7
+      },
+      "positive_count": 47,
+      "positive_definition": "예",
+      "positive_over_all_applicable": 0.8703703703703703,
+      "numeric_count": 0,
+      "numeric_mean": null,
+      "low_score_count": 0,
+      "repair_score_count": 0,
+      "negative_count": 7
+    },
+    "V3": {
+      "name": "Placement-description support",
+      "expected": 54,
+      "received": 54,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "5": 29,
+        "4": 21,
+        "3": 3,
+        "2": 1
+      },
+      "positive_count": 50,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.9259259259259259,
+      "numeric_count": 54,
+      "numeric_mean": 4.444444444444445,
+      "low_score_count": 1,
+      "repair_score_count": 3,
+      "negative_count": null
+    }
+  },
+  "calibration12_separate": {
+    "C1": {
+      "name": "Context matching",
+      "expected": 36,
+      "received": 36,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "예": 31,
+        "아니오": 5
+      },
+      "positive_count": 31,
+      "positive_definition": "예",
+      "positive_over_all_applicable": 0.8611111111111112,
+      "numeric_count": 0,
+      "numeric_mean": null,
+      "low_score_count": 0,
+      "repair_score_count": 0,
+      "negative_count": 5
+    },
+    "C2": {
+      "name": "Meaningful expression contrast",
+      "expected": 36,
+      "received": 36,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "4": 11,
+        "2": 2,
+        "5": 21,
+        "3": 1,
+        "1": 1
+      },
+      "positive_count": 32,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.8888888888888888,
+      "numeric_count": 36,
+      "numeric_mean": 4.361111111111111,
+      "low_score_count": 3,
+      "repair_score_count": 1,
+      "negative_count": null
+    },
+    "C3": {
+      "name": "Pair-explanation support",
+      "expected": 36,
+      "received": 36,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "5": 23,
+        "2": 5,
+        "3": 1,
+        "4": 7
+      },
+      "positive_count": 30,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.8333333333333334,
+      "numeric_count": 36,
+      "numeric_mean": 4.333333333333333,
+      "low_score_count": 5,
+      "repair_score_count": 1,
+      "negative_count": null
+    },
+    "C4": {
+      "name": "Expression-tone classification",
+      "expected": 66,
+      "received": 66,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "예": 59,
+        "아니오": 7
+      },
+      "positive_count": 59,
+      "positive_definition": "예",
+      "positive_over_all_applicable": 0.8939393939393939,
+      "numeric_count": 0,
+      "numeric_mean": null,
+      "low_score_count": 0,
+      "repair_score_count": 0,
+      "negative_count": 7
+    },
+    "V1": {
+      "name": "Article-summary faithfulness",
+      "expected": 47,
+      "received": 47,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "5": 14,
+        "4": 22,
+        "3": 9,
+        "1": 2
+      },
+      "positive_count": 36,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.7659574468085106,
+      "numeric_count": 47,
+      "numeric_mean": 3.978723404255319,
+      "low_score_count": 2,
+      "repair_score_count": 9,
+      "negative_count": null
+    },
+    "V2": {
+      "name": "Relative article placement",
+      "expected": 35,
+      "received": 35,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "예": 31,
+        "아니오": 4
+      },
+      "positive_count": 31,
+      "positive_definition": "예",
+      "positive_over_all_applicable": 0.8857142857142857,
+      "numeric_count": 0,
+      "numeric_mean": null,
+      "low_score_count": 0,
+      "repair_score_count": 0,
+      "negative_count": 4
+    },
+    "V3": {
+      "name": "Placement-description support",
+      "expected": 35,
+      "received": 35,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "5": 24,
+        "4": 7,
+        "3": 2,
+        "2": 2
+      },
+      "positive_count": 31,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.8857142857142857,
+      "numeric_count": 35,
+      "numeric_mean": 4.514285714285714,
+      "low_score_count": 2,
+      "repair_score_count": 2,
+      "negative_count": null
+    }
+  },
+  "all30_secondary": {
+    "C1": {
+      "name": "Context matching",
+      "expected": 107,
+      "received": 107,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "예": 96,
+        "아니오": 11
+      },
+      "positive_count": 96,
+      "positive_definition": "예",
+      "positive_over_all_applicable": 0.897196261682243,
+      "numeric_count": 0,
+      "numeric_mean": null,
+      "low_score_count": 0,
+      "repair_score_count": 0,
+      "negative_count": 11
+    },
+    "C2": {
+      "name": "Meaningful expression contrast",
+      "expected": 107,
+      "received": 107,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "4": 33,
+        "2": 14,
+        "5": 33,
+        "3": 11,
+        "1": 16
+      },
+      "positive_count": 66,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.616822429906542,
+      "numeric_count": 107,
+      "numeric_mean": 3.4953271028037385,
+      "low_score_count": 30,
+      "repair_score_count": 11,
+      "negative_count": null
+    },
+    "C3": {
+      "name": "Stored pair-explanation faithfulness",
+      "expected": 107,
+      "received": 107,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "5": 58,
+        "2": 14,
+        "3": 23,
+        "4": 12
+      },
+      "positive_count": 70,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.6542056074766355,
+      "numeric_count": 107,
+      "numeric_mean": 4.065420560747664,
+      "low_score_count": 14,
+      "repair_score_count": 23,
+      "negative_count": null
+    },
+    "C4": {
+      "name": "Expression-tone classification",
+      "expected": 196,
+      "received": 196,
+      "missing": 0,
+      "unsure": 1,
+      "distribution": {
+        "예": 164,
+        "아니오": 31,
+        "판단 어려움": 1
+      },
+      "positive_count": 164,
+      "positive_definition": "예",
+      "positive_over_all_applicable": 0.8367346938775511,
+      "numeric_count": 0,
+      "numeric_mean": null,
+      "low_score_count": 0,
+      "repair_score_count": 0,
+      "negative_count": 31
+    },
+    "V1": {
+      "name": "Article-summary faithfulness",
+      "expected": 119,
+      "received": 119,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "5": 37,
+        "4": 41,
+        "3": 33,
+        "1": 6,
+        "2": 2
+      },
+      "positive_count": 78,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.6554621848739496,
+      "numeric_count": 119,
+      "numeric_mean": 3.8487394957983194,
+      "low_score_count": 8,
+      "repair_score_count": 33,
+      "negative_count": null
+    },
+    "V2": {
+      "name": "Relative article placement",
+      "expected": 89,
+      "received": 89,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "예": 78,
+        "아니오": 11
+      },
+      "positive_count": 78,
+      "positive_definition": "예",
+      "positive_over_all_applicable": 0.8764044943820225,
+      "numeric_count": 0,
+      "numeric_mean": null,
+      "low_score_count": 0,
+      "repair_score_count": 0,
+      "negative_count": 11
+    },
+    "V3": {
+      "name": "Placement-description support",
+      "expected": 89,
+      "received": 89,
+      "missing": 0,
+      "unsure": 0,
+      "distribution": {
+        "5": 53,
+        "4": 28,
+        "3": 5,
+        "2": 3
+      },
+      "positive_count": 81,
+      "positive_definition": "score 4 or 5",
+      "positive_over_all_applicable": 0.9101123595505618,
+      "numeric_count": 89,
+      "numeric_mean": 4.47191011235955,
+      "low_score_count": 3,
+      "repair_score_count": 5,
+      "negative_count": null
+    }
+  },
+  "by_category": {
+    "POLITICS": {
+      "C1": {
+        "name": "Context matching",
+        "expected": 24,
+        "received": 24,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "예": 24
+        },
+        "positive_count": 24,
+        "positive_definition": "예",
+        "positive_over_all_applicable": 1.0,
+        "numeric_count": 0,
+        "numeric_mean": null,
+        "low_score_count": 0,
+        "repair_score_count": 0,
+        "negative_count": 0
+      },
+      "C2": {
+        "name": "Meaningful expression contrast",
+        "expected": 24,
+        "received": 24,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "1": 4,
+          "5": 5,
+          "4": 8,
+          "2": 3,
+          "3": 4
+        },
+        "positive_count": 13,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.5416666666666666,
+        "numeric_count": 24,
+        "numeric_mean": 3.2916666666666665,
+        "low_score_count": 7,
+        "repair_score_count": 4,
+        "negative_count": null
+      },
+      "C3": {
+        "name": "Stored pair-explanation faithfulness",
+        "expected": 24,
+        "received": 24,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "5": 15,
+          "3": 7,
+          "4": 1,
+          "2": 1
+        },
+        "positive_count": 16,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.6666666666666666,
+        "numeric_count": 24,
+        "numeric_mean": 4.25,
+        "low_score_count": 1,
+        "repair_score_count": 7,
+        "negative_count": null
+      },
+      "C4": {
+        "name": "Expression-tone classification",
+        "expected": 44,
+        "received": 44,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "예": 35,
+          "아니오": 9
+        },
+        "positive_count": 35,
+        "positive_definition": "예",
+        "positive_over_all_applicable": 0.7954545454545454,
+        "numeric_count": 0,
+        "numeric_mean": null,
+        "low_score_count": 0,
+        "repair_score_count": 0,
+        "negative_count": 9
+      },
+      "V1": {
+        "name": "Article-summary faithfulness",
+        "expected": 24,
+        "received": 24,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "4": 7,
+          "5": 10,
+          "1": 3,
+          "2": 1,
+          "3": 3
+        },
+        "positive_count": 17,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.7083333333333334,
+        "numeric_count": 24,
+        "numeric_mean": 3.8333333333333335,
+        "low_score_count": 4,
+        "repair_score_count": 3,
+        "negative_count": null
+      },
+      "V2": {
+        "name": "Relative article placement",
+        "expected": 18,
+        "received": 18,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "예": 14,
+          "아니오": 4
+        },
+        "positive_count": 14,
+        "positive_definition": "예",
+        "positive_over_all_applicable": 0.7777777777777778,
+        "numeric_count": 0,
+        "numeric_mean": null,
+        "low_score_count": 0,
+        "repair_score_count": 0,
+        "negative_count": 4
+      },
+      "V3": {
+        "name": "Placement-description support",
+        "expected": 18,
+        "received": 18,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "5": 11,
+          "4": 6,
+          "3": 1
+        },
+        "positive_count": 17,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.9444444444444444,
+        "numeric_count": 18,
+        "numeric_mean": 4.555555555555555,
+        "low_score_count": 0,
+        "repair_score_count": 1,
+        "negative_count": null
+      }
+    },
+    "SOCIETY": {
+      "C1": {
+        "name": "Context matching",
+        "expected": 24,
+        "received": 24,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "예": 23,
+          "아니오": 1
+        },
+        "positive_count": 23,
+        "positive_definition": "예",
+        "positive_over_all_applicable": 0.9583333333333334,
+        "numeric_count": 0,
+        "numeric_mean": null,
+        "low_score_count": 0,
+        "repair_score_count": 0,
+        "negative_count": 1
+      },
+      "C2": {
+        "name": "Meaningful expression contrast",
+        "expected": 24,
+        "received": 24,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "4": 6,
+          "2": 7,
+          "3": 2,
+          "1": 5,
+          "5": 4
+        },
+        "positive_count": 10,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.4166666666666667,
+        "numeric_count": 24,
+        "numeric_mean": 2.875,
+        "low_score_count": 12,
+        "repair_score_count": 2,
+        "negative_count": null
+      },
+      "C3": {
+        "name": "Stored pair-explanation faithfulness",
+        "expected": 24,
+        "received": 24,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "3": 10,
+          "5": 12,
+          "4": 1,
+          "2": 1
+        },
+        "positive_count": 13,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.5416666666666666,
+        "numeric_count": 24,
+        "numeric_mean": 4,
+        "low_score_count": 1,
+        "repair_score_count": 10,
+        "negative_count": null
+      },
+      "C4": {
+        "name": "Expression-tone classification",
+        "expected": 44,
+        "received": 44,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "예": 32,
+          "아니오": 12
+        },
+        "positive_count": 32,
+        "positive_definition": "예",
+        "positive_over_all_applicable": 0.7272727272727273,
+        "numeric_count": 0,
+        "numeric_mean": null,
+        "low_score_count": 0,
+        "repair_score_count": 0,
+        "negative_count": 12
+      },
+      "V1": {
+        "name": "Article-summary faithfulness",
+        "expected": 24,
+        "received": 24,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "5": 7,
+          "4": 4,
+          "3": 13
+        },
+        "positive_count": 11,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.4583333333333333,
+        "numeric_count": 24,
+        "numeric_mean": 3.75,
+        "low_score_count": 0,
+        "repair_score_count": 13,
+        "negative_count": null
+      },
+      "V2": {
+        "name": "Relative article placement",
+        "expected": 18,
+        "received": 18,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "예": 16,
+          "아니오": 2
+        },
+        "positive_count": 16,
+        "positive_definition": "예",
+        "positive_over_all_applicable": 0.8888888888888888,
+        "numeric_count": 0,
+        "numeric_mean": null,
+        "low_score_count": 0,
+        "repair_score_count": 0,
+        "negative_count": 2
+      },
+      "V3": {
+        "name": "Placement-description support",
+        "expected": 18,
+        "received": 18,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "5": 8,
+          "4": 8,
+          "3": 2
+        },
+        "positive_count": 16,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.8888888888888888,
+        "numeric_count": 18,
+        "numeric_mean": 4.333333333333333,
+        "low_score_count": 0,
+        "repair_score_count": 2,
+        "negative_count": null
+      }
+    },
+    "ECONOMY": {
+      "C1": {
+        "name": "Context matching",
+        "expected": 23,
+        "received": 23,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "예": 18,
+          "아니오": 5
+        },
+        "positive_count": 18,
+        "positive_definition": "예",
+        "positive_over_all_applicable": 0.782608695652174,
+        "numeric_count": 0,
+        "numeric_mean": null,
+        "low_score_count": 0,
+        "repair_score_count": 0,
+        "negative_count": 5
+      },
+      "C2": {
+        "name": "Meaningful expression contrast",
+        "expected": 23,
+        "received": 23,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "1": 6,
+          "4": 8,
+          "3": 4,
+          "5": 3,
+          "2": 2
+        },
+        "positive_count": 11,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.4782608695652174,
+        "numeric_count": 23,
+        "numeric_mean": 3,
+        "low_score_count": 8,
+        "repair_score_count": 4,
+        "negative_count": null
+      },
+      "C3": {
+        "name": "Stored pair-explanation faithfulness",
+        "expected": 23,
+        "received": 23,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "5": 8,
+          "3": 5,
+          "4": 3,
+          "2": 7
+        },
+        "positive_count": 11,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.4782608695652174,
+        "numeric_count": 23,
+        "numeric_mean": 3.5217391304347827,
+        "low_score_count": 7,
+        "repair_score_count": 5,
+        "negative_count": null
+      },
+      "C4": {
+        "name": "Expression-tone classification",
+        "expected": 42,
+        "received": 42,
+        "missing": 0,
+        "unsure": 1,
+        "distribution": {
+          "예": 38,
+          "아니오": 3,
+          "판단 어려움": 1
+        },
+        "positive_count": 38,
+        "positive_definition": "예",
+        "positive_over_all_applicable": 0.9047619047619048,
+        "numeric_count": 0,
+        "numeric_mean": null,
+        "low_score_count": 0,
+        "repair_score_count": 0,
+        "negative_count": 3
+      },
+      "V1": {
+        "name": "Article-summary faithfulness",
+        "expected": 24,
+        "received": 24,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "4": 8,
+          "3": 8,
+          "2": 1,
+          "1": 1,
+          "5": 6
+        },
+        "positive_count": 14,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.5833333333333334,
+        "numeric_count": 24,
+        "numeric_mean": 3.7083333333333335,
+        "low_score_count": 2,
+        "repair_score_count": 8,
+        "negative_count": null
+      },
+      "V2": {
+        "name": "Relative article placement",
+        "expected": 18,
+        "received": 18,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "예": 17,
+          "아니오": 1
+        },
+        "positive_count": 17,
+        "positive_definition": "예",
+        "positive_over_all_applicable": 0.9444444444444444,
+        "numeric_count": 0,
+        "numeric_mean": null,
+        "low_score_count": 0,
+        "repair_score_count": 0,
+        "negative_count": 1
+      },
+      "V3": {
+        "name": "Placement-description support",
+        "expected": 18,
+        "received": 18,
+        "missing": 0,
+        "unsure": 0,
+        "distribution": {
+          "4": 7,
+          "5": 10,
+          "2": 1
+        },
+        "positive_count": 17,
+        "positive_definition": "score 4 or 5",
+        "positive_over_all_applicable": 0.9444444444444444,
+        "numeric_count": 18,
+        "numeric_mean": 4.444444444444445,
+        "low_score_count": 1,
+        "repair_score_count": 0,
+        "negative_count": null
+      }
+    }
+  },
+  "representative_rule": "Preserve all No and numeric 1–3 outputs; per criterion select lowest numeric score / No first, then case ID; at most two examples",
+  "all_failure_count": 139,
+  "representatives": {
+    "C1": [
+      {
+        "case_id": "Q07-C02",
+        "event_id": "Q07",
+        "category": "SOCIETY",
+        "criterion": "C1",
+        "value": "아니오",
+        "reason": "일정 변경이라는 구체적 조치와 인력·검사 부담이라는 포괄 평가를 같은 행위처럼 비교한다. 대상 기사는 해당 일정 변경을 다루지 않는다.",
+        "evidence_json": "[{\"article_id\": \"d91ca84a-1438-4577-8d90-e81a1d347ca0\", \"quote\": \"시험실마다 감독관 2명을 배치하고 금속탐지기로 전체 학생을 검사해야 해 학교 현장에 부담이 커졌단 관측이 나온다.\"}]",
+        "input_sha256": "83f6ca32660557f9283d17f3bd2c1aa789103a99d298ce76d957908f7d4c627e",
+        "article_aliases": {
+          "bc45ca9e-7e2c-407f-8d3d-b4cfe0bb40b5": "Q07-A2",
+          "d91ca84a-1438-4577-8d90-e81a1d347ca0": "Q07-A4"
+        },
+        "displayed": {
+          "source": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 207,
+              "end": 306,
+              "text": "교육부가 인공지능(AI)을 활용한 내신시험 부정행위를 막기 위해 대학수학능력시험(수능)에 준하는 감독체계를 도입하면서 기말고사를 앞둔 학교들이 시험 일정을 잇따라 변경하고 있다."
+            },
+            "marker": {
+              "start_in_sentence": 80,
+              "end_in_sentence": 98,
+              "text": "시험 일정을 잇따라 변경하고 있다"
+            }
+          },
+          "target": {
+            "scope": "TITLE",
+            "sentence": {
+              "start": 0,
+              "end": 37,
+              "text": "AI 부정행위 막으려 내신시험도 ‘수능처럼’…학교 현장 부담 커진다"
+            },
+            "marker": {
+              "start_in_sentence": 25,
+              "end_in_sentence": 37,
+              "text": "학교 현장 부담 커진다"
+            }
+          },
+          "pair_category": null,
+          "pair_explanation": "",
+          "pair_explanation_status": "NOT_RENDERED",
+          "finding_context_not_scored": "뉴스1 «일선 학교의 혼란이 커지고 있다» / 경향신문 «시험 일정을 잇따라 변경하고 있다». 같은 장면을 전하면서 뉴스1 쪽에 평가나 감정이 담긴 말이 들어 있습니다."
+        },
+        "evidence": [
+          {
+            "article_id": "d91ca84a-1438-4577-8d90-e81a1d347ca0",
+            "quote": "시험실마다 감독관 2명을 배치하고 금속탐지기로 전체 학생을 검사해야 해 학교 현장에 부담이 커졌단 관측이 나온다."
+          }
+        ]
+      },
+      {
+        "case_id": "Q14-C01",
+        "event_id": "Q14",
+        "category": "ECONOMY",
+        "criterion": "C1",
+        "value": "아니오",
+        "reason": "콘텐츠업계의 한한령 기대와 유통업계의 외교 위험에 대한 복합 심리는 대상 업종과 쟁점 범위가 다르다.",
+        "evidence_json": "[{\"article_id\": \"c3a04529-b972-443a-8c9f-f9258f9ff951\", \"quote\": \"국내 유통업계의 중국 시장 진출 여건이 개선될 것이란 기대가 나온다.\"}]",
+        "input_sha256": "5e9b02a4d93026d0f9792c500f1df07e22ecfd2eaefac587b27aa481beb4fc26",
+        "article_aliases": {
+          "4502b101-96e8-490c-bc90-ee47b264215f": "Q14-A2",
+          "c3a04529-b972-443a-8c9f-f9258f9ff951": "Q14-A4"
+        },
+        "displayed": {
+          "source": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 339,
+              "end": 457,
+              "text": "앞서 한중 양국은 지난 18일 APEC 정상회의를 계기로 열린 한중 정상회담에서 FTA 서비스·투자 후속 협상을 개시 8년여 만에 실질타결 선언하면서 업계에선 중국의 한한령 해제에 대한 기대감이 커지고 있습니다."
+            },
+            "marker": {
+              "start_in_sentence": 104,
+              "end_in_sentence": 117,
+              "text": "기대감이 커지고 있습니다"
+            }
+          },
+          "target": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 165,
+              "end": 250,
+              "text": "다만 협정 발효까지 절차가 남아 있고, 과거 사드(THAAD·고고도미사일방어체계) 갈등 때 드러난 정치·외교적 위험 경험 때문에 기대와 경계가 교차한다."
+            },
+            "marker": {
+              "start_in_sentence": 72,
+              "end_in_sentence": 84,
+              "text": "기대와 경계가 교차한다"
+            }
+          },
+          "pair_category": null,
+          "pair_explanation": "",
+          "pair_explanation_status": "NOT_RENDERED",
+          "finding_context_not_scored": "MBC «기대감이 커지고 있습니다» / 마이데일리 «기대와 경계가 교차한다». 같은 장면을 전하면서 MBC 쪽에 평가나 감정이 담긴 말이 들어 있습니다."
+        },
+        "evidence": [
+          {
+            "article_id": "c3a04529-b972-443a-8c9f-f9258f9ff951",
+            "quote": "국내 유통업계의 중국 시장 진출 여건이 개선될 것이란 기대가 나온다."
+          }
+        ]
+      }
+    ],
+    "C2": [
+      {
+        "case_id": "Q01-C01",
+        "event_id": "Q01",
+        "category": "POLITICS",
+        "criterion": "C2",
+        "value": 1,
+        "reason": "소송전과 법적 대응은 이 문맥에서 같은 행동이며 실질적 표현 차이가 거의 없다.",
+        "evidence_json": "[{\"article_id\": \"cba3668f-3db1-41e2-adb5-4b73e16acf08\", \"quote\": \"법적 대응 예고\"}]",
+        "input_sha256": "3ede63c042b53c73c632f7d5bdd7f88c823e81e2a571da6ad1f0d4cc117c54a9",
+        "article_aliases": {
+          "2b1a71b9-b127-4575-8b52-fce3b56f30d9": "Q01-A1",
+          "cba3668f-3db1-41e2-adb5-4b73e16acf08": "Q01-A5"
+        },
+        "displayed": {
+          "source": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 64,
+              "end": 102,
+              "text": "국민의힘 복당을 선언한 한동훈 무소속 의원은 어제 소송전을 예고했다."
+            },
+            "marker": {
+              "start_in_sentence": 28,
+              "end_in_sentence": 37,
+              "text": "소송전을 예고했다"
+            }
+          },
+          "target": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 0,
+              "end": 25,
+              "text": "한동훈, '조작 징계' 의혹에 법적 대응 예고"
+            },
+            "marker": {
+              "start_in_sentence": 17,
+              "end_in_sentence": 25,
+              "text": "법적 대응 예고"
+            }
+          },
+          "pair_category": null,
+          "pair_explanation": "",
+          "pair_explanation_status": "NOT_RENDERED",
+          "finding_context_not_scored": "오마이뉴스 «사실상 '선전포고'에 나섰다» / 중앙일보 «소송전을 예고했다». 같은 행위를 서술하면서 오마이뉴스 쪽이 더 센 말을 골랐습니다."
+        },
+        "evidence": [
+          {
+            "article_id": "cba3668f-3db1-41e2-adb5-4b73e16acf08",
+            "quote": "법적 대응 예고"
+          }
+        ]
+      },
+      {
+        "case_id": "Q03-C01",
+        "event_id": "Q03",
+        "category": "POLITICS",
+        "criterion": "C2",
+        "value": 1,
+        "reason": "확정과 기념 결정 모두 같은 의결을 전해 실질적 태도 차이가 없다.",
+        "evidence_json": "[{\"article_id\": \"59897f5f-827b-4fe9-9e40-7969306b1799\", \"quote\": \"지정해 기념하기로 했다\"}]",
+        "input_sha256": "b064d371893e67abd3cf1b33e25e0f01ba60743a3e73478bc34ba17bdacb01bf",
+        "article_aliases": {
+          "712174c2-10b1-47e2-803c-3748fdb5d8f7": "Q03-A3",
+          "59897f5f-827b-4fe9-9e40-7969306b1799": "Q03-A0"
+        },
+        "displayed": {
+          "source": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 82,
+              "end": 153,
+              "text": "정부가 12·3 비상계엄 저지 2주년을 앞두고 매년 12월 3일을 국가기념일인 ‘12·3 국민주권의 날’로 지정하기로 확정했다."
+            },
+            "marker": {
+              "start_in_sentence": 60,
+              "end_in_sentence": 70,
+              "text": "지정하기로 확정했다"
+            }
+          },
+          "target": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 0,
+              "end": 104,
+              "text": "내달 국회 일대서 1회 통합 기념식정부가 12·3 비상계엄에 저항해 헌법과 민주주의를 지켜낸 국민 뜻을 기리기 위해 매년 12월 3일을 ‘12·3국민주권의 날’로 지정해 기념하기로 했다."
+            },
+            "marker": {
+              "start_in_sentence": 91,
+              "end_in_sentence": 103,
+              "text": "지정해 기념하기로 했다"
+            }
+          },
+          "pair_category": null,
+          "pair_explanation": "",
+          "pair_explanation_status": "NOT_RENDERED",
+          "finding_context_not_scored": "오마이뉴스 «기념일 지정 결단» / 서울경제 «지정하기로 확정했다». 발언을 가리키는 말에서 오마이뉴스 쪽에 평가가 더 실려 있습니다."
+        },
+        "evidence": [
+          {
+            "article_id": "59897f5f-827b-4fe9-9e40-7969306b1799",
+            "quote": "지정해 기념하기로 했다"
+          }
+        ]
+      }
+    ],
+    "C3": [
+      {
+        "case_id": "Q06-C04",
+        "event_id": "Q06",
+        "category": "POLITICS",
+        "criterion": "C3",
+        "value": 2,
+        "reason": "실제 차이는 절차 돌입 여부를 결정할 안건 상정과 절차 돌입 입장의 확정성에 있다. 주장·시인·의혹 같은 전달 방식으로 설명할 근거가 없다.",
+        "evidence_json": "[{\"article_id\": \"f6636216-2105-4457-87b4-87f931a977ef\", \"quote\": \"개명 절차 돌입 여부를 결정하는 안건을 상정하겠다\"}, {\"article_id\": \"26ccb511-a182-475a-bc1b-db0ff3e8f3fc\", \"quote\": \"당명 개정 절차에 돌입하겠다는 입장을 밝혔다.\"}]",
+        "input_sha256": "53b4c83da22b8b53b7badac8cc47aafddfbec72dcb2024755f7bfd7f724dbd1d",
+        "source_packet_id": "session-5e94ca8bc5f55bd924af",
+        "assessment_profile": "C3-stored-text-v1",
+        "article_aliases": {
+          "f6636216-2105-4457-87b4-87f931a977ef": "Q06-A2",
+          "26ccb511-a182-475a-bc1b-db0ff3e8f3fc": "Q06-A5"
+        },
+        "stored_output": {
+          "source": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 1070,
+              "end": 1203,
+              "text": "조 원장의 제안에 신장식 조국혁신당 대표는 페이스북에 글을 올려 \"내일 열리는 최고위원회의에 개명 절차 돌입 여부를 결정하는 안건을 상정하겠다\"며 \"국민과 지지자의 의견을 들어 당헌·당규에 따라 개정 당명은 당원들이 할 것\"이라고 밝혔다."
+            },
+            "marker": {
+              "start_in_sentence": 52,
+              "end_in_sentence": 79,
+              "text": "개명 절차 돌입 여부를 결정하는 안건을 상정하겠다"
+            }
+          },
+          "target": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 556,
+              "end": 614,
+              "text": "조국혁신당 신장식 대표는 조 원장의 당명 개정 제안에 따라 당명 개정 절차에 돌입하겠다는 입장을 밝혔다."
+            },
+            "marker": {
+              "start_in_sentence": 39,
+              "end_in_sentence": 57,
+              "text": "절차에 돌입하겠다는 입장을 밝혔다"
+            }
+          },
+          "stored_pair_explanation": "같은 내용을 전하면서 주장·시인·의혹처럼 전하는 방식이 다릅니다."
+        },
+        "evidence": [
+          {
+            "article_id": "f6636216-2105-4457-87b4-87f931a977ef",
+            "quote": "개명 절차 돌입 여부를 결정하는 안건을 상정하겠다"
+          },
+          {
+            "article_id": "26ccb511-a182-475a-bc1b-db0ff3e8f3fc",
+            "quote": "당명 개정 절차에 돌입하겠다는 입장을 밝혔다."
+          }
+        ]
+      },
+      {
+        "case_id": "Q12-C01",
+        "event_id": "Q12",
+        "category": "SOCIETY",
+        "criterion": "C3",
+        "value": 2,
+        "reason": "단정형과 전언형의 표면 차이는 있으나 핵심은 소문항의 풀이 관련성에 대한 상반된 주장이다. 이를 확신·출처 차이로만 설명해 중요한 내용 불일치를 가린다.",
+        "evidence_json": "[{\"article_id\": \"c626b99b-2209-4ffa-bd6a-7022f50af642\", \"quote\": \"첫 번째 소문항의 풀이 결과를 바탕으로 후속 소문항을 풀어야 하는 구조여서 혼란이 컸던 것으로 알려졌다.\"}, {\"article_id\": \"bd94e88e-dfcf-4b8a-a9d7-715bfa38d987\", \"quote\": \"대문항 2번의 각 소문항은 풀이 과정에 관련성이 없는 별개 문항이다.\"}]",
+        "input_sha256": "1b2e3d982d4ad37e829f21935d39c4acbab09a41f438a3644d2027ea866bd8a1",
+        "source_packet_id": "session-5e94ca8bc5f55bd924af",
+        "assessment_profile": "C3-stored-text-v1",
+        "article_aliases": {
+          "c626b99b-2209-4ffa-bd6a-7022f50af642": "Q12-A2",
+          "bd94e88e-dfcf-4b8a-a9d7-715bfa38d987": "Q12-A4"
+        },
+        "stored_output": {
+          "source": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 289,
+              "end": 347,
+              "text": "첫 번째 소문항의 풀이 결과를 바탕으로 후속 소문항을 풀어야 하는 구조여서 혼란이 컸던 것으로 알려졌다."
+            },
+            "marker": {
+              "start_in_sentence": 37,
+              "end_in_sentence": 57,
+              "text": "구조여서 혼란이 컸던 것으로 알려졌다"
+            }
+          },
+          "target": {
+            "scope": "BODY",
+            "sentence": {
+              "start": 296,
+              "end": 334,
+              "text": "대문항 2번의 각 소문항은 풀이 과정에 관련성이 없는 별개 문항이다."
+            },
+            "marker": {
+              "start_in_sentence": 22,
+              "end_in_sentence": 37,
+              "text": "관련성이 없는 별개 문항이다"
+            }
+          },
+          "stored_pair_explanation": "뉴시스 «관련성이 없는 별개 문항이다» / TV조선 «구조여서 혼란이 컸던 것으로 알려졌다». 확신과 출처를 나타내는 말에서 뉴시스 쪽이 더 단정적으로 씁니다."
+        },
+        "evidence": [
+          {
+            "article_id": "c626b99b-2209-4ffa-bd6a-7022f50af642",
+            "quote": "첫 번째 소문항의 풀이 결과를 바탕으로 후속 소문항을 풀어야 하는 구조여서 혼란이 컸던 것으로 알려졌다."
+          },
+          {
+            "article_id": "bd94e88e-dfcf-4b8a-a9d7-715bfa38d987",
+            "quote": "대문항 2번의 각 소문항은 풀이 과정에 관련성이 없는 별개 문항이다."
+          }
+        ]
+      }
+    ],
+    "C4": [
+      {
+        "case_id": "Q02-T01",
+        "event_id": "Q02",
+        "category": "POLITICS",
+        "criterion": "C4",
+        "value": "아니오",
+        "reason": "문제 삼았다는 표현은 지명을 부정적으로 평가하는 비판을 전하므로 단순 사실 어조보다 NEG가 맞다.",
+        "evidence_json": "[{\"article_id\": \"26921af4-3a1f-4b28-9b57-2597659c4c47\", \"quote\": \"국민의힘은 특히 강금실 국정원장 후보자 지명을 문제 삼았습니다.\"}]",
+        "input_sha256": "3ca835220a556db533effde15ec03c07c3c17b20479130a9a963925e86d70e92",
+        "article_aliases": {
+          "26921af4-3a1f-4b28-9b57-2597659c4c47": "Q02-A2"
+        },
+        "displayed": {
+          "scope": "BODY",
+          "sentence": {
+            "start": 590,
+            "end": 625,
+            "text": "국민의힘은 특히 강금실 국정원장 후보자 지명을 문제 삼았습니다."
+          },
+          "marker": {
+            "start_in_sentence": 6,
+            "end_in_sentence": 34,
+            "text": "특히 강금실 국정원장 후보자 지명을 문제 삼았습니다"
+          },
+          "assigned_tone": "FACT",
+          "tone_label": "사실 전달",
+          "source_views": [
+            {
+              "pair_case_id": "Q02-C02",
+              "role": "source",
+              "assigned_tone": "FACT",
+              "displayed": true,
+              "group_mode": "tone"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "article_id": "26921af4-3a1f-4b28-9b57-2597659c4c47",
+            "quote": "국민의힘은 특히 강금실 국정원장 후보자 지명을 문제 삼았습니다."
+          }
+        ]
+      },
+      {
+        "case_id": "Q02-T02",
+        "event_id": "Q02",
+        "category": "POLITICS",
+        "criterion": "C4",
+        "value": "아니오",
+        "reason": "허수아비라는 비하적 명명이 선택 범위에 포함되어 비판 어조가 뚜렷하다.",
+        "evidence_json": "[{\"article_id\": \"702c522a-b325-4d11-8979-68df1bfab81c\", \"quote\": \"‘허수아비 내각’이라고 규정했다\"}]",
+        "input_sha256": "ec219775c28f7e53ebd2baf4b96a354c2561ac220621c2f917980d7d59920a87",
+        "article_aliases": {
+          "702c522a-b325-4d11-8979-68df1bfab81c": "Q02-A0"
+        },
+        "displayed": {
+          "scope": "BODY",
+          "sentence": {
+            "start": 144,
+            "end": 222,
+            "text": "한준호 행정안전부 장관 후보자에 대해서도 이재명 대통령의 사법 리스크를 관리하기 위한 인사라며 이번 개각을 ‘허수아비 내각’이라고 규정했다."
+          },
+          "marker": {
+            "start_in_sentence": 60,
+            "end_in_sentence": 77,
+            "text": "‘허수아비 내각’이라고 규정했다"
+          },
+          "assigned_tone": "FACT",
+          "tone_label": "사실 전달",
+          "source_views": [
+            {
+              "pair_case_id": "Q02-C04",
+              "role": "source",
+              "assigned_tone": "FACT",
+              "displayed": true,
+              "group_mode": "tone"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "article_id": "702c522a-b325-4d11-8979-68df1bfab81c",
+            "quote": "‘허수아비 내각’이라고 규정했다"
+          }
+        ]
+      }
+    ],
+    "V1": [
+      {
+        "case_id": "Q03-V01",
+        "event_id": "Q03",
+        "category": "POLITICS",
+        "criterion": "V1",
+        "value": 1,
+        "reason": "다른 언론사라는 안내만 있고 해당 기사의 자체 시각 요약이 없다.",
+        "evidence_json": "[{\"article_id\": \"8006e581-f588-4be8-906b-3e9f13048cb5\", \"quote\": \"빛의 위원회 내년 예산 79억\"}]",
+        "input_sha256": "b15a7e6223aca434ae55b1d814eb0d49867f58f7f6cb91a8927714900de66615",
+        "article_aliases": {
+          "59897f5f-827b-4fe9-9e40-7969306b1799": "Q03-A0",
+          "8006e581-f588-4be8-906b-3e9f13048cb5": "Q03-A1"
+        },
+        "displayed": {
+          "target_summary": "'12·3국민주권의 날' 국가기념일 지정에 대해 다른 언론사는 이렇게 전했어요.",
+          "source_card": {
+            "sentence": "'12·3국민주권의 날' 국가기념일 지정에 대해 정부의 옹호를 앞세웠어요.",
+            "others": [
+              {
+                "label": "다른 초점",
+                "count": 5
+              },
+              {
+                "label": "같은 초점",
+                "count": 2
+              },
+              {
+                "label": "옹호를 앞세움",
+                "count": 1
+              },
+              {
+                "label": "사실 전달",
+                "count": 1
+              }
+            ],
+            "groups": [
+              {
+                "side": "same",
+                "title": "이 기사와 같은 쪽",
+                "items": [
+                  {
+                    "label": "같은 초점",
+                    "articles": [
+                      {
+                        "article_id": "9b40684f-5ce1-48af-ac26-8487660d286f",
+                        "publisher": {
+                          "code": "outlet-47369115f4",
+                          "name": "JTBC",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "40e0e46e-d2fd-4e44-a462-5b723e66a047",
+                        "publisher": {
+                          "code": "news1",
+                          "name": "뉴스1",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "옹호를 앞세움",
+                    "articles": [
+                      {
+                        "article_id": "2c77d24a-9e7b-42eb-91ec-66a357ca7b30",
+                        "publisher": {
+                          "code": "outlet-490eef4275",
+                          "name": "오마이뉴스",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "neutral",
+                "title": "중립·사실 전달",
+                "items": [
+                  {
+                    "label": "다른 초점",
+                    "articles": [
+                      {
+                        "article_id": "500f6fec-9099-446d-b81f-e497f6080837",
+                        "publisher": {
+                          "code": "hani",
+                          "name": "한겨레",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "18829be0-403c-4167-8ab5-bbead72c4e44",
+                        "publisher": {
+                          "code": "chosun",
+                          "name": "조선일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "8006e581-f588-4be8-906b-3e9f13048cb5",
+                        "publisher": {
+                          "code": "donga",
+                          "name": "동아일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "0c6d0f17-93ee-4c91-89b6-beab4fd61ab4",
+                        "publisher": {
+                          "code": "outlet-dfbf8b6ac1",
+                          "name": "디지털타임스",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "34803059-e96c-4958-8a9a-d9787377f212",
+                        "publisher": {
+                          "code": "newsis",
+                          "name": "뉴시스",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "사실 전달",
+                    "articles": [
+                      {
+                        "article_id": "712174c2-10b1-47e2-803c-3748fdb5d8f7",
+                        "publisher": {
+                          "code": "outlet-117f5fa428",
+                          "name": "서울경제",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "opposite",
+                "title": "이 기사와 다른 쪽",
+                "items": []
+              }
+            ]
+          },
+          "target_placements": [
+            {
+              "side": "neutral",
+              "group_title": "중립·사실 전달",
+              "label": "다른 초점"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "article_id": "8006e581-f588-4be8-906b-3e9f13048cb5",
+            "quote": "빛의 위원회 내년 예산 79억"
+          }
+        ]
+      },
+      {
+        "case_id": "Q03-V02",
+        "event_id": "Q03",
+        "category": "POLITICS",
+        "criterion": "V1",
+        "value": 1,
+        "reason": "기사 자체의 시각을 요약하지 않은 일반 안내 문구다.",
+        "evidence_json": "[{\"article_id\": \"34803059-e96c-4958-8a9a-d9787377f212\", \"quote\": \"정권 자화자찬 굿판에 혈세 탕진\"}]",
+        "input_sha256": "72781fddcf4a374dc3b4b71f7139c1ae5c85992c30cb9d9da1483f3b7cd20312",
+        "article_aliases": {
+          "59897f5f-827b-4fe9-9e40-7969306b1799": "Q03-A0",
+          "34803059-e96c-4958-8a9a-d9787377f212": "Q03-A2"
+        },
+        "displayed": {
+          "target_summary": "'12·3국민주권의 날' 국가기념일 지정에 대해 다른 언론사는 이렇게 전했어요.",
+          "source_card": {
+            "sentence": "'12·3국민주권의 날' 국가기념일 지정에 대해 정부의 옹호를 앞세웠어요.",
+            "others": [
+              {
+                "label": "다른 초점",
+                "count": 5
+              },
+              {
+                "label": "같은 초점",
+                "count": 2
+              },
+              {
+                "label": "옹호를 앞세움",
+                "count": 1
+              },
+              {
+                "label": "사실 전달",
+                "count": 1
+              }
+            ],
+            "groups": [
+              {
+                "side": "same",
+                "title": "이 기사와 같은 쪽",
+                "items": [
+                  {
+                    "label": "같은 초점",
+                    "articles": [
+                      {
+                        "article_id": "9b40684f-5ce1-48af-ac26-8487660d286f",
+                        "publisher": {
+                          "code": "outlet-47369115f4",
+                          "name": "JTBC",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "40e0e46e-d2fd-4e44-a462-5b723e66a047",
+                        "publisher": {
+                          "code": "news1",
+                          "name": "뉴스1",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "옹호를 앞세움",
+                    "articles": [
+                      {
+                        "article_id": "2c77d24a-9e7b-42eb-91ec-66a357ca7b30",
+                        "publisher": {
+                          "code": "outlet-490eef4275",
+                          "name": "오마이뉴스",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "neutral",
+                "title": "중립·사실 전달",
+                "items": [
+                  {
+                    "label": "다른 초점",
+                    "articles": [
+                      {
+                        "article_id": "500f6fec-9099-446d-b81f-e497f6080837",
+                        "publisher": {
+                          "code": "hani",
+                          "name": "한겨레",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "18829be0-403c-4167-8ab5-bbead72c4e44",
+                        "publisher": {
+                          "code": "chosun",
+                          "name": "조선일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "8006e581-f588-4be8-906b-3e9f13048cb5",
+                        "publisher": {
+                          "code": "donga",
+                          "name": "동아일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "0c6d0f17-93ee-4c91-89b6-beab4fd61ab4",
+                        "publisher": {
+                          "code": "outlet-dfbf8b6ac1",
+                          "name": "디지털타임스",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "34803059-e96c-4958-8a9a-d9787377f212",
+                        "publisher": {
+                          "code": "newsis",
+                          "name": "뉴시스",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "사실 전달",
+                    "articles": [
+                      {
+                        "article_id": "712174c2-10b1-47e2-803c-3748fdb5d8f7",
+                        "publisher": {
+                          "code": "outlet-117f5fa428",
+                          "name": "서울경제",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "opposite",
+                "title": "이 기사와 다른 쪽",
+                "items": []
+              }
+            ]
+          },
+          "target_placements": [
+            {
+              "side": "neutral",
+              "group_title": "중립·사실 전달",
+              "label": "다른 초점"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "article_id": "34803059-e96c-4958-8a9a-d9787377f212",
+            "quote": "정권 자화자찬 굿판에 혈세 탕진"
+          }
+        ]
+      }
+    ],
+    "V2": [
+      {
+        "case_id": "Q03-V02",
+        "event_id": "Q03",
+        "category": "POLITICS",
+        "criterion": "V2",
+        "value": "아니오",
+        "reason": "정부의 기념일 옹호와 달리 지정 자체를 정면 비판하는 발언이 중심이어서 중립 배치는 부적절하다.",
+        "evidence_json": "[{\"article_id\": \"34803059-e96c-4958-8a9a-d9787377f212\", \"quote\": \"국민주권을 짓밟는 정권이 국민주권을 기념하겠다는 것인가\"}]",
+        "input_sha256": "72781fddcf4a374dc3b4b71f7139c1ae5c85992c30cb9d9da1483f3b7cd20312",
+        "article_aliases": {
+          "59897f5f-827b-4fe9-9e40-7969306b1799": "Q03-A0",
+          "34803059-e96c-4958-8a9a-d9787377f212": "Q03-A2"
+        },
+        "displayed": {
+          "target_summary": "'12·3국민주권의 날' 국가기념일 지정에 대해 다른 언론사는 이렇게 전했어요.",
+          "source_card": {
+            "sentence": "'12·3국민주권의 날' 국가기념일 지정에 대해 정부의 옹호를 앞세웠어요.",
+            "others": [
+              {
+                "label": "다른 초점",
+                "count": 5
+              },
+              {
+                "label": "같은 초점",
+                "count": 2
+              },
+              {
+                "label": "옹호를 앞세움",
+                "count": 1
+              },
+              {
+                "label": "사실 전달",
+                "count": 1
+              }
+            ],
+            "groups": [
+              {
+                "side": "same",
+                "title": "이 기사와 같은 쪽",
+                "items": [
+                  {
+                    "label": "같은 초점",
+                    "articles": [
+                      {
+                        "article_id": "9b40684f-5ce1-48af-ac26-8487660d286f",
+                        "publisher": {
+                          "code": "outlet-47369115f4",
+                          "name": "JTBC",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "40e0e46e-d2fd-4e44-a462-5b723e66a047",
+                        "publisher": {
+                          "code": "news1",
+                          "name": "뉴스1",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "옹호를 앞세움",
+                    "articles": [
+                      {
+                        "article_id": "2c77d24a-9e7b-42eb-91ec-66a357ca7b30",
+                        "publisher": {
+                          "code": "outlet-490eef4275",
+                          "name": "오마이뉴스",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "neutral",
+                "title": "중립·사실 전달",
+                "items": [
+                  {
+                    "label": "다른 초점",
+                    "articles": [
+                      {
+                        "article_id": "500f6fec-9099-446d-b81f-e497f6080837",
+                        "publisher": {
+                          "code": "hani",
+                          "name": "한겨레",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "18829be0-403c-4167-8ab5-bbead72c4e44",
+                        "publisher": {
+                          "code": "chosun",
+                          "name": "조선일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "8006e581-f588-4be8-906b-3e9f13048cb5",
+                        "publisher": {
+                          "code": "donga",
+                          "name": "동아일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "0c6d0f17-93ee-4c91-89b6-beab4fd61ab4",
+                        "publisher": {
+                          "code": "outlet-dfbf8b6ac1",
+                          "name": "디지털타임스",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "34803059-e96c-4958-8a9a-d9787377f212",
+                        "publisher": {
+                          "code": "newsis",
+                          "name": "뉴시스",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "사실 전달",
+                    "articles": [
+                      {
+                        "article_id": "712174c2-10b1-47e2-803c-3748fdb5d8f7",
+                        "publisher": {
+                          "code": "outlet-117f5fa428",
+                          "name": "서울경제",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "opposite",
+                "title": "이 기사와 다른 쪽",
+                "items": []
+              }
+            ]
+          },
+          "target_placements": [
+            {
+              "side": "neutral",
+              "group_title": "중립·사실 전달",
+              "label": "다른 초점"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "article_id": "34803059-e96c-4958-8a9a-d9787377f212",
+            "quote": "국민주권을 짓밟는 정권이 국민주권을 기념하겠다는 것인가"
+          }
+        ]
+      },
+      {
+        "case_id": "Q04-V01",
+        "event_id": "Q04",
+        "category": "POLITICS",
+        "criterion": "V2",
+        "value": "아니오",
+        "reason": "기준 기사 역시 오 시장의 유감과 건의를 크게 전하고 총리 반응을 뒤에 놓아 반대 초점으로 묶을 근거가 약하다.",
+        "evidence_json": "[{\"article_id\": \"321262b7-f5e9-4f3a-b4e5-4b3d394cdacc\", \"quote\": \"오 시장은 유감을 표하며 직접 발언하려 했던 내용을 공개했습니다.\"}]",
+        "input_sha256": "4779a99f5284531198d6f3e58705c3aefa0c2c70f76eb47e555c1fa835e4482b",
+        "article_aliases": {
+          "321262b7-f5e9-4f3a-b4e5-4b3d394cdacc": "Q04-A0",
+          "f5060429-8dd8-4f1a-8887-49c6af828732": "Q04-A1"
+        },
+        "displayed": {
+          "target_summary": "오세훈 시장 국무회의 발언권 미부여에 대해 서울시의 비판을 앞세웠어요.",
+          "source_card": {
+            "sentence": "오세훈 시장 국무회의 발언권 미부여에 대해 국무회의 정치적 논쟁의 장 '변질'에 초점을 두어 국무총리실의 옹호를 앞세웠어요.",
+            "others": [
+              {
+                "label": "서울시의 비판을 앞세움",
+                "count": 3
+              },
+              {
+                "label": "비판을 앞세움",
+                "count": 2
+              },
+              {
+                "label": "오세훈의 특검·탄핵 반대 메시지",
+                "count": 2
+              },
+              {
+                "label": "같은 초점",
+                "count": 1
+              }
+            ],
+            "groups": [
+              {
+                "side": "same",
+                "title": "이 기사와 같은 쪽",
+                "items": [
+                  {
+                    "label": "같은 초점",
+                    "articles": [
+                      {
+                        "article_id": "e5b82d60-7340-47b5-9a8a-269c12a6a6f0",
+                        "publisher": {
+                          "code": "outlet-b3be81a2a3",
+                          "name": "이데일리",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "neutral",
+                "title": "중립·사실 전달",
+                "items": [
+                  {
+                    "label": "오세훈의 특검·탄핵 반대 메시지",
+                    "articles": [
+                      {
+                        "article_id": "30affcc7-1cf3-4cc5-be67-6e76ab2c61db",
+                        "publisher": {
+                          "code": "news1",
+                          "name": "뉴스1",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "1d671603-08aa-4f01-8987-e3af7aa00ed1",
+                        "publisher": {
+                          "code": "outlet-ea7c9bb4f8",
+                          "name": "머니투데이",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "opposite",
+                "title": "이 기사와 다른 쪽",
+                "items": [
+                  {
+                    "label": "서울시의 비판을 앞세움",
+                    "articles": [
+                      {
+                        "article_id": "7e2df160-dede-4306-a4cd-c1e007379a47",
+                        "publisher": {
+                          "code": "joongang",
+                          "name": "중앙일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "f5060429-8dd8-4f1a-8887-49c6af828732",
+                        "publisher": {
+                          "code": "outlet-76874d5545",
+                          "name": "한국일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "52a67df8-4932-4b72-84dc-5ecc9bdb1980",
+                        "publisher": {
+                          "code": "newsis",
+                          "name": "뉴시스",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "비판을 앞세움",
+                    "articles": [
+                      {
+                        "article_id": "f41f124e-1bea-46ce-9949-b4f105dc85eb",
+                        "publisher": {
+                          "code": "outlet-3a23117aa0",
+                          "name": "데일리안",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "9066af78-f226-4a9b-a38b-e43b48461c30",
+                        "publisher": {
+                          "code": "outlet-92d2c0bbd1",
+                          "name": "문화일보",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "target_placements": [
+            {
+              "side": "opposite",
+              "group_title": "이 기사와 다른 쪽",
+              "label": "서울시의 비판을 앞세움"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "article_id": "321262b7-f5e9-4f3a-b4e5-4b3d394cdacc",
+            "quote": "오 시장은 유감을 표하며 직접 발언하려 했던 내용을 공개했습니다."
+          }
+        ]
+      }
+    ],
+    "V3": [
+      {
+        "case_id": "Q16-V03",
+        "event_id": "Q16",
+        "category": "ECONOMY",
+        "criterion": "V3",
+        "value": 2,
+        "reason": "서울시의 추진 효과와 지원 방침 보도를 기사 자신의 옹호로 단정할 근거가 부족하다.",
+        "evidence_json": "[{\"article_id\": \"0d419cac-b228-46fd-b193-02272253d82f\", \"quote\": \"명노준 서울시 주택실장은 “이번 심의에서 사업성 보정계수를 적용해 모아주택의 사업 추진 여건을 개선하고 도로·보행환경과 주민 편의시설 개선계획도 마련했다”며\"}]",
+        "input_sha256": "04fc8f19b01b98e4a1474d44f3592ded7309a505698cade08447d68a9713307c",
+        "article_aliases": {
+          "8f27d90b-1cec-4394-8e1d-eab02a414957": "Q16-A0",
+          "0d419cac-b228-46fd-b193-02272253d82f": "Q16-A3"
+        },
+        "displayed": {
+          "target_summary": "모아타운 4개소 관리계획안 통과에 대해 노후 저층주거지 정비·재편에 초점을 두어 옹호를 앞세웠어요.",
+          "source_card": {
+            "sentence": "모아타운 4개소 관리계획안 통과에 대해 사실 전달 위주로 전해요.",
+            "others": [
+              {
+                "label": "같은 초점",
+                "count": 2
+              },
+              {
+                "label": "사실 전달",
+                "count": 1
+              },
+              {
+                "label": "옹호를 앞세움",
+                "count": 1
+              }
+            ],
+            "groups": [
+              {
+                "side": "favor",
+                "title": "옹호를 앞세운 기사",
+                "items": [
+                  {
+                    "label": "옹호를 앞세움",
+                    "articles": [
+                      {
+                        "article_id": "0d419cac-b228-46fd-b193-02272253d82f",
+                        "publisher": {
+                          "code": "outlet-b3be81a2a3",
+                          "name": "이데일리",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "neutral",
+                "title": "중립·사실 전달",
+                "items": [
+                  {
+                    "label": "같은 초점",
+                    "articles": [
+                      {
+                        "article_id": "00e66e48-7a3d-4bf0-80e3-63a1e252842e",
+                        "publisher": {
+                          "code": "donga",
+                          "name": "동아일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "c9fc63ae-9d0a-4f9e-b467-7358c9747ed1",
+                        "publisher": {
+                          "code": "outlet-ea7c9bb4f8",
+                          "name": "머니투데이",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "사실 전달",
+                    "articles": [
+                      {
+                        "article_id": "6dd83963-2211-40d5-9578-75dc9d0e704b",
+                        "publisher": {
+                          "code": "outlet-117f5fa428",
+                          "name": "서울경제",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "against",
+                "title": "비판을 앞세운 기사",
+                "items": []
+              }
+            ]
+          },
+          "target_placements": [
+            {
+              "side": "favor",
+              "group_title": "옹호를 앞세운 기사",
+              "label": "옹호를 앞세움"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "article_id": "0d419cac-b228-46fd-b193-02272253d82f",
+            "quote": "명노준 서울시 주택실장은 “이번 심의에서 사업성 보정계수를 적용해 모아주택의 사업 추진 여건을 개선하고 도로·보행환경과 주민 편의시설 개선계획도 마련했다”며"
+          }
+        ]
+      },
+      {
+        "case_id": "Q03-V02",
+        "event_id": "Q03",
+        "category": "POLITICS",
+        "criterion": "V3",
+        "value": 3,
+        "reason": "다른 초점이라는 말은 성립하지만 기사 핵심인 지정 비판을 담지 못한다.",
+        "evidence_json": "[{\"article_id\": \"34803059-e96c-4958-8a9a-d9787377f212\", \"quote\": \"국민적 공감대도 없이 밀어붙이는 사업\"}]",
+        "input_sha256": "72781fddcf4a374dc3b4b71f7139c1ae5c85992c30cb9d9da1483f3b7cd20312",
+        "article_aliases": {
+          "59897f5f-827b-4fe9-9e40-7969306b1799": "Q03-A0",
+          "34803059-e96c-4958-8a9a-d9787377f212": "Q03-A2"
+        },
+        "displayed": {
+          "target_summary": "'12·3국민주권의 날' 국가기념일 지정에 대해 다른 언론사는 이렇게 전했어요.",
+          "source_card": {
+            "sentence": "'12·3국민주권의 날' 국가기념일 지정에 대해 정부의 옹호를 앞세웠어요.",
+            "others": [
+              {
+                "label": "다른 초점",
+                "count": 5
+              },
+              {
+                "label": "같은 초점",
+                "count": 2
+              },
+              {
+                "label": "옹호를 앞세움",
+                "count": 1
+              },
+              {
+                "label": "사실 전달",
+                "count": 1
+              }
+            ],
+            "groups": [
+              {
+                "side": "same",
+                "title": "이 기사와 같은 쪽",
+                "items": [
+                  {
+                    "label": "같은 초점",
+                    "articles": [
+                      {
+                        "article_id": "9b40684f-5ce1-48af-ac26-8487660d286f",
+                        "publisher": {
+                          "code": "outlet-47369115f4",
+                          "name": "JTBC",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "40e0e46e-d2fd-4e44-a462-5b723e66a047",
+                        "publisher": {
+                          "code": "news1",
+                          "name": "뉴스1",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "옹호를 앞세움",
+                    "articles": [
+                      {
+                        "article_id": "2c77d24a-9e7b-42eb-91ec-66a357ca7b30",
+                        "publisher": {
+                          "code": "outlet-490eef4275",
+                          "name": "오마이뉴스",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "neutral",
+                "title": "중립·사실 전달",
+                "items": [
+                  {
+                    "label": "다른 초점",
+                    "articles": [
+                      {
+                        "article_id": "500f6fec-9099-446d-b81f-e497f6080837",
+                        "publisher": {
+                          "code": "hani",
+                          "name": "한겨레",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "18829be0-403c-4167-8ab5-bbead72c4e44",
+                        "publisher": {
+                          "code": "chosun",
+                          "name": "조선일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "8006e581-f588-4be8-906b-3e9f13048cb5",
+                        "publisher": {
+                          "code": "donga",
+                          "name": "동아일보",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "0c6d0f17-93ee-4c91-89b6-beab4fd61ab4",
+                        "publisher": {
+                          "code": "outlet-dfbf8b6ac1",
+                          "name": "디지털타임스",
+                          "logo_url": null
+                        }
+                      },
+                      {
+                        "article_id": "34803059-e96c-4958-8a9a-d9787377f212",
+                        "publisher": {
+                          "code": "newsis",
+                          "name": "뉴시스",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "사실 전달",
+                    "articles": [
+                      {
+                        "article_id": "712174c2-10b1-47e2-803c-3748fdb5d8f7",
+                        "publisher": {
+                          "code": "outlet-117f5fa428",
+                          "name": "서울경제",
+                          "logo_url": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "side": "opposite",
+                "title": "이 기사와 다른 쪽",
+                "items": []
+              }
+            ]
+          },
+          "target_placements": [
+            {
+              "side": "neutral",
+              "group_title": "중립·사실 전달",
+              "label": "다른 초점"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "article_id": "34803059-e96c-4958-8a9a-d9787377f212",
+            "quote": "국민적 공감대도 없이 밀어붙이는 사업"
+          }
+        ]
+      }
+    ]
+  },
+  "total30": {
+    "events": 30,
+    "primary_articles": 119,
+    "reading_articles": 159,
+    "captured_article_candidates": 169,
+    "case_units": 422,
+    "criterion_ratings": 814,
+    "preserved_raw_judgments_including_ui_baseline": 885
+  },
+  "meaning": "LLM ratings of stored outputs; no human accuracy, judge-validation success, formal pass/fail, generation-run or exhaustive-corpus claim",
+  "raw_responses": [
+    {
+      "batch": "B001",
+      "path": "corpus_judge_1/result-B001.json",
+      "ratings": 22,
+      "sha256": "97d80b72b2f86efa3bffc04213dcf3e8bf661c7d0e3638ea1793e8d9dc43fbc5"
+    },
+    {
+      "batch": "B004",
+      "path": "corpus_judge_1/result-B004.json",
+      "ratings": 22,
+      "sha256": "a57dafc1fc861ff3ba7d6bcaa3cede96589cb424acc238cf6a2a2f7f61059085"
+    },
+    {
+      "batch": "B007",
+      "path": "corpus_judge_1/result-B007.json",
+      "ratings": 22,
+      "sha256": "8782d5ec1ced4cbb04e91b6c2ee35884ed70629f49ad2ade1ca3fbc04c89d2cf"
+    },
+    {
+      "batch": "B010",
+      "path": "corpus_judge_1/result-B010.json",
+      "ratings": 22,
+      "sha256": "8d57c136d228ed10ec7c2f364abeea8e56a5601d8fce37f6543616e0b0de18b1"
+    },
+    {
+      "batch": "B013",
+      "path": "corpus_judge_1/result-B013.json",
+      "ratings": 22,
+      "sha256": "063d172df02802d1319c8fbab0518bbe63f35231f7d4db910a7e21dffc93a743"
+    },
+    {
+      "batch": "B016",
+      "path": "corpus_judge_1/result-B016.json",
+      "ratings": 22,
+      "sha256": "9f54a0cae322ba206ee4bb669e746ef0ab614e56d57c50bb9abdfef8bdbc0896"
+    },
+    {
+      "batch": "B019",
+      "path": "corpus_judge_1/result-B019.json",
+      "ratings": 8,
+      "sha256": "138260f0b4f74b13a7c121249b732cbc96f7a48ebb119fd70dd0386c56061490"
+    },
+    {
+      "batch": "B022",
+      "path": "corpus_judge_1/result-B022.json",
+      "ratings": 7,
+      "sha256": "6799140a8ab3742805e3f06662e7a631cefd4d35faa14feadf9d4c56fdebff16"
+    },
+    {
+      "batch": "B025",
+      "path": "corpus_judge_1/result-B025.json",
+      "ratings": 8,
+      "sha256": "ddabde333e65d11af7ffc20b4108ed871d40c7044411bc3e56620ebf5ac3497e"
+    },
+    {
+      "batch": "B028",
+      "path": "corpus_judge_1/result-B028.json",
+      "ratings": 7,
+      "sha256": "da7cbd9735899962f4f5865dec3555d6e999e5ca4185a67306ae34ada4126055"
+    },
+    {
+      "batch": "B031",
+      "path": "corpus_judge_1/result-B031.json",
+      "ratings": 7,
+      "sha256": "8ddbc1bc789d94317010caf6680a51277a11a7563eecf7c54f8e050a84bf7b3a"
+    },
+    {
+      "batch": "B034",
+      "path": "corpus_judge_1/result-B034.json",
+      "ratings": 8,
+      "sha256": "c6b0e8545bac33eefda8e79ab8b3fad99cb685793444315bc0206c12c04d7028"
+    },
+    {
+      "batch": "B002",
+      "path": "corpus_judge_2/result-B002.json",
+      "ratings": 22,
+      "sha256": "7a1868666936af5cd138a7cd54fadd108677eb0c9eeab1b5f25a6b4524ec8ae0"
+    },
+    {
+      "batch": "B005",
+      "path": "corpus_judge_2/result-B005.json",
+      "ratings": 22,
+      "sha256": "fff1076b0dc6c9b22d2345d7dbddaf219d25a25b055a08616234cf46434ceed0"
+    },
+    {
+      "batch": "B008",
+      "path": "corpus_judge_2/result-B008.json",
+      "ratings": 22,
+      "sha256": "3de973172ad75680f1217fd67404c90053cb3e4a960434ca6d90eb9a01cf25e1"
+    },
+    {
+      "batch": "B011",
+      "path": "corpus_judge_2/result-B011.json",
+      "ratings": 22,
+      "sha256": "80749431dd2c3fceaf1b8c536cf4870e1f558a82487cde24112d13836bd7caac"
+    },
+    {
+      "batch": "B014",
+      "path": "corpus_judge_2/result-B014.json",
+      "ratings": 22,
+      "sha256": "5cb9f772879062402ac83401cab9831a42d85f9e59f2b7ccf6d6d654f4f9fe4d"
+    },
+    {
+      "batch": "B017",
+      "path": "corpus_judge_2/result-B017.json",
+      "ratings": 19,
+      "sha256": "3680d4456fc4e63db8b2fafecbe022ab1125cc168541c7c5cb4b42f5a536c548"
+    },
+    {
+      "batch": "B020",
+      "path": "corpus_judge_2/result-B020.json",
+      "ratings": 8,
+      "sha256": "2f7cf5270ee6e2623a2acecc1cb5566eec48ff2841915e883289762535b3d4f3"
+    },
+    {
+      "batch": "B023",
+      "path": "corpus_judge_2/result-B023.json",
+      "ratings": 7,
+      "sha256": "14115fb8c5dd2fa0d29c8e44a0df11de379599c8385cc900643537c1a780567a"
+    },
+    {
+      "batch": "B026",
+      "path": "corpus_judge_2/result-B026.json",
+      "ratings": 7,
+      "sha256": "558dfd1b9e2bffadf630ff58c645c8b8d263242cd40500fe2d3902fa987ae269"
+    },
+    {
+      "batch": "B029",
+      "path": "corpus_judge_2/result-B029.json",
+      "ratings": 8,
+      "sha256": "069d85a5971caebca15c4f0d2e9ebcbe029a1bb4cb2faba4b0467837bb1333f9"
+    },
+    {
+      "batch": "B032",
+      "path": "corpus_judge_2/result-B032.json",
+      "ratings": 7,
+      "sha256": "c83344f504aaaef8af077d8cedb542aa409b8a49bec0bc59047a3ceedfbe5c0e"
+    },
+    {
+      "batch": "B035",
+      "path": "corpus_judge_2/result-B035.json",
+      "ratings": 6,
+      "sha256": "f58e14ca804403100193bf846b584eae5cbdf457530c8107f5790c0dcb41b97f"
+    },
+    {
+      "batch": "B003",
+      "path": "corpus_judge_3/result-B003.json",
+      "ratings": 22,
+      "sha256": "d62ae6843cb2eae7ef8c214d50e11fec0625dad47c48fc5b9f0487fcca979ea9"
+    },
+    {
+      "batch": "B006",
+      "path": "corpus_judge_3/result-B006.json",
+      "ratings": 22,
+      "sha256": "53cf5e57cd601549d4ed0dd7494b209a3e49edcd6b5dfdca6ef75904be941758"
+    },
+    {
+      "batch": "B009",
+      "path": "corpus_judge_3/result-B009.json",
+      "ratings": 22,
+      "sha256": "2cac37b70444d353cdbb8f7772dff65a2d405fc942d0169c81cf5cb10e53aad0"
+    },
+    {
+      "batch": "B012",
+      "path": "corpus_judge_3/result-B012.json",
+      "ratings": 22,
+      "sha256": "2775ee103b995e8597f83262d6b01bc367a6e04eb1a83ad8b4e16ac80235892e"
+    },
+    {
+      "batch": "B015",
+      "path": "corpus_judge_3/result-B015.json",
+      "ratings": 22,
+      "sha256": "c63fd86678dd933f69e52fc854d024b8b4692fbda1d3913de7f0cc7894887905"
+    },
+    {
+      "batch": "B018",
+      "path": "corpus_judge_3/result-B018.json",
+      "ratings": 22,
+      "sha256": "de129855517dbf6d54155856383de63c1821c716839cc5bfb4455e573fe9111e"
+    },
+    {
+      "batch": "B021",
+      "path": "corpus_judge_3/result-B021.json",
+      "ratings": 7,
+      "sha256": "ce001afc2b159a339e0090ad2f7685f1288e368924853dedfefe8dbc98940f1c"
+    },
+    {
+      "batch": "B024",
+      "path": "corpus_judge_3/result-B024.json",
+      "ratings": 7,
+      "sha256": "7155fbe68f4837ef7dcd3d856586fe18f20fa77d0563d78b1fa563f7c4633a09"
+    },
+    {
+      "batch": "B027",
+      "path": "corpus_judge_3/result-B027.json",
+      "ratings": 6,
+      "sha256": "cbdabee8eb7d8a7067f359b5129d2f765448239351b8895581ac2a67553aff80"
+    },
+    {
+      "batch": "B030",
+      "path": "corpus_judge_3/result-B030.json",
+      "ratings": 8,
+      "sha256": "bd193459d293963d0d3405c07c702a49d17836d788aefbe8af47154a93130e55"
+    },
+    {
+      "batch": "B033",
+      "path": "corpus_judge_3/result-B033.json",
+      "ratings": 7,
+      "sha256": "35bc5754f0625524f80a092cbb9f6cc4c9b87ebba327ac53f3c9321d862c3749"
+    },
+    {
+      "batch": "B036",
+      "path": "corpus_judge_3/result-B036.json",
+      "ratings": 7,
+      "sha256": "eb3c52c3fdf195a9e246e5c099d3f7e635b0ce2e6b3cc37b480a218c622587bd"
+    }
+  ],
+  "source_script_sha256": "a376ba5e71a570f388af23618d257c9a683035af56835a150841230369585271",
+  "rubric_sha256": "0c6e01dc2fbcbeda6b6037b8b1ff2e5be13df169741fae48ef746c398d279d53",
+  "instructions_sha256": "662fa090cf8f9ac1d3be627f2a35032e8d06c6f5164c1a289139f0178690d95d",
+  "assessment_revision": "v2-C3-stored-text",
+  "original_ui_c3_baseline": {
+    "name": "Pair-explanation support",
+    "expected": 71,
+    "received": 71,
+    "missing": 0,
+    "unsure": 0,
+    "distribution": {
+      "1": 71
+    },
+    "positive_count": 0,
+    "positive_definition": "score 4 or 5",
+    "positive_over_all_applicable": 0.0,
+    "numeric_count": 71,
+    "numeric_mean": 1,
+    "low_score_count": 71,
+    "repair_score_count": 0,
+    "negative_count": null
+  },
+  "c3_supplement": {
+    "packet_id": "session-5e94ca8bc5f55bd924af",
+    "assessment_profile": "C3-stored-text-v1",
+    "rubric_sha256": "a55c9bb4bed3513d14af5f8cfd2e4a5ffe628bb45780f78840df10721f1eed59",
+    "instructions_sha256": "64afdfe80a68cdc414caf360146f1ef04b177b1d75d9dc843b571149423a5a0e",
+    "pairs": 71,
+    "article_inputs": 87,
+    "stored_summaries_exactly_match_frozen_source": true,
+    "unchanged_source_target_context": true,
+    "original_ui_scores_preserved": true,
+    "same_original_1_to_5_anchors": true,
+    "human_or_earlier_ratings_supplied": false,
+    "actual_additional_judgments": 71
+  },
+  "ui_explanation_visibility": {
+    "stored_nonempty": 71,
+    "displayed_with_current_main_parser": 0,
+    "app_or_database_fix_applied": false
+  },
+  "documentation_audit": {
+    "scope": "Derived C3 category summaries, representative cases and low/negative total recomputed from the semantic-view CSV during report review.",
+    "old_low_or_negative_total": 179,
+    "current_low_or_negative_total": 139,
+    "judgments_changed": false,
+    "primary_criterion_statistics_changed": false
+  }
+}

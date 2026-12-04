@@ -1,0 +1,69 @@
+{
+  "scope": "Iteration 5 AI evaluation; prior iteration text retained",
+  "assets": {
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/assets/corpus18-semantic-quality-summary.png": {
+      "source": "docs/ai-evaluation/iteration-5/assets/corpus18-semantic-quality-summary.png",
+      "sha256": "2dc2b9d69fda4917785b2c9d362defae4c1923ef3807a920e6ad3c3b921dc258"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-judgments-v2.csv": {
+      "source": "docs/ai-evaluation/iteration-5/results/corpus18-semantic-judgments-v2.csv",
+      "sha256": "915d0e095948675866a80054cf77729aa162051f29464257dec3637b0973a3ba"
+    },
+    "evidence/iteration-5/tests/fixtures/ai_evaluation/iteration5-30events-20261204.zip": {
+      "source": "tests/fixtures/ai_evaluation/iteration5-30events-20261204.zip",
+      "sha256": "8fb8ba3d7cd5325a09d53a037c52c08669b3e9a2d653dc46bf97491de8b229cb"
+    },
+    "evidence/iteration-5/tests/fixtures/ai_evaluation/iteration5-30events-20261204.manifest.json": {
+      "source": "tests/fixtures/ai_evaluation/iteration5-30events-20261204.manifest.json",
+      "sha256": "6b97089364ba147db97c211342090b801acef0d759e88193c1d1f66a0b751998"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-quality-report-v2.json": {
+      "source": "docs/ai-evaluation/iteration-5/results/corpus18-semantic-quality-report-v2.json",
+      "sha256": "afa9e29bb268a32d9a32d29b6ffc9b87beea07a4fc09ea4b4c83e563299af60c"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-c3-semantic-validation-v2.json": {
+      "source": "docs/ai-evaluation/iteration-5/results/corpus18-c3-semantic-validation-v2.json",
+      "sha256": "bb1277ad8f67d13077bb2eb1c812c104ca809b8614456c0ff9885257dbc02491"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-source-manifest.json": {
+      "source": "docs/ai-evaluation/iteration-5/results/correlation-v2-source-manifest.json",
+      "sha256": "5ce3754c04057775dff8c4a9a58b065e2ebe1fe54c61e76b174bc658ef944927"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-pairs.csv": {
+      "source": "docs/ai-evaluation/iteration-5/results/correlation-v2-pairs.csv",
+      "sha256": "b06a4666726e5102929ffe718ce4b3059fcd91694dfc4161729452811791bf97"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-readback-audit.json": {
+      "source": "docs/ai-evaluation/iteration-5/results/correlation-v2-readback-audit.json",
+      "sha256": "f5fd791a8579d95242688b45dbc6c6797572e7e72c4654765f78d780ff0f6cd2"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/session-runbook-tone-v3.md": {
+      "source": "docs/ai-evaluation/iteration-5/session-runbook-tone-v3.md",
+      "sha256": "6e02f3ac0cd8727faf00eb9808dd1f168864909ef12cfecd44dc1644d886d8ef"
+    },
+    "evidence/iteration-5/specs/testing/ai-wording-tone-quality.spec.md": {
+      "source": "specs/testing/ai-wording-tone-quality.spec.md",
+      "sha256": "709828a0dcd99bb7c610b2dda9b57e3446b4c0a7c41b552c7513f20e7239cb94"
+    },
+    "evidence/iteration-5/specs/testing/ai-evaluation-session.spec.md": {
+      "source": "specs/testing/ai-evaluation-session.spec.md",
+      "sha256": "fdbb6ea28f0dbd17ca565f31642a7f6d17354e3fe2f3dbf2f2d027dff5e8f182"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/assets/corpus18-quality-summary.png": {
+      "source": "docs/ai-evaluation/iteration-5/assets/corpus18-quality-summary.png",
+      "sha256": "616514316f9d8f5440c743d016ba7e17a4309240b6bb3b1b1c57d56729adc00c"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-llm-judgments.csv": {
+      "source": "docs/ai-evaluation/iteration-5/results/corpus18-llm-judgments.csv",
+      "sha256": "c0ee8e5d20f0e60c554ed1c1740a04c00b1b3175bd4be9da8aa6cb999fb0911e"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-validation.json": {
+      "source": "docs/ai-evaluation/iteration-5/results/corpus18-validation.json",
+      "sha256": "488c7ff750f5d7df05fb921a541c873f7f55973a99ec164abfa0424847e5938d"
+    },
+    "evidence/iteration-5/docs/ai-evaluation/iteration-5/corpus18-input-manifest.json": {
+      "source": "docs/ai-evaluation/iteration-5/corpus18-input-manifest.json",
+      "sha256": "7691afe85b7f8da8a77d2074b3c38b11d4ab3344981d97080f1dd13c00798470"
+    }
+  }
+}

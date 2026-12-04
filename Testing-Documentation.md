@@ -585,6 +585,166 @@ grounding, comparison provenance, and recoverable software behavior. It does not
 claim that every generated editorial label or explanation is correct; the human
 evaluation in Section 5.2 remains the latest semantic-quality evidence.
 
+## 7. Iteration 5 human–LLM validation — 2026-12-04
 
+### Agreement results and use in the next evaluation stage
 
+**Human and LLM judgments agreed on 86.0–93.7% of the Yes/No decisions.**
+Four team members evaluated the same article material and seven-criterion
+rubric as the LLM. The 12-event calibration set covers Politics, Society and
+Economy, with 65 article texts. The
+[completed evaluation document](https://docs.google.com/document/d/1ueKbv564mShv-1NXdLbMwQ9C3SVdYbLH8_SWCMVxjbM/edit?tab=t.7i6u2t6ykgty)
+contains the reading material, individual responses, LLM judgments and v2
+validation summary. The comparison includes **538 usable human–LLM pairs**,
+excluding missing and Unsure responses.
 
+| Criterion | Comparable pairs | Exact agreement | Gwet AC1 |
+| --- | ---: | ---: | ---: |
+| C1 Context matching | 63 | 93.7% | 0.932 |
+| C4 Expression-tone classification | 114 | 86.0% | 0.827 |
+| V2 Relative article placement | 69 | 91.3% | 0.900 |
+
+This high observed agreement supports using the LLM as a practical aid to
+reviewing additional articles: its context-matching and classification judgments
+usually align with the participating reviewers. Yes answers dominate the sample,
+so raw agreement and AC1 are reported alongside the lower Cohen κ values in the
+[detailed validation report](Iteration-5-AI-Validation).
+The sample contains few human-No answers and does not establish rare-error
+recall.
+
+| Scored criterion | Comparable pairs | Spearman ρ | MAE (1–5 scale) | Within ±1 point |
+| --- | ---: | ---: | ---: | ---: |
+| C2 Meaningful expression contrast | 64 | 0.106 | 1.22 | 70.3% |
+| C3 Pair-explanation support | 64 | 0.028 | 1.09 | 71.9% |
+| V1 Article-summary faithfulness | 94 | 0.312 | 0.73 | 89.4% |
+| V3 Placement-description support | 70 | 0.276 | 1.01 | 72.9% |
+
+The ordinal ratings are often within one point, but their low rank correlations
+and generally higher LLM scores limit fine-grained comparisons. Accordingly,
+§8 uses the LLM to extend the quality review and identify examples for follow-up;
+its scores are descriptive LLM assessments, not interchangeable human grades.
+Classification agreement and ordinal correlation remain separate findings.
+
+The table uses the source document's **v2 corrected judgments**. Two revised
+LLM C1 verdicts increased observed agreement from 87.3% to 93.7%; the original
+run is retained. The [detailed report](Iteration-5-AI-Validation#source-revisions-and-metric-audit)
+records these changes and the source AC2 figures that did not reproduce.
+[Paired ratings](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-pairs.csv) and
+the [metric audit](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/correlation-v2-readback-audit.json)
+support the tables above.
+
+## 8. Iteration 5 additional-corpus LLM quality evaluation — 2026-12-04
+
+### Purpose, scope and criteria
+
+This stage evaluates the app's stored reader-facing analysis on **18 additional
+recent events**, separate from the 12-event human–LLM calibration study. Six
+latest unused public events were selected per category using frozen publication
+order, deterministic ties and seed-based card-target selection. Sparse events
+were retained; Q17 has three actual comparisons rather than four. No selected
+event or article overlaps the calibration inputs.
+
+The LLM received **72 primary articles and 22 required context articles: 94
+unique texts**. The capture preserved 104 article candidates; ten supplementary
+context candidates were not needed by the selected comparisons and were not
+supplied to the judge. Actual units: 71 expression pairs, 130 distinct labeled
+expressions, 72 own-article summaries and 54 relative placements/descriptions,
+for **273 case units and 523 criterion judgments**.
+
+The exact [seven-criterion rubric](Iteration-5-AI-Rubric)
+defines all 1–5 anchors, Yes/No/Unsure, source evidence and missing-output rules.
+C1/C4/V2 use Yes/No/Unsure; C2/C3/V1/V3 use anchored 1–5/Unsure. Criteria were
+not changed after observing scores. The [frozen-scope specification](Iteration-5-AI-Corpus-Specification)
+and [pre-run plan](Iteration-5-AI-Corpus-Plan) describe
+selection, units and denominators.
+
+### Execution and measured results
+
+Inputs were captured read-only on 2026-12-04 at 22:55:54–22:56:13 KST.
+They are the latest served stored analysis, not a newly generated pipeline run.
+The same rubric and instruction hashes as calibration were used. Three fresh-
+context evaluator instances with the same inherited model configuration handled
+36 event-bounded batches. No human answers or earlier scores were supplied.
+The execution environment did not expose the exact model version or decoding settings.
+
+**All 523 requested judgments were completed and validated** for case/criterion
+coverage, duplicates, hashes, score domains, actual session metadata, permitted
+article IDs and exact source quotes. Every rating has a reason and evidence.
+Raw responses were preserved and no aggregate score adjustment was made.
+
+![LLM classification rates and ordinal score distributions for the additional 18 events](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/assets/corpus18-semantic-quality-summary.png)
+
+| Criterion | Rated units | Mean (1–5) | Yes or 4–5 count | Yes or 4–5 rate |
+| --- | ---: | ---: | ---: | ---: |
+| C1 Context matching | 71 | — | 65 | 91.5% |
+| C2 Meaningful expression contrast | 71 | 3.06 | 34 | 47.9% |
+| C3 Stored pair-explanation faithfulness | 71 | 3.93 | 40 | 56.3% |
+| C4 Expression-tone classification | 130 | — | 105 | 80.8% |
+| V1 Article-summary faithfulness | 72 | 3.76 | 42 | 58.3% |
+| V2 Relative article placement | 54 | — | 47 | 87.0% |
+| V3 Placement-description support | 54 | 4.44 | 50 | 92.6% |
+
+For nominal criteria the rate is Yes/all applicable units; for scored criteria
+it is 4–5/all applicable units. C4 has one Unsure; it remains in the denominator
+and is not counted positive. There were zero missing model judgments. These are
+**LLM-rated quality results**, not human-reference accuracy or a human–judge
+correlation result. Distinct criteria are not pooled into one score.
+
+### C3 evaluation-input correction
+
+The initial C3 input extraction omitted all 71 nonempty stored explanations
+because it accepted only a category-prefixed format. Those 1-point results do
+not measure explanation quality. Re-evaluating the same pairs with their stored
+explanations and unchanged scoring anchors yielded **3.93/5**, with **40/71
+(56.3%)** rated 4–5. The other six criteria are unchanged; original inputs and
+judgments remain archived with the [source correction](Iteration-5-AI-Explanation-Specification).
+This was not a physical-device display test, and no 71-case UI failure or app fix
+is claimed.
+
+### Findings and follow-up
+
+Context matching was usually appropriate (91.5%), but fewer than half of the
+pairs showed a useful expression contrast (C2: 47.9%). These measure different
+properties: two passages can describe the same action while differing only in
+synonymous wording. For example, Q01-C01 compares “소송전” with “법적 대응”.
+Filtering such pairs is the clearest improvement target.
+
+C3's mean of 3.93 also needs its distribution: 35 explanations scored 5, five
+scored 4, and 31 scored 2–3. The average therefore does not imply consistently
+strong explanations. Article summaries (V1: 58.3% rated 4–5) have a similar need
+for improvement; some use generic labels instead of the article's main focus.
+The [failure examples](Iteration-5-AI-Quality#representative-failures-and-repair-cases)
+connect each finding to article evidence. These are repair priorities from the
+evaluation, not completed fixes.
+
+### Calibration separation and reproducible evidence
+
+The earlier 12 calibration events retain their original blind-run judgments;
+the two later C1 verdict edits used in §7 are not applied to these quality
+tables. As a secondary
+descriptive view, both cohorts total **30 events, 119 primary articles, 40
+required context articles (159 judge-input texts), 422 case units and 814 LLM
+judgments**. The capture archive additionally retains ten unused context
+candidates, for 169 captured article texts. The new 18-event table above remains
+the primary product-quality result; human–LLM agreement is reported separately.
+
+- [Detailed results, cohort tables and failure examples](Iteration-5-AI-Quality)
+- [Current semantic counts and distributions (JSON)](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-quality-report-v2.json)
+- [Current 523 ratings, reasons and evidence (CSV)](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-judgments-v2.csv)
+- [Archived initial ratings, including omitted C3 inputs (CSV)](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-llm-judgments.csv)
+- [Coverage/hash/evidence validation record](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-validation.json)
+- [Selected event IDs, input hashes and case hashes](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/corpus18-input-manifest.json)
+- [Shared human/LLM evaluation document](https://docs.google.com/document/d/1OYcZF_ax5q9dWThAf8QaOTUWWyiVUWIAB6Fwn8UNNQY/edit)
+
+The original source inputs, raw responses and offline aggregation script are
+retained in the frozen package below. Supplementary C3 ratings and validation
+are linked separately; they are not included in that original ZIP.
+The exact packet is `session-f7143723a6dd009f02ea`. Deterministic application CI
+was not changed to call production services or live models. No numerical gate
+was retroactively selected or declared passed by this run.
+
+Frozen reproducible inputs and outputs: [30-event package](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/tests/fixtures/ai_evaluation/iteration5-30events-20261204.zip), [SHA-256 and inventory](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/tests/fixtures/ai_evaluation/iteration5-30events-20261204.manifest.json). The package contains full source texts and raw LLM outputs, rather than hashes alone.
+
+The frozen ZIP was extracted into a new temporary directory and replayed offline: all 523 additional ratings validated, and additional/calibration/combined/category numeric tables reproduced exactly (814 combined ratings). No network or model call was made during replay. The affected preparation/session/tone test suite passed 33 offline tests; all three scripts passed `py_compile`, and `git diff --check` passed.
+
+C3 revision artifacts: [current semantic-view results](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-quality-report-v2.json), [semantic-view CSV](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-semantic-judgments-v2.csv), [C3 source/run validation](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/ai-evaluation/iteration-5/results/corpus18-c3-semantic-validation-v2.json), and [superseded input-extraction record](Iteration-5-AI-Quality-Archived-v1). Raw preserved judgments total 885, including the 71 supplementary C3 evaluations; current semantic indicators cover the same 814 original criterion slots.

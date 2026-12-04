@@ -1,0 +1,29 @@
+{
+  "archive": "iteration5-30events-20261204.zip",
+  "sha256": "8fb8ba3d7cd5325a09d53a037c52c08669b3e9a2d653dc46bf97491de8b229cb",
+  "bytes": 3626443,
+  "member_files": 177,
+  "events": 30,
+  "actual_llm_input_articles": 159,
+  "captured_article_candidates": 169,
+  "case_units": 422,
+  "llm_ratings": 814,
+  "human_ratings_included": false,
+  "live_model_calls_in_ci": false,
+  "packet_ids": [
+    "session-3ce5d93ed7c81de53fba",
+    "session-f7143723a6dd009f02ea"
+  ],
+  "rubric_sha256": "0c6e01dc2fbcbeda6b6037b8b1ff2e5be13df169741fae48ef746c398d279d53",
+  "instructions_sha256": "662fa090cf8f9ac1d3be627f2a35032e8d06c6f5164c1a289139f0178690d95d",
+  "validated_archive_members": true,
+  "offline_replay_verification": {
+    "verified_at": "2026-12-04T23:14:06.586679+09:00",
+    "temporary_archive_extraction": true,
+    "new_ratings_validated": 523,
+    "combined_ratings_reproduced": 814,
+    "criterion_tables_exactly_reproduced": true,
+    "network_calls": false,
+    "model_calls": false
+  }
+}

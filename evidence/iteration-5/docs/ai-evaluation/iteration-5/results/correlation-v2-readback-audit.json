@@ -1,0 +1,238 @@
+{
+  "source_document": "https://docs.google.com/document/d/1ueKbv564mShv-1NXdLbMwQ9C3SVdYbLH8_SWCMVxjbM/edit",
+  "source_tab": "t.7i6u2t6ykgty",
+  "source_revision_id": "AHj4eMRAHuFniF2IgAib3cHJu3CxNZksE-xpuXDhLtgPrYLYIC47aDkg4ccv-ueLaSLFPuF8Q0FV1-KrqEN2p6Fo7x4qT57E6fOop_WC85s",
+  "scope": "Current source-document v2 cells, including documented post-run corrections; not the untouched independent LLM run.",
+  "paired_judgments": 538,
+  "unique_paired_criterion_items": 289,
+  "llm_criterion_items": 291,
+  "requested_human_responses": 582,
+  "recorded_human_responses": 541,
+  "missing_human_responses": 41,
+  "excluded_unsure": 3,
+  "reviewers": {
+    "A": {
+      "events": [
+        "R01",
+        "R02",
+        "R05",
+        "R06",
+        "R09",
+        "R10"
+      ],
+      "recorded": 149
+    },
+    "B": {
+      "events": [
+        "R03",
+        "R04",
+        "R07",
+        "R08",
+        "R11",
+        "R12"
+      ],
+      "recorded": 120
+    },
+    "C": {
+      "events": [
+        "R03",
+        "R04",
+        "R07",
+        "R08",
+        "R11",
+        "R12"
+      ],
+      "recorded": 142
+    },
+    "D": {
+      "events": [
+        "R01",
+        "R02",
+        "R05",
+        "R06",
+        "R09",
+        "R10"
+      ],
+      "recorded": 130
+    }
+  },
+  "metrics": {
+    "C1": {
+      "n": 63,
+      "unique_case_ids": 35,
+      "exact": 0.9365079365079365,
+      "kappa": -0.024390243902439046,
+      "human_counts": {
+        "1": 62,
+        "0": 1
+      },
+      "llm_counts": {
+        "1": 60,
+        "0": 3
+      },
+      "gwet": 0.9323489932885907,
+      "pabak": 0.873015873015873,
+      "false_yes": 1
+    },
+    "C2": {
+      "n": 64,
+      "unique_case_ids": 36,
+      "exact": 0.21875,
+      "kappa": 0.013563501849568449,
+      "human_counts": {
+        "4": 30,
+        "3": 20,
+        "1": 3,
+        "2": 6,
+        "5": 5
+      },
+      "llm_counts": {
+        "4": 20,
+        "2": 4,
+        "5": 37,
+        "3": 2,
+        "1": 1
+      },
+      "gwet": 0.5587392550143266,
+      "spearman": 0.10598766919662847,
+      "linear_kappa": 0.05311077389984831,
+      "quadratic_kappa": 0.07784431137724546,
+      "mae": 1.21875,
+      "within_one": 0.703125,
+      "signed_offset": 0.9375
+    },
+    "C3": {
+      "n": 64,
+      "unique_case_ids": 36,
+      "exact": 0.28125,
+      "kappa": 0.05791999999999997,
+      "human_counts": {
+        "4": 37,
+        "2": 3,
+        "3": 12,
+        "5": 11,
+        "1": 1
+      },
+      "llm_counts": {
+        "5": 41,
+        "2": 9,
+        "3": 1,
+        "4": 13
+      },
+      "gwet": 0.6591968049700466,
+      "spearman": 0.028411560516080743,
+      "linear_kappa": 0.024814976055724913,
+      "quadratic_kappa": -0.02424830261881672,
+      "mae": 1.09375,
+      "within_one": 0.71875,
+      "signed_offset": 0.5
+    },
+    "C4": {
+      "n": 114,
+      "unique_case_ids": 65,
+      "exact": 0.8596491228070176,
+      "kappa": 0.2555102040816326,
+      "human_counts": {
+        "0": 11,
+        "1": 103
+      },
+      "llm_counts": {
+        "1": 101,
+        "0": 13
+      },
+      "gwet": 0.8270762229806599,
+      "pabak": 0.7192982456140351,
+      "false_yes": 7
+    },
+    "V1": {
+      "n": 94,
+      "unique_case_ids": 47,
+      "exact": 0.39361702127659576,
+      "kappa": 0.09584880188997635,
+      "human_counts": {
+        "5": 20,
+        "4": 43,
+        "3": 25,
+        "1": 2,
+        "2": 4
+      },
+      "llm_counts": {
+        "5": 28,
+        "4": 44,
+        "3": 18,
+        "1": 4
+      },
+      "gwet": 0.8279249271068251,
+      "spearman": 0.31155681614278136,
+      "linear_kappa": 0.23242603550295848,
+      "quadratic_kappa": 0.39447469783503775,
+      "mae": 0.7340425531914894,
+      "within_one": 0.8936170212765957,
+      "signed_offset": 0.18085106382978725
+    },
+    "V2": {
+      "n": 69,
+      "unique_case_ids": 35,
+      "exact": 0.9130434782608695,
+      "kappa": 0.36111111111111116,
+      "human_counts": {
+        "1": 66,
+        "0": 3
+      },
+      "llm_counts": {
+        "1": 62,
+        "0": 7
+      },
+      "gwet": 0.8995389468575588,
+      "pabak": 0.826086956521739,
+      "false_yes": 1
+    },
+    "V3": {
+      "n": 70,
+      "unique_case_ids": 35,
+      "exact": 0.2571428571428571,
+      "kappa": 0.0922693266832918,
+      "human_counts": {
+        "3": 20,
+        "4": 39,
+        "2": 6,
+        "5": 5
+      },
+      "llm_counts": {
+        "5": 48,
+        "4": 14,
+        "2": 4,
+        "3": 4
+      },
+      "gwet": 0.7323041838435226,
+      "spearman": 0.27606536730417397,
+      "linear_kappa": 0.14984604858022588,
+      "quadratic_kappa": 0.24708900730215122,
+      "mae": 1.0142857142857142,
+      "within_one": 0.7285714285714285,
+      "signed_offset": 0.9
+    }
+  },
+  "ordinal_ac2_source_reported": {
+    "C2": 0.818,
+    "C3": 0.845,
+    "V1": 0.923,
+    "V3": 0.874
+  },
+  "ac2_note": "Source AC2 values were not reproduced. Recomputed gwet field uses fixed 1..5 categories and quadratic agreement weights, following kgwet/irrCAC gwet.ac1.raw; retain discrepancy rather than claiming validation.",
+  "formulas": {
+    "spearman": "Pearson correlation of average tied ranks, per criterion",
+    "cohen_kappa": "(observed exact agreement - independent marginal expected agreement)/(1 - expected agreement)",
+    "linear_kappa": "1 - observed absolute disagreement / independent marginal expected absolute disagreement",
+    "quadratic_kappa": "1 - observed squared disagreement / independent marginal expected squared disagreement",
+    "gwet": "(pa-pe)/(1-pe); pe=sum(W)/(q*(q-1))*sum(pi*(1-pi)); pi=pooled human/LLM proportions; W=identity for nominal, 1-((i-j)/4)^2 for ordinal",
+    "mae": "mean(abs(human-llm))",
+    "within_one": "mean(abs(human-llm)<=1)",
+    "signed_offset": "mean(llm-human)"
+  },
+  "software_crosscheck": {
+    "spearman": "scipy.stats.spearmanr",
+    "kappa": "sklearn.metrics.cohen_kappa_score",
+    "gwet_reference": "https://github.com/kgwet/irrCAC/blob/master/R/agree.coeff3.raw.r#L219-L226"
+  }
+}

@@ -117,11 +117,11 @@
       "sha256": "eb9d6410deae789cdc5c5d10643b49d338db48fce83ad7e35c6ac5850fc8c0e1",
       "purpose": "Original main e0658e5 Verify CI test/coverage evidence, 2026-12-04"
     },
-    "evidence/iteration-5/docs/evidence/iteration-5-android-coverage-e0658e5.png": {
+    "evidence/iteration-5/docs/evidence/iteration-5-android-coverage-e0658e5.jpg": {
       "sha256": "c6de2a006b8d94040c615e2b548f2924a05904fdcefd15ee5fc01c5fdcc61c51",
       "purpose": "Original main e0658e5 Verify CI test/coverage evidence, 2026-12-04"
     },
-    "evidence/iteration-5/docs/evidence/iteration-5-backend-coverage-e0658e5.png": {
+    "evidence/iteration-5/docs/evidence/iteration-5-backend-coverage-e0658e5.jpg": {
       "sha256": "837655b202004b10678e92c950017f761785554bdf403ca2e6c8ce8651e368d2",
       "purpose": "Original main e0658e5 Verify CI test/coverage evidence, 2026-12-04"
     }

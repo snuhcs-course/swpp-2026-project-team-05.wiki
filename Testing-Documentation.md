@@ -652,12 +652,12 @@ preserve counts, covered/total lines, artifact hashes and job provenance.
 Original [backend coverage artifact](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-ci-e0658e5/backend-coverage-e0658e5.zip) and [Android test artifact](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-ci-e0658e5/android-test-evidence-e0658e5.zip)
 are archived here so evidence outlives GitHub's artifact-retention period.
 
-![Original Android JaCoCo report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-android-coverage-e0658e5.png)
+![Original Android JaCoCo report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-android-coverage-e0658e5.jpg)
 
 The JaCoCo screenshot's `Cov.` columns are instruction and branch coverage;
 the table above independently uses its **LINE** counters.
 
-![Original backend coverage.py report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-backend-coverage-e0658e5.png)
+![Original backend coverage.py report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-backend-coverage-e0658e5.jpg)
 
 Backend overall coverage is 81.5% for lines and 68.9% for branches (78.1%
 combined). The six release gates use the line groups above, not a substituted

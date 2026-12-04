@@ -3,8 +3,8 @@
 ## Table of contents
 
 * [1. Document Revision History](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#1-document-revision-history)
-* [2. System Design]()
-  * [2.1. System Architecture]()
+* [2. System Design](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#2-system-design)
+  * [2.1. System Architecture](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Design-Documentation#1-document-revision-history)
   * [2.2. Components and Technologies]()
   * [2.3. Main Request Flows]()
   * [2.4. Analysis Data]()

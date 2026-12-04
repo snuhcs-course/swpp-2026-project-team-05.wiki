@@ -2,7 +2,7 @@
 
 Assessment revision: **v2 — C3 stored-text source correction**. The superseded input-extraction results are preserved in [v1](Iteration-5-AI-Quality-Archived-v1).
 
-[Primary results](#primary-results-additional-18-events) · [Explanation-display finding](#c3-evaluation-input-correction) · [Failure cases](#representative-failures-and-repair-cases) · [Reproduction](#reproduction-and-documentation)
+[Primary results](#primary-results-additional-18-events) · [Evaluation-input correction](#c3-evaluation-input-correction) · [Failure cases](#representative-failures-and-repair-cases) · [Reproduction](#reproduction-and-documentation)
 
 ## Purpose and frozen scope
 
@@ -173,7 +173,11 @@ Frozen packet: `session-f7143723a6dd009f02ea`.
 Rubric SHA-256: `0c6e01dc2fbcbeda6b6037b8b1ff2e5be13df169741fae48ef746c398d279d53`.
 Instruction SHA-256: `662fa090cf8f9ac1d3be627f2a35032e8d06c6f5164c1a289139f0178690d95d`.
 
-The frozen package retains selected event IDs, complete article/analysis inputs, packet/case hashes, rubric, exact instructions, raw responses, CSV/JSON tables, captured source-tool versions and the aggregation script. From an extracted package, run `python3 reproducibility/aggregate_quality.py PATH_TO_PACKAGE` into a new results directory (move the existing results aside first); this invokes no model or network. Validation remains separate from deterministic application CI.
+The original package retains event IDs, full article/analysis inputs, the rubric,
+instructions, raw responses and aggregation scripts. Extract it into a new
+directory and follow its `PACKAGE-README.txt` to replay the original results
+without a model or network call. Supplementary C3 judgments are versioned
+separately in the source-revision evidence below.
 
 The [human–LLM validation report](Iteration-5-AI-Validation) explains how agreement supports the additional review and where ordinal scores need caution. Numerical acceptance thresholds remain proposals.
 

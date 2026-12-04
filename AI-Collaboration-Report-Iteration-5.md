@@ -9,7 +9,7 @@
 - **Lee Jinsol** used ChatGPT/Codex and Claude to sort UAT feedback and to draft two PRs that are still open (#144, #150).
 - **Doh Seoyoung** used Claude for PM work: the TA deck, the alpha notice, the alpha feedback tracker, meeting logs, and a list of testing gaps.
 
-**Deliberately not used.** People ran and scored the 11/30 alpha test: 4 testers, 20/20 scenarios, mean SUS 74.4. Tester quotes were copied word for word, never rewritten. Ground truth for the analysis was never produced by AI. Product decisions were made by the team.
+**Deliberately not used.** People ran and scored the 11/30 alpha test: 4 testers, 20/20 scenarios, mean SUS [76.3](https://docs.google.com/spreadsheets/d/1plC3651gxnpU3YBc_uMQ7_2s5A5JSP1W2W0dU7i33dU/edit?usp=drivesdk). Tester quotes were copied word for word, never rewritten. Ground truth for the analysis was never produced by AI. Product decisions were made by the team.
 
 ## Prompt History
 

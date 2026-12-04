@@ -1,0 +1,468 @@
+{
+  "source_urls": {
+    "he": "https://docs.google.com/spreadsheets/d/195ZjC5OU8LIe9aI-DctcUx-TUk3juf60lbZUYHbt3lI/edit?usp=drivesdk",
+    "uat1": "https://docs.google.com/spreadsheets/d/1ozi69PmxdsnzY4tIudyu-cfigTafWUKBzLUT12hTJMg/edit?usp=drivesdk",
+    "uat2": "https://docs.google.com/spreadsheets/d/1BbBRFc4wzC3m7xY0IXb9M3TBZcyk4XEN1fpqdhUJ_Ko/edit?usp=drivesdk"
+  },
+  "he": [
+    {
+      "tab": "'R1 - Evaluator 1'",
+      "ratings": [
+        {
+          "row": 3,
+          "heuristic": "Visibility of system status",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 4,
+          "heuristic": "Match between systems and the real world",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 5,
+          "heuristic": "User control and freedom",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 6,
+          "heuristic": "Consistency and standards",
+          "severity": "1 - Cosmetic problem only"
+        },
+        {
+          "row": 7,
+          "heuristic": "Error prevention",
+          "severity": "1 - Cosmetic problem only"
+        },
+        {
+          "row": 8,
+          "heuristic": "Recognition rather than recall",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 9,
+          "heuristic": "Flexibility and efficiency of use",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 10,
+          "heuristic": "Aesthetic and minimalist design",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 11,
+          "heuristic": "Help users recognize, diagnose, and recover from errors",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 12,
+          "heuristic": "Help and documentation",
+          "severity": "1 - Cosmetic problem only"
+        }
+      ]
+    },
+    {
+      "tab": "'R1 - Evaluator 2'",
+      "ratings": [
+        {
+          "row": 3,
+          "heuristic": "Visibility of system status",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 4,
+          "heuristic": "Match between systems and the real world",
+          "severity": "1 - Cosmetic problem only"
+        },
+        {
+          "row": 5,
+          "heuristic": "User control and freedom",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 6,
+          "heuristic": "Consistency and standards",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 7,
+          "heuristic": "Error prevention",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 8,
+          "heuristic": "Recognition rather than recall",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 9,
+          "heuristic": "Flexibility and efficiency of use",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 10,
+          "heuristic": "Aesthetic and minimalist design",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 11,
+          "heuristic": "Help users recognize, diagnose, and recover from errors",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 12,
+          "heuristic": "Help and documentation",
+          "severity": "2 - Minor problem"
+        }
+      ]
+    },
+    {
+      "tab": "'R2 - Evaluator 1'",
+      "ratings": [
+        {
+          "row": 3,
+          "heuristic": "Visibility of system status",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 4,
+          "heuristic": "Match between systems and the real world",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 5,
+          "heuristic": "User control and freedom",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 6,
+          "heuristic": "Consistency and standards",
+          "severity": "1 - Cosmetic problem only"
+        },
+        {
+          "row": 7,
+          "heuristic": "Error prevention",
+          "severity": "1 - Cosmetic problem only"
+        },
+        {
+          "row": 8,
+          "heuristic": "Recognition rather than recall",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 9,
+          "heuristic": "Flexibility and efficiency of use",
+          "severity": "1 - Cosmetic problem only"
+        },
+        {
+          "row": 10,
+          "heuristic": "Aesthetic and minimalist design",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 11,
+          "heuristic": "Help users recognize, diagnose, and recover from errors",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 12,
+          "heuristic": "Help and documentation",
+          "severity": "1 - Cosmetic problem only"
+        }
+      ]
+    },
+    {
+      "tab": "'R2 - Evaluator 2'",
+      "ratings": [
+        {
+          "row": 3,
+          "heuristic": "Visibility of system status",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 4,
+          "heuristic": "Match between systems and the real world",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 5,
+          "heuristic": "User control and freedom",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 6,
+          "heuristic": "Consistency and standards",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 7,
+          "heuristic": "Error prevention",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 8,
+          "heuristic": "Recognition rather than recall",
+          "severity": "2 - Minor problem"
+        },
+        {
+          "row": 9,
+          "heuristic": "Flexibility and efficiency of use",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 10,
+          "heuristic": "Aesthetic and minimalist design",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 11,
+          "heuristic": "Help users recognize, diagnose, and recover from errors",
+          "severity": "0 - No problem"
+        },
+        {
+          "row": 12,
+          "heuristic": "Help and documentation",
+          "severity": "1 - Cosmetic problem only"
+        }
+      ]
+    }
+  ],
+  "he_counts": {
+    "0": 29,
+    "1": 9,
+    "2": 2
+  },
+  "uat": {
+    "cycle1": {
+      "counts": {
+        "planned": 144,
+        "executed": 128,
+        "accepted": 109,
+        "rejected": 19,
+        "not_tested": 16,
+        "positive_planned": 93,
+        "positive_executed": 92,
+        "positive_accepted": 92,
+        "negative_executed": 36,
+        "negative_accepted": 17,
+        "satisfaction_n": 120,
+        "satisfaction_sum": 556
+      },
+      "stories": {
+        "Expression analysis and cross-publisher comparison": {
+          "planned": 30,
+          "executed": 28,
+          "accepted": 28
+        },
+        "Source traceability": {
+          "planned": 30,
+          "executed": 26,
+          "accepted": 20
+        },
+        "Home feed browsing": {
+          "planned": 30,
+          "executed": 25,
+          "accepted": 18
+        },
+        "Article search and category filtering": {
+          "planned": 30,
+          "executed": 27,
+          "accepted": 25
+        },
+        "Save and revisit articles": {
+          "planned": 24,
+          "executed": 22,
+          "accepted": 18
+        }
+      },
+      "perTab": {
+        "Tester 1": {
+          "Accepted": 37,
+          "Rejected": 11
+        },
+        "Tester 2": {
+          "Accepted": 39,
+          "Rejected": 8,
+          "Not Tested": 1
+        },
+        "Tester (TA)": {
+          "Accepted": 33,
+          "Not Tested": 15
+        }
+      }
+    },
+    "cycle2": {
+      "counts": {
+        "planned": 114,
+        "executed": 113,
+        "accepted": 113,
+        "rejected": 0,
+        "not_tested": 1,
+        "positive_planned": 93,
+        "positive_executed": 93,
+        "positive_accepted": 93,
+        "negative_executed": 20,
+        "negative_accepted": 20,
+        "satisfaction_n": 77,
+        "satisfaction_sum": 378
+      },
+      "stories": {
+        "Expression analysis and cross-publisher comparison": {
+          "planned": 21,
+          "executed": 21,
+          "accepted": 21
+        },
+        "Source traceability": {
+          "planned": 21,
+          "executed": 21,
+          "accepted": 21
+        },
+        "Home feed browsing": {
+          "planned": 24,
+          "executed": 23,
+          "accepted": 23
+        },
+        "Article search and category filtering": {
+          "planned": 27,
+          "executed": 27,
+          "accepted": 27
+        },
+        "Save and revisit articles": {
+          "planned": 21,
+          "executed": 21,
+          "accepted": 21
+        }
+      },
+      "perTab": {
+        "Tester1": {
+          "Accepted": 37,
+          "Not Tested": 1
+        },
+        "Tester2": {
+          "Accepted": 38
+        },
+        "Tester3": {
+          "Accepted": 38
+        }
+      }
+    }
+  },
+  "recorded_date": "2026-12-05",
+  "sources_unchanged": true,
+  "alpha_sus": {
+    "source_url": "https://docs.google.com/spreadsheets/d/1plC3651gxnpU3YBc_uMQ7_2s5A5JSP1W2W0dU7i33dU/edit?usp=drivesdk",
+    "scores": [
+      65.0,
+      77.5,
+      82.5,
+      80.0
+    ],
+    "mean": 76.25,
+    "displayed_mean": 76.3,
+    "scenario_completions": 20,
+    "scenario_attempts": 20,
+    "verification": "All 10 SUS item responses in I22:I31 independently reproduce each tester tab I32."
+  },
+  "ai_checks": {
+    "human_llm_pairs": 538,
+    "distinct_matched_items": 289,
+    "nominal_agreement_counts": {
+      "C1": [
+        59,
+        63
+      ],
+      "C4": [
+        98,
+        114
+      ],
+      "V2": [
+        63,
+        69
+      ]
+    },
+    "ordinal_metrics": "All per-criterion Spearman, linear weighted kappa and MAE independently reproduced from the published paired CSV with the existing evaluation tool.",
+    "additional_ratings": 523,
+    "current_low_or_negative_ratings": 139,
+    "category_and_primary_tables_match_current_csv": true,
+    "all30_secondary_tables_match_original_calibration_and_current_additional_ratings": true,
+    "actual_packet_article_texts": [
+      65,
+      94
+    ],
+    "actual_packet_case_units": [
+      149,
+      273
+    ],
+    "known_source_ac2_discrepancy": "Already documented on Iteration-5-AI-Validation; not used to claim validation."
+  },
+  "ci_source_checks": {
+    "39573353749": {
+      "backend_tests": 314,
+      "gate_regression_tests": 4,
+      "backend_layer_percentages": [
+        79.0,
+        82.5,
+        91.5
+      ],
+      "endpoint_gate": "FAIL"
+    },
+    "42159845335": {
+      "backend_tests": 381,
+      "web_tests": 27,
+      "backend_layer_percentages": [
+        88.7,
+        82.5,
+        91.5
+      ],
+      "android_layer_percentages": [
+        83.0,
+        97.0,
+        83.3
+      ],
+      "required_jobs": "success"
+    },
+    "44697780855": {
+      "backend_tests": 421,
+      "web_tests": 37,
+      "backend_layer_percentages": [
+        88.7,
+        82.5,
+        91.5
+      ],
+      "android_layer_percentages": [
+        83.8,
+        97.0,
+        85.0
+      ],
+      "required_jobs": "success"
+    },
+    "verification_method": "Original GitHub Actions job logs and job conclusions; no new app execution."
+  },
+  "other_checks": {
+    "iteration4_smoke": {
+      "source": "docs/evidence/iteration-4-release-api-smoke.json",
+      "cases": 6,
+      "per_category": 2,
+      "median_ms_recorded": 282,
+      "maximum_ms": 309,
+      "rounding": "Individual request times and the median are rounded to milliseconds by scripts/smoke_release_api.py."
+    },
+    "telemetry_event_names": 19,
+    "offline_evaluation_tool_tests": 33,
+    "alpha_followup": {
+      "spec_jvm_tests": 264,
+      "spec_device_cases": 18,
+      "pr_141_includes_alpha_ui_files": true
+    }
+  },
+  "verification_limits": [
+    "Historic Android JVM totals and local physical-device totals remain attributed to their dated release/specification records; expired CI artifacts do not expose the raw historical JUnit/device reports.",
+    "The original Iteration 3 phrase-review worksheet is not linked in the available record; its 22-pair pilot counts are retained from the dated team report. No human ratings or historic execution results were rewritten."
+  ],
+  "corrections": [
+    "HE completed evaluator tabs: 3 -> 4.",
+    "HE minor severity instances: 1 -> 2.",
+    "HE cosmetic severity instances: 8 -> 9.",
+    "UAT cycle 2 comparison now identifies the revised 38-step versus 48-step procedures.",
+    "Iteration 5 AI collaboration report: alpha SUS cross-reference aligned from 74.4 to original-sheet 76.3."
+  ]
+}

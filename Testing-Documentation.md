@@ -1,6 +1,6 @@
 # FrameLESS Testing Documentation - Iteration 2 Onwards
 
-**Updated:** 4 December 2026 (KST)
+**Updated:** 5 December 2026 (KST)
 
 **Iteration 4 release baseline (CI and UAT cycle 1):** [ffc093c](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/ffc093c1301bf1ac3070e5925e74d8852fcdef9b) ([Verify run 44697780855](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/44697780855))
 
@@ -16,6 +16,7 @@
 | 1.5 | 2026-11-06 | Added Iteration 3 testing and evaluation evidence: automated/integration testing, human evaluation of AI comparison results, in-class heuristic evaluation, and physical-device regression testing. |
 | 1.6 | 2026-11-20 | Added Iteration 4 release evidence: final CI and coverage, UAT cycle 1, dataset-aware production smoke, physical-device walkthrough, and remaining manual-test gaps. |
 | 1.7 | 2026-12-04 | Added Iteration 5 human–LLM comparison, additional article-quality results, and the C3 evaluation-input correction. |
+| 1.8 | 2026-12-05 | Rechecked source figures; corrected the HE evaluator and severity counts, linked the original alpha sheet, and aligned its SUS results ([source audit](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/numeric-source-audit-20261205.json)). |
 
 FrameLESS helps readers compare how articles about the same event are expressed. This document records cumulative testing evidence from Iteration 2 onward.
 
@@ -421,7 +422,7 @@ Four of the five corrections raised the strength from 1 to 2. In these cases the
 
 #### Method
 
-We conducted an in-class heuristic evaluation of the Android application using the provided usability-heuristics sheet. Three completed evaluator sheets assessed the current APK against the ten standard usability heuristics. Evaluators inspected the main flow: browse the feed, open an article, toggle expression analysis, inspect a highlighted expression and its comparison sheet, open the original source, and use saved articles/source management.
+We conducted an in-class heuristic evaluation of the Android application using the provided usability-heuristics sheet. The four completed evaluator tabs in the [original HE workbook](https://docs.google.com/spreadsheets/d/195ZjC5OU8LIe9aI-DctcUx-TUk3juf60lbZUYHbt3lI/edit?usp=drivesdk) assess the APK against the ten standard usability heuristics. Evaluators inspected the main flow: browse the feed, open an article, toggle expression analysis, inspect a highlighted expression and its comparison sheet, open the original source, and use saved articles/source management.
 
 The severity scale was:
 
@@ -433,11 +434,12 @@ The severity scale was:
 
 #### Results Summary
 
-No evaluator reported a major or catastrophic issue. We recorded **one minor issue** and **eight cosmetic issue instances** across the completed sheets. Evaluators generally found the app's system status, familiar icon usage, navigation controls, error-recovery messages, and overall visual simplicity understandable.
+No evaluator reported a major or catastrophic issue. Across 40 heuristic ratings, the source records **two minor issue instances** and **nine cosmetic issue instances**; the remaining 29 ratings indicate no problem. Evaluators generally found the app's system status, familiar icon usage, navigation controls, error-recovery messages, and overall visual simplicity understandable.
 
 | Priority | Heuristic | Finding | Severity | Planned follow-up |
 | --- | --- | --- | --- | --- |
 | P1 | Recognition rather than recall | A highlighted expression can open a long explanation, making it difficult to scan the key difference quickly. | Minor (2) | Shorten the first visible explanation and use progressive disclosure for supporting detail. |
+| P1 | Help and documentation | The A–G rubric requires verbal explanation; the app does not give readers enough guidance to interpret its criteria independently. | Minor (2) | Provide concise criterion definitions and examples within the app. |
 | P1 | Error prevention | If a user turns expression analysis off in one article, it can remain off when the user opens another article. This can hide the app's core comparison feature. | Cosmetic (1) | Review the default/toggle persistence behavior so expression analysis remains discoverable in each Reader session. |
 | P2 | Consistency and standards | Switching between expression-analysis and original-reading states can shift the article text position. The keyboard also does not always dismiss when tapping outside the input field. | Cosmetic (1) | Preserve reading position/layout across state changes and make outside-tap keyboard dismissal consistent. |
 | P2 | Help and documentation | The UI is generally understandable, but evaluators noted that no explicit feature guide exists. | Cosmetic (1) | Add concise in-context guidance where a user first encounters expression analysis and comparison. |
@@ -757,9 +759,11 @@ completed tester tabs record Galaxy S22/S25 devices.
 | Not tested | **1**: unavailable-article detail, step 3.8 in Tester1 |
 | Satisfaction | **4.91/5 across 77 recorded item ratings** |
 
-Cycle 1 accepted 109/128 executed steps (85.2%). Cycle 2 records fewer
-unexecuted cases and higher acceptance, but the builds and prepared data differ;
-this is a descriptive comparison, not a controlled improvement experiment.
+Cycle 1 accepted 109/128 executed steps (85.2%). Cycle 2 uses a revised
+38-step procedure per tester, compared with 48 steps in cycle 1, under the same
+five user stories. The builds, prepared data and case mix differ, so the higher
+acceptance rate is a descriptive comparison rather than a controlled improvement
+measurement.
 Accepted steps still carry minor usability feedback about comparison separation,
 action labels, navigation context and search filters. These comments are not
 silently converted into failures or claimed resolved.

@@ -1,6 +1,19 @@
 # FrameLESS Testing Documentation - Iteration 2 Onwards
 
-**Updated:** 5 December 2026 (KST)
+**Updated:** 12 December 2026 (KST)
+
+## Final Testing Summary
+
+| Area | What was checked | Result and evidence |
+| --- | --- | --- |
+| Automated verification | Django and PostgreSQL, Web tests and production build, Android JVM tests, lint and debug build | All three jobs and all six configured coverage gates passed on December 11 at main commit `ae2f46a`. [Verify run](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48755638114) |
+| AI evaluation | Context matching, wording tone and article placement | LLM Yes rates were **91.5%, 80.8%, and 87.0%** across 18 events. Exact human–LLM agreement was **93.7%, 86.0%, and 91.3%** on a separate 12-event set. [Reading the scores](#reading-the-ai-evaluation) |
+| Acceptance and usability | UAT, in-class alpha and external beta feedback | UAT cycle 2 accepted **113/113 executed steps**, with one planned step untested. Alpha participants completed **20/20 tasks** and averaged **76.3/100 SUS** (four participants). [UAT and alpha](#9-iteration-5-uat-alpha-testing-and-telemetry) · [Beta changes](#10-post-iteration-beta-feedback-and-release-verification) |
+| Device and release verification | Firebase debug uploads and Android release packaging | The December 5 Galaxy S22 debug check observed seven event types and five accepted Analytics uploads. A December 11 signed-release run produced APK v26 from `6e2be46`. [Device evidence](#follow-up-device-verification--2026-12-05) · [Release scope](#release-verification-and-open-checks) |
+
+### Reading the AI evaluation
+
+**LLM Yes** is the share of cases the model judge found appropriate. For context matching, it judged 65 of 71 cases appropriate. **Human–LLM agreement** is the share of comparable paired answers that matched. On the separate comparison set, the model and reviewers agreed on 59 of 63 context-matching judgments. Exact agreement supports LLM-assisted review of the yes/no criteria. Meaningful wording contrast remained a priority, with 34 of 71 cases scoring 4 or 5. [Paired judgments](#7-iteration-5-humanllm-validation--2026-12-04) · [Additional-corpus results](#8-iteration-5-additional-corpus-llm-quality-evaluation--2026-12-04)
 
 **Iteration 4 release baseline (CI and UAT cycle 1):** [ffc093c](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/ffc093c1301bf1ac3070e5925e74d8852fcdef9b) ([Verify run 44697780855](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/44697780855))
 
@@ -17,6 +30,7 @@
 | 1.6 | 2026-11-20 | Added Iteration 4 release evidence: final CI and coverage, UAT cycle 1, dataset-aware production smoke, physical-device walkthrough, and remaining manual-test gaps. |
 | 1.7 | 2026-12-04 | Added Iteration 5 human–LLM comparison, additional article-quality results, and the C3 evaluation-input correction. |
 | 1.8 | 2026-12-05 | Rechecked source figures; corrected the HE evaluator and severity counts, linked the original alpha sheet, and aligned its SUS results ([source audit](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/numeric-source-audit-20261205.json)). |
+| 1.9 | 2026-12-12 | Added the final testing summary, December 11 CI and signed-build evidence, and beta feedback traced to merged changes. |
 
 FrameLESS helps readers compare how articles about the same event are expressed. This document records cumulative testing evidence from Iteration 2 onward.
 
@@ -106,7 +120,9 @@ Coverage is measured against production lines in the named groups. Compose scree
 
 ### 2.4 Results
 
-#### Latest GitHub Actions run
+<a name="latest-github-actions-run"></a>
+
+#### Iteration 2 GitHub Actions run — 2026-10-21
 
 [Verify run #145](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/39573353749) checked commit `07586b0` on 21 October 2026.
 
@@ -821,7 +837,7 @@ No account details, search text, article IDs or article contents are recorded.
 Home/News/MY still share a legacy route code, and the portal category control
 does not emit `category_select`. The [beta plan](Beta-Testing-Plan#6-telemetry-performance-and-privacy)
 requires receipt checks on the distributed build; beta usage and interview
-results will follow the December 7–11 collection period.
+results are tracked separately from this December 5 evidence. Android removed the external-original action after this snapshot. [Reader update](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/192)
 
 ### Follow-up device verification — 2026-12-05
 
@@ -844,3 +860,27 @@ Console DebugView, other event types, crash/ANR reports, Performance traces and
 the signed store build remain separate checks. These are manual test events;
 debug logging was turned off afterward. This December 5 follow-up is separate
 from the December 4 submission snapshot.
+
+## 10. Post-iteration beta feedback and release verification
+
+### Beta feedback and follow-through
+
+For the December 7–11 beta window, this review covers feedback posted in the tester channel and corresponding changes merged into main. [Beta plan](Beta-Testing-Plan) · [December 9 feedback](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796748399471839) · [December 11 feedback](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796974246932479)
+
+| Feedback | Change in main | Verification evidence |
+| --- | --- | --- |
+| First-time tutorial controls were unclear and lacked a way to go back. | The first step says Next, later steps offer Back, and Reader guidance uses simpler copy. | [#189](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/189) updated the Android tutorial regression. December 11 main CI passed. |
+| The comparison sheet's handle was confusing, and readers lacked a scroll-position cue. | Removed the comparison handle and added a Reader scrollbar. | Merged in [#189](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/189). Main CI passed. A targeted physical-device rerun remains unconfirmed in this record. |
+| Guests hit the sign-in prompt only after trying to subscribe. | The home invitation now opens the sign-in prompt directly and makes the action explicit. | [#191](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191) records the behavior on a physical Android device with a debug build. |
+| Returning to the top of a long tab took too much scrolling. | Tapping the active tab again scrolls its list to the top. | [#191](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191) records a device check for Home, News, Publishers and MY. |
+| The weather and market tiles were misaligned with the rest of Home. | The tiles now align with the page margins and snap to position. | [#191](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191) records a device check for both alignment and snapping. |
+
+The December 11 feedback also raised discoverability of analysis controls and text-size flexibility. The reported scroll issue needs a reproducible screen or article and gesture sequence. [Tester report](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796974246932479)
+
+### Release verification and open checks
+
+| Verification | Revision and evidence | Scope |
+| --- | --- | --- |
+| Latest main CI reviewed for this update | `ae2f46a`, December 11. [Verify run 48755638114](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48755638114) | All three jobs passed. The Android job assembled a debug APK and checked coverage. |
+| Signed release packaging | `6e2be46`, December 11. [Signed release run 48728218514](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48728218514) | Produced signed APK v26 after the signing guard fix. The [release PR](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/192) records the initial failure and successful retry. |
+| Submission APK smoke and production telemetry | Pending evidence tied to the exact submitted APK. | Record the APK version and commit, an install and core-flow device smoke, and any telemetry receipt for that build. The December 5 debug check remains separate evidence. |

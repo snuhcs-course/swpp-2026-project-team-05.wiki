@@ -4,16 +4,61 @@
 
 ## Final Testing Summary
 
-| Area | What was checked | Result and evidence |
+[Automated verification](#automated-verification) · [AI evaluation](#ai-evaluation) · [User testing](#user-testing) · [Release verification](#release-verification)
+
+### Automated verification
+
+All three Verify jobs and all six coverage gates passed on December 11 at main commit `ae2f46a`. [CI run and artifacts](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48755638114)
+
+| Check | Result |
+| --- | --- |
+| Django / SQLite | **570 passed, 15 skipped** out of 585 collected. Configuration and coverage-gate checks passed. |
+| PostgreSQL | **79 passed** in the database-specific run covering concurrency, search and demo activity. The results overlap with the Django suite. |
+| Web | **51 passed**. Lint and production build passed. |
+| Android JVM | **304 passed** across 50 suites. Lint reported zero errors. The debug APK assembled. |
+
+| Line-coverage gate | Measured | Required | Line-coverage gate | Measured | Required |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Django endpoints and v2 adapter | **89.3%** | 85% | Android data | **81.1%** | 80% |
+| v2 analysis package | **82.5%** | 65% | Android presentation state | **97.0%** | 85% |
+| Reader analysis and response contract | **91.5%** | 65% | Android ViewModels | **89.4%** | 60% |
+
+Coverage measures which production lines the tests ran. Compose views and themes are tracked separately at **37.4%** and have no coverage gate. The [December 4 baseline](#automated-release-checks--2026-12-04) retains its own counts and reports.
+
+### AI evaluation
+
+| Criterion | What the judge checks in a real case | LLM Yes · 18 events | Human–LLM agreement · 12 events |
+| --- | --- | ---: | ---: |
+| Context matching | Do “소송전을 예고했다” and “법적 대응 예고” describe the same legal action? | **91.5%** (65/71) | **93.7%** (59/63) |
+| Wording tone | Does the concern label fit “형평성 논란도 예상된다”? | **80.8%** (105/130) | **86.0%** (98/114) |
+| Article placement | Does a report centered on the industry's welcome for the deal fit the supportive group? The source says “우리 콘텐츠업계가 환영의 뜻을 밝히고.” | **87.0%** (47/54) | **91.3%** (63/69) |
+
+**LLM Yes** is the share of applicable cases judged appropriate. **Human–LLM agreement** is the share of comparable answer pairs that match on the separate human-reviewed set. The same rubric was used for both. Correctly matched passages can still be near-synonyms. Only **34/71** wording-contrast cases scored 4 or 5, making useful contrast a priority for further review. [Rubric](Iteration-5-AI-Rubric) · [Human–LLM study](#7-iteration-5-humanllm-validation--2026-12-04) · [Corpus results and limitations](#8-iteration-5-additional-corpus-llm-quality-evaluation--2026-12-04)
+
+### User testing
+
+| Method and scope | What it found | Follow-through |
 | --- | --- | --- |
-| Automated verification | Django and PostgreSQL, Web tests and production build, Android JVM tests, lint and debug build | All three jobs and all six configured coverage gates passed on December 11 at main commit `ae2f46a`. [Verify run](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48755638114) |
-| AI evaluation | Context matching, wording tone and article placement | LLM Yes rates were **91.5%, 80.8%, and 87.0%** across 18 events. Exact human–LLM agreement was **93.7%, 86.0%, and 91.3%** on a separate 12-event set. [Reading the scores](#reading-the-ai-evaluation) |
-| Acceptance and usability | UAT, in-class alpha and external beta feedback | UAT cycle 2 accepted **113/113 executed steps**, with one planned step untested. Alpha participants completed **20/20 tasks** and averaged **76.3/100 SUS** (four participants). [UAT and alpha](#9-iteration-5-uat-alpha-testing-and-telemetry) · [Beta changes](#10-post-iteration-beta-feedback-and-release-verification) |
-| Device and release verification | Firebase debug uploads and Android release packaging | The December 5 Galaxy S22 debug check observed seven event types and five accepted Analytics uploads. A December 11 signed-release run produced APK v26 from `6e2be46`. [Device evidence](#follow-up-device-verification--2026-12-05) · [Release scope](#release-verification-and-open-checks) |
+| **Heuristic evaluation** · four evaluators applied ten usability heuristics | 40 ratings included 2 minor and 9 cosmetic issue instances. Readers could lose their place when switching analysis off. | The Reader now preserves scroll position when the annotation dock hides. The regression passed on Galaxy S22. [HE findings](#53-heuristic-evaluation) · [Device regression](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/165) |
+| **UAT** · three testers executed scripted steps across five user stories | Cycle 1 accepted **109/128** executed steps. In the revised Cycle 2, **113/113** executed steps were accepted, with one planned step untested. Testers still asked for clearer separation of the current article and other coverage. | The comparison overview now separates the current article and groups other coverage. The cycles used different case mixes. [Cycle 1](#63-uat-cycle-1) · [Cycle 2](#91-uat-cycle-2) · [Comparison change](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/161) |
+| **Alpha** · four participants independently attempted five app scenarios each | **20/20** tasks completed, with a mean **76.3/100 SUS**. The recorded friction included unclear feedback when tapping an expression and missing comparison context. | Added clearer press feedback and restored comparison context. The alpha follow-up recorded **18 device cases passed**. [Alpha record and regressions](#92-in-class-alpha-and-follow-up) |
+| **Beta** · external readers tried the app and reported usability issues | Testers flagged tutorial navigation, the comparison sheet handle, and sign-in friction while subscribing. | Added Back to the tutorial, removed the handle, and gave guests a direct sign-in entry. [Five beta changes and verification scope](#beta-feedback-and-follow-through) |
 
-### Reading the AI evaluation
+#### How the comparison UI changed
 
-**LLM Yes** is the share of cases the model judge found appropriate. For context matching, it judged 65 of 71 cases appropriate. **Human–LLM agreement** is the share of comparable paired answers that matched. On the separate comparison set, the model and reviewers agreed on 59 of 63 context-matching judgments. Exact agreement supports LLM-assisted review of the yes/no criteria. Meaningful wording contrast remained a priority, with 34 of 71 cases scoring 4 or 5. [Paired judgments](#7-iteration-5-humanllm-validation--2026-12-04) · [Additional-corpus results](#8-iteration-5-additional-corpus-llm-quality-evaluation--2026-12-04)
+The earlier sheet led with one article pair and placed context farther down. Readers asked for a clearer distinction between the current article and other reporting. The revised sheet pins the current article, groups comparison rows, and lets readers open each outlet's evidence. The examples below show the layouts on two different articles. [Grouped overview](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/161) · [Current-article evidence](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/164)
+
+| Iteration 4 · paired view | Post-iteration · grouped overview |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/images/iteration-4/03-reader-paired-comparison.png" width="250" alt="Earlier comparison sheet with two quotes in one pair card" /> | <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/images/final/07-comparison-sheet.jpg" width="250" alt="Revised comparison sheet with a distinct current article and grouped outlet rows" /> |
+
+### Release verification
+
+| Check | Evidence |
+| --- | --- |
+| **Main CI** | December 11 Verify passed at `ae2f46a`. [Automated results](#automated-verification) |
+| **Signed APK build** | December 11 signed-release run passed at `b9c77c5` and produced `app-release.apk`. [Signed build and artifact](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48735772492) |
+| **Submitted APK on device** | Install, core-flow smoke and production telemetry receipt await evidence tied to the exact submitted APK. The December 5 Galaxy S22 debug run observed seven event types and five accepted uploads. [Device evidence](#follow-up-device-verification--2026-12-05) |
 
 **Iteration 4 release baseline (CI and UAT cycle 1):** [ffc093c](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/ffc093c1301bf1ac3070e5925e74d8852fcdef9b) ([Verify run 44697780855](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/44697780855))
 
@@ -31,6 +76,7 @@
 | 1.7 | 2026-12-04 | Added Iteration 5 human–LLM comparison, additional article-quality results, and the C3 evaluation-input correction. |
 | 1.8 | 2026-12-05 | Rechecked source figures; corrected the HE evaluator and severity counts, linked the original alpha sheet, and aligned its SUS results ([source audit](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/numeric-source-audit-20261205.json)). |
 | 1.9 | 2026-12-12 | Added the final testing summary, December 11 CI and signed-build evidence, and beta feedback traced to merged changes. |
+| 2.0 | 2026-12-12 | Verified December 11 CI counts and coverage, added real AI evaluation cases and traced usability findings to comparison changes. |
 
 FrameLESS helps readers compare how articles about the same event are expressed. This document records cumulative testing evidence from Iteration 2 onward.
 
@@ -879,8 +925,4 @@ The December 11 feedback also raised discoverability of analysis controls and te
 
 ### Release verification and open checks
 
-| Verification | Revision and evidence | Scope |
-| --- | --- | --- |
-| Latest main CI reviewed for this update | `ae2f46a`, December 11. [Verify run 48755638114](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48755638114) | All three jobs passed. The Android job assembled a debug APK and checked coverage. |
-| Signed release packaging | `6e2be46`, December 11. [Signed release run 48728218514](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48728218514) | Produced signed APK v26 after the signing guard fix. The [release PR](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/192) records the initial failure and successful retry. |
-| Submission APK smoke and production telemetry | Pending evidence tied to the exact submitted APK. | Record the APK version and commit, an install and core-flow device smoke, and any telemetry receipt for that build. The December 5 debug check remains separate evidence. |
+[Release verification](#release-verification) records the latest inspected main CI and signed APK run. An earlier December 11 signed build failed in the Gradle signing guard. The fix kept the guard and configuration cache and passed the retry at `6e2be46`. [Initial failure](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48727273965) · [Passing retry](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48728218514) · [Signing fix](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/192)

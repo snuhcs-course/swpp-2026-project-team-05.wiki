@@ -21,48 +21,55 @@
 | 0.5 | November 6, 2026 | Updated the document for the Iteration 3 application: Web client, news feed, search, saved articles, and account registration. |
 | 0.6 | November 20, 2026 | Updated the document for the Iteration 4 application: reading without an account and offline Saved reading on Android; opening compared coverage in the Reader; article-link analysis; the Economy section and economic lens; the event issue view on the Web; and the Android Home lead cover, reading-guide rail, paired-expression card, and comparison points above the Reader title. |
 | 0.7 | December 4, 2026 | Updated the document for the Iteration 5 application: the Android Home portal (실시간 트렌드, 이슈·속보, weather and market cards, 주요 뉴스) and topic-level News tabs; article images with summary and caption formatting; article reactions; publisher subscription management; problem report; the `이 기사의 시각` view card for politics, society, and economy; direct marker/dock entry to the comparison detail in place of the top comparison points; an eligible-outlet overview and per-pair category and reason in the comparison detail; the current outlet in Reader perspective cards; telemetry privacy, sign-in rate limits, and comparison-data repair rules. Retired the article-link preview, previous-analysis list, Android lead cover and reading-guide rail, and Android link analysis. |
+| 0.8 | December 13, 2026 | Final release version, after the beta period. The comparison sheet (`다른 보도와 비교`) now starts from the current article and groups the other outlets by how their wording presents the same fact; selecting an outlet shows its passage with the neighbouring sentences in place of the paired-expression card. The `이 기사의 시각` card groups outlets as `이 기사와 같은 쪽`, `중립·사실 전달`, and `이 기사와 다른 쪽` with packed publisher logos. Added Google sign-in on Android and Web, account deletion with a privacy notice in MY, a shorter animated onboarding, and the MY switches `기본 분석 표시` and `하이라이트 진동`. Applied the alpha, beta, and design-review feedback: Home header without a duplicate MY button, a weather detail dialog, briefing cards aligned to the page margin, a sign-in-first subscription invitation for guests, scroll-to-top on re-selecting a tab, and edge-swipe back on every screen with a back arrow. Brought the Web client to the Android design (news feed with briefing rail, Reader, MY, dark mode, onboarding, reactions, and Saved). Retired article-link analysis on the deployed servers and the event issue view below the Web Reader. Replaced the Iteration 5 screenshots with final-build screenshots. |
 
 # 2. Project Abstract
 
-FrameLESS is an Android and Web application for readers who want to inspect how multiple Korean news articles describe the same event. A reader browses a feed of stored politics, society, and economy articles, reads one in full, and inspects analysis that was prepared before reading. On Android, a Home portal shows trending topics, issue and breaking headlines, Seoul weather, market indices, and major news, and the News tab lists one entry per topic with its photo.
+FrameLESS is an Android and Web application for readers who want to inspect how multiple Korean news articles describe the same event. A reader browses stored politics, society, and economy articles, reads one in full, and inspects analysis that was prepared before reading. On Android, a Home portal shows search, trending topics, issue and breaking headlines, Seoul weather with a detail view, market indices, and major news, and the News tab lists one entry per topic with its photo. The Web client follows the same design, with the news feed beside a briefing rail.
 
-Rather than deciding which article is true, false, or politically neutral, FrameLESS displays comparison results with traceable stored evidence. The Reader highlights reviewed A–G expression differences between matched passages. On Android, a deliberate tap on a highlighted expression with comparison evidence opens the comparison detail; source-only evidence stays in the Reader explanation rather than opening an empty surface. The comparison detail first makes the eligible reports for that expression visible together, then lets the reader inspect one selected report's stored expression and source context.
+Rather than deciding which article is true, false, or politically neutral, FrameLESS displays comparison results with traceable stored evidence. The Reader highlights reviewed A–G expression differences between matched passages, and a fixed analysis dock follows the expression the reader is currently reading. A deliberate tap on a highlighted expression with comparison evidence, or the dock's `다른 보도 N곳` action, opens `다른 보도와 비교`. That sheet first shows the current article's expression and then the other outlets, grouped by how their wording presents the same fact; selecting an outlet shows its own passage with the neighbouring sentences and lets the reader open that article. Source-only evidence stays in the Reader's explanation rather than opening an empty surface.
 
-When an article has a reviewed view card, FrameLESS presents `이 기사의 시각`: a short account of what the current article foregrounds and grouped links to related coverage. Politics, society, and economy articles with reviewed view-card data use this shared presentation. Each Reader perspective card names the current outlet as `현재 읽는 기사 · <publisher>` when a stored publisher name is available. An economy article without a view card may instead show its reviewed economic lens. On the Web, event issue views remain available where reviewed data exists. No account is needed to read; an account keeps saved articles and followed publishers.
+When an article has a reviewed view card, FrameLESS presents `이 기사의 시각`: one sentence on what the current article puts in front, and the other outlets grouped as this article's side, neutral or fact reporting, and the other side, each with publisher logos that open those articles. Politics, society, and economy articles with reviewed view-card data use this shared presentation. An economy article without a view card may instead show its reviewed economic lens. On the Web, an article with neither may show a Frame box with what its headline and lead put in front.
+
+No account is needed to read. An account, created with email or Google, keeps saved articles, subscribed publishers, and reactions across Android and Web, and can be deleted from MY.
 
 # 3. Customer
 
 The general target audience is Korean online-news readers who want more context than a single article can provide. Our primary users are university students and other readers in their 20s and 30s who regularly encounter political, social, or economic news online and want a practical way to inspect how the same event is described elsewhere.
 
-A typical user has read an article about a contested statement, public decision, or social or economic event and wonders whether another outlet used different wording, emphasized a different detail, or took a different position on the same issue. Searching for related articles manually and comparing long passages is time-consuming. FrameLESS marks expressions in a stored article, connects them to source-linked evidence from related coverage, and lists where the outlets covering the event stand on its issues.
+A typical user has read an article about a contested statement, public decision, or social or economic event and wonders whether another outlet used different wording, emphasized a different detail, or took a different position on the same issue. Searching for related articles manually and comparing long passages is time-consuming. FrameLESS marks expressions in a stored article, connects them to source-linked evidence from related coverage, and shows which outlets put the same thing in front, report it as fact, or lean the other way.
 
-A first-time reader can read without registering. Returning users can sign in to reopen saved articles, follow the publishers they read often, and, on Android, keep reading saved articles offline.
+A first-time reader can browse, search, and read with analysis without registering. Returning users can sign in with email or Google to reopen saved articles, subscribe to the publishers they read often, leave reactions, and, on Android, keep reading saved articles offline. Users who stop using the service can delete their account and its personal records from MY.
+
+During the alpha and beta periods, testers from other course teams used the final builds on their own phones. Their feedback on readability, navigation, and the comparison flow is reflected in version 0.8; the measured results are reported in the Release Readiness Report and the Testing Documentation.
 
 # 4. Competitive Landscape
 
 **NAVER News** helps readers discover articles from many publishers and provides related-news results and original article links. However, readers must manually determine which passages correspond and how the wording differs.
 
-**Ground News** groups coverage of a story and provides outlet-level context, including political-bias labels and summaries. FrameLESS does not assign a political label to an outlet. Instead, it begins with a reader-selected article and focuses on source-linked comparison of specific passages and of the positions each article takes or quotes.
+**Ground News** groups coverage of a story and provides outlet-level context, including political-bias labels and summaries. FrameLESS does not assign a political label to an outlet. Instead, it begins with a reader-selected article and focuses on source-linked comparison of specific passages and of what each article puts in front.
 
-| Capability | NAVER News | Ground News | FrameLESS |
-| --- | :---: | :---: | :---: |
-| Find coverage from multiple publishers | O | O | O |
-| Show related coverage for an event | O | O | O |
-| Show outlet-level political-bias labels | X | O | X |
-| Connect a displayed difference to matched original passages | X | X | O |
-| Explain a sentence-level expression difference | X | X | O |
-| Withhold a mark when comparison evidence is insufficient | X | X | O |
-| List article-level positions on an event's issues, naming the speaker of a quoted position | X | X | O |
+**OXOpolitics** (service ended) presented curated political issues and community votes on them. FrameLESS does not ask readers to vote or present a majority opinion; it shows only the wording and source passages of the articles themselves.
+
+| Capability | NAVER News | Ground News | OXOpolitics (ended) | FrameLESS |
+| --- | :---: | :---: | :---: | :---: |
+| Find coverage from multiple publishers | O | O | X | O |
+| Show related coverage for an event | O | O | O | O |
+| Show outlet-level political-bias labels or votes | X | O | O | X |
+| Connect a displayed difference to matched original passages | X | X | X | O |
+| Explain a sentence-level expression difference | X | X | X | O |
+| Withhold a mark when comparison evidence is insufficient | X | X | X | O |
+| Group other outlets by what each article puts in front, from the article being read | X | X | X | O |
 
 FrameLESS does not claim that every event has clearly different coverage. It displays a difference only when the required evidence is available and otherwise makes the limitation visible to the user.
 
 # 5. Functional Requirements
 
-## Current Scope — Iteration 5
+## Current Scope — Final Release (version 0.8)
 
-FrameLESS is a read-focused Android and Web application. Any reader can browse, search, and read stored Politics, Society, and Economy articles and inspect reviewed Reader results without an account. Signing in adds saved articles and followed publishers, and Android keeps locally complete Saved articles readable offline. Android opens on a Home portal with search, `실시간 트렌드`, `이슈` and `속보` headlines, Seoul weather and market cards, and `주요 뉴스`. Articles show their own registered images and formatted summary and caption lines. Signed-in readers can leave one reaction per article and manage subscribed publishers, and any reader can send a problem report from MY. Android News presents topic-level discovery for `전체 뉴스`, `정치`, `사회`, and `경제`; publisher pages, Search, Saved, and the Reader remain article-level surfaces.
+FrameLESS is a read-focused Android and Web application. Any reader can browse, search, and read stored Politics, Society, and Economy articles and inspect reviewed Reader results without an account. Signing in with email or Google adds saved articles and followed publishers, Android keeps locally complete Saved articles readable offline, and a signed-in reader can delete the account from MY. Android opens on a Home portal with search, `실시간 트렌드`, `이슈` and `속보` headlines, Seoul weather and market cards, and `주요 뉴스`. Articles show their own registered images and formatted summary and caption lines. Signed-in readers can leave one reaction per article and manage subscribed publishers, and any reader can send a problem report from MY. Android News presents topic-level discovery for `전체 뉴스`, `정치`, `사회`, and `경제`; publisher pages, Search, Saved, and the Reader remain article-level surfaces.
 
-The core experience is the Reader. Reviewed A–G highlights identify source-linked expression differences without declaring an outlet correct, incorrect, true, false, or politically biased. On Android, the fixed analysis dock follows the active reading position; a deliberate tap on a comparison-backed highlight, or the dock's comparison action, opens the comparison detail directly. The sheet first shows all eligible compared outlets at a glance and then the selected outlet's source-linked evidence. A paired-expression panel is shown only when both stored expression sides exist. When a selected comparison carries a valid stored category-and-reason value, that value is shown for that selected pair; blank or malformed values are withheld rather than inferred.
+The core experience is the Reader. Reviewed A–G highlights identify source-linked expression differences without declaring an outlet correct, incorrect, true, false, or politically biased. On Android, the fixed analysis dock follows the active reading position; a deliberate tap on a comparison-backed highlight, or the dock's comparison action, opens the comparison detail directly. The sheet, `다른 보도와 비교`, first shows the current article's expression and then every eligible compared outlet, grouped by how its wording presents the same content; selecting an outlet expands its passage with the neighbouring sentences in place. When a selected comparison carries a valid stored category-and-reason value, that value is shown for that selected pair; blank or malformed values are withheld rather than inferred.
 
 `이 기사의 시각` is the shared view-card presentation for articles that have reviewed view-card data. It groups related coverage without assigning political-bias labels. The card identifies the currently read article's publisher as `현재 읽는 기사 · <publisher>` when the stored name is nonblank. An economy article with a view card uses the same presentation as politics and society; an economy article without one retains the reviewed economic lens. Scheduled collection, automatic analysis during reading, outlet political-label visualization, recommendations, and truth judgments are outside the current scope.
 
@@ -78,7 +85,7 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 
 - **AC-01.** Given that I complete valid email registration fields and the required one-time email verification code, when I complete registration, then the app creates the account and returns me to the screen I came from, or opens the news feed.
 - **AC-02.** Given that credentials, verification code, or provider verification fail, when the request ends, then the app remains in the originating flow and shows a concise error message without exposing internal server details.
-- **AC-03.** Given an enabled native sign-in provider on Android, when I complete its verified sign-in flow, then the app creates or restores the corresponding FrameLESS session. Disabled or unconfigured providers are not presented as available.
+- **AC-03.** Given Google sign-in on Android or Web (`Google로 계속하기`), when I complete its verified sign-in flow, then the app creates or restores the corresponding FrameLESS session. Disabled or unconfigured providers are not presented as available.
 - **AC-04.** Given a signed-out clean install or browser session, when I reopen after successful sign-in, then the existing session is restored. After I log out, my saved and followed state is no longer shown, and public articles stay readable.
 
 ### FR-02. Preview the article-link entry point
@@ -115,8 +122,8 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 
 **Acceptance criteria.**
 
-- **AC-01.** Given that I open a comparison-backed finding, when the comparison detail opens, then it shows a compact overview of the current article and every eligible distinct compared publisher returned for that finding. Selecting an outlet changes the selected comparison page; the client does not impose a three-publisher display limit.
-- **AC-02.** Given that I select an outlet page, when its detail renders, then I can see the related article title, the current and compared stored expressions when both sides are available, the relevant highlighted passage, and a link to the article page used for that comparison.
+- **AC-01.** Given that I open a comparison-backed finding, when `다른 보도와 비교` opens, then it shows the current article (`<publisher> · 현재 기사`) with its expression first, then every eligible distinct compared publisher returned for that finding, grouped under headings such as `다른 표현`, `비판·우려`, `옹호·기대`, and `중립` with the number of outlets. The client does not impose a three-publisher display limit.
+- **AC-02.** Given that I select an outlet row, when its detail expands in place, then I can see its passage with the neighbouring sentences and the compared expression highlighted, the related article title, and `이 기사 읽기`. Selecting the row again collapses it, and a horizontal swipe moves the selection to the next or previous outlet.
 - **AC-03.** Given that the selected comparison has a valid stored category-and-reason value, when its detail renders, then it shows that selected pair's natural-language category and reason. Given a blank, malformed, or unsupported value, then it shows no substitute category or generated reason.
 - **AC-04.** Given that I select the related article, when the action is completed, then the article opens in the Reader with the compared passage marked. Back returns to the source article at its previous scroll position, and the original link of the related article remains available.
 
@@ -186,6 +193,8 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 
 ### FR-13. Compare two stored expressions together
 
+*Retired in version 0.8. The paired-expression card and its pager were replaced by the selected outlet's passage with the neighbouring sentences in `다른 보도와 비교` (FR-05).*
+
 **User story.** As a reader inspecting a highlighted expression, I want the current and compared report expressions shown together, so that I can understand the wording difference without alternating between article pages.
 
 **Acceptance criteria.**
@@ -196,6 +205,8 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 - **AC-13.4.** Given a selected comparison page whose stored summary has the exact reviewed form `natural-language category: non-empty reason`, when the paired-expression card renders, then that page's category and reason appear below the pair. Paging changes them with the selected compared page; a missing or invalid stored summary adds no generated explanation.
 
 ### FR-14. Withhold incomplete paired evidence
+
+*Retired in version 0.8, with FR-13. An outlet row whose stored expression is missing shows its article title instead, and no phrase, reason, or publisher is invented (FR-05, NFR-22).*
 
 **User story.** As a reader, I want an incomplete comparison to be withheld, so that a visually complete card does not make me mistake missing evidence for a conclusion.
 
@@ -212,8 +223,8 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 **Acceptance criteria.**
 
 - **AC-15.1.** Given the comparison sheet is open, when I choose `이 기사 읽기`, then the sheet closes and the Reader opens the selected comparison article.
-- **AC-15.2.** Given the comparison sheet is open, when I choose `원문 보기`, then the app uses the selected article's existing original-URL action.
-- **AC-15.3.** Given the comparison sheet is open, when I tap its close action or drag it down, then it dismisses and returns to the same Reader state without altering stored article text or expression-marker state.
+- **AC-15.2.** Given that I opened a compared article with `이 기사 읽기`, when I choose `원 기사 바로가기` in its Reader, then the app uses that article's existing original-URL action.
+- **AC-15.3.** Given the comparison sheet is open, when I tap its close action or pull it down, then it dismisses and returns to the same Reader state without altering stored article text or expression-marker state.
 
 ### FR-16. Read without an account
 
@@ -222,7 +233,7 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 **Acceptance criteria.**
 
 - **AC-16.1.** Given a clean Android install or Web browser with no session, when I open the app, search, open an article, and select an analysed expression, then Latest, search, the complete stored article, and its analysis work without an account or a guest identity being created.
-- **AC-16.2.** Given that I am not signed in, when I select Saved, Following, publisher management, or the Reader save control, then the app explains that sign-in is required and keeps the current screen.
+- **AC-16.2.** Given that I am not signed in, when I select Saved, Following, the `로그인하고 구독하기` invitation, or the Reader save control, then the app explains that sign-in is required and keeps the current screen.
 - **AC-16.3.** Given that I sign in from that explanation, when sign-in completes, then I return to the same article or feed, and the article is not saved until I choose to save it.
 
 ### FR-17. Reopen Saved articles offline on Android
@@ -260,6 +271,8 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 - **AC-19.3.** Given an economy article with neither reviewed view-card data nor a reviewed economic lens, when the Reader opens, then it shows neither presentation and remains fully readable.
 ### FR-20. See where outlets stand on an event's issues (Web)
 
+*Partly retired in version 0.8. The issue view below the Web Reader (AC-20.2 and AC-20.3) was removed; the Frame box (AC-20.1, AC-20.4, and AC-20.5) remains.*
+
 **User story.** As a reader of an event covered by many outlets, I want to see the event's issues and where each outlet stands on them, so that I can find coverage that sees the event differently.
 
 **Acceptance criteria.**
@@ -267,8 +280,8 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 - **AC-20.1.** Given an article of an event with a reviewed issue table, when the Reader opens on the Web, then a Frame box under the publisher line shows the event in one line and, as *This article*, what the article puts in front in its headline and lead: its own position, the speaker and words it foregrounds (at most two), or the fact its headline adds in its own words. The article's frame is shown next to it.
 - **AC-20.2.** Given that article, when I read the analysis, then "How other outlets see this event" lists the issues on which some outlet takes a position. Each position lists the outlets taking it, linked to their articles; an outlet whose position comes from words it quotes shows the speaker in parentheses; this article's position is tagged *This article*; outlets that report the issue only as fact are listed separately.
 - **AC-20.3.** Given that I open another outlet from the issue view, when its Reader opens, then it shows its own Frame box, its own A–G marks, and the same issues from its side.
-- **AC-20.4.** Given an economy article with reviewed view-card data and an issue table, when the Web Reader opens, then the shared `이 기사의 시각` card takes the article-perspective position, the issue view remains available in its ordinary region, and no separate other-outlets table is shown. Given no view-card data but a reviewed economic lens, the lens remains the fallback at that position.
-- **AC-20.5.** Given an article without a reviewed frame or whose event has no issue table, when the Reader opens, then neither the Frame box nor the issue view is shown.
+- **AC-20.4.** Given an economy article with reviewed view-card data and an issue table, when the Web Reader opens, then the shared `이 기사의 시각` card takes the article-perspective position and no separate other-outlets table is shown. Given no view-card data but a reviewed economic lens, the lens remains the fallback at that position.
+- **AC-20.5.** Given an article without a reviewed frame, when the Reader opens, then no Frame box is shown.
 
 ### FR-21. Enter a comparison from a marked expression (Android)
 
@@ -280,7 +293,7 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 - **AC-21.2.** Given that I deliberately tap a highlighted title or body expression with displayable comparison evidence, when the tap completes, then the comparison detail opens for that exact finding without a second tap. The dock's comparison action opens the same detail for its active finding.
 - **AC-21.3.** Given that a finding has no displayable comparison evidence, when I tap its highlight, then the dock selects or keeps its explanation and the app does not open an empty comparison surface.
 - **AC-21.4.** Given that I close the comparison detail, when I return to the Reader, then the same article position and active dock finding remain available. A later ordinary scroll may select a different finding.
-- **AC-21.5.** Given that MY > 뉴스 설정 > `진동 기능` is on (the default), when a direct finger drag changes the active finding, then the phone gives one short tick, subject to the device haptic setting. Fling inertia, restored or programmatic movement, and marker taps give none. When the switch is off, no tick is given; the setting is kept on the device for guests and signed-in readers.
+- **AC-21.5.** Given that MY > 뉴스 설정 > `하이라이트 진동` is on (the default), when a direct finger drag changes the active finding, then the phone gives one short tick, subject to the device haptic setting. Fling inertia, restored or programmatic movement, and marker taps give none. When the switch is off, no tick is given; the setting is kept on the device for guests and signed-in readers.
 
 ### FR-22. Identify the current outlet inside a Reader perspective card
 
@@ -298,7 +311,7 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 
 **Acceptance criteria.**
 
-- **AC-23.1.** Given an article with a reviewed view card, when the Reader opens, then `이 기사의 시각` shows one sentence on how this article covers the event and three groups of the other outlets: this article's side, neutral or fact reporting, and the other side (for example `기대를 앞세운 기사`, `중립·사실 전달`, `우려를 앞세운 기사`).
+- **AC-23.1.** Given an article with a reviewed view card, when the Reader opens, then `이 기사의 시각` shows one sentence on how this article covers the event and three groups of the other outlets: `이 기사와 같은 쪽`, `중립·사실 전달`, and `이 기사와 다른 쪽`.
 - **AC-23.2.** Given a group, when it renders, then each line gives what those outlets put in front and their publisher logos; a group with no outlet shows `없음`.
 - **AC-23.3.** Given that I select a publisher logo, when the action completes, then that outlet's article opens in the Reader.
 - **AC-23.4.** Given an article that is not visible in the feed or an article without a reviewed view card, when the Reader opens, then that article is not linked from any card and its own Reader shows no card.
@@ -314,6 +327,8 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 - **AC-24.3.** Given `이슈`, when it renders, then it rotates the three topics with the most reactions over the last 24 hours; `속보` shows recent articles whose titles match breaking-news keywords. Selecting a headline opens its article.
 - **AC-24.4.** Given the News tab, when I choose `전체 뉴스`, `정치`, `사회`, or `경제`, then each topic appears once with its photo, headline, and publisher; `언론사` lists publishers and then their articles. Selecting an entry opens that article in the Reader.
 - **AC-24.5.** Given that weather or a market quote cannot be loaded, when Home renders, then the unavailable card or instrument is left out and the rest of Home stays usable.
+- **AC-24.6.** Given the weather card, when I select it, then `날씨 정보` shows the current temperature and condition, `오늘 최고` and `오늘 최저`, the observation time, and the provider and license attribution links.
+- **AC-24.7.** Given that I am on a tab, when I select the same tab again in the bottom navigation, then its list scrolls back to the top. Given a screen with a back arrow, when I swipe in from the screen edge, then the app goes back as the arrow does.
 
 ### FR-25. React to an article
 
@@ -341,10 +356,11 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 
 **Acceptance criteria.**
 
-- **AC-27.1.** Given MY > `구독한 언론사 관리`, when the screen opens, then it shows `전체` and `구독` filters, a sort control (`가나다순` or subscription order), a publisher search field, and a list of publishers with their logos and a `+ 구독` action.
+- **AC-27.1.** Given MY > `구독한 언론사 관리` or Home > `구독 관리`, when `구독 관리` opens, then it shows `전체` and `구독` filters, a sort control (`가나다순` or subscription order), a publisher search field, and a list of publishers with their logos and a `+ 구독` action.
 - **AC-27.2.** Given a search term, when I type it, then the list narrows to matching publishers on the device.
 - **AC-27.3.** Given that I am signed in, when I select `+ 구독` or remove a subscription, then the list and the 구독 view change accordingly; in subscription order, publishers appear in the order I subscribed.
-- **AC-27.4.** Given that I am not signed in, when I open the screen, then it says `로그인하면 구독 설정을 저장할 수 있어요.` and selecting `구독` starts no sign-in action by itself.
+- **AC-27.4.** Given that I am not signed in, when I open the screen, then it says `로그인하면 구독 설정을 저장할 수 있어요.` When I select `+ 구독`, then the app asks me to sign in first (`관심 언론사를 구독할까요?`); if I sign in, that publisher is subscribed, and if I dismiss the request, nothing changes.
+- **AC-27.5.** Given that I am not signed in and have no subscribed publisher, when Home shows `구독한 언론사`, then it shows `로그인하고 구독하기`, which asks me to sign in first; signed in, the same place shows `언론사 선택하기`, which opens `구독 관리`.
 
 ### FR-28. Report a problem from MY
 
@@ -355,6 +371,17 @@ The released user-acceptance cases remain frozen in `specs/testing/acceptance-v1
 - **AC-28.1.** Given MY > `문제 신고`, when I select it, then the mail app opens with the subject `[FrameLESS 문제 신고] <version name> (<version code>)` and a body with three questions and the app version, device model, and Android release and API level.
 - **AC-28.2.** Given the opened mail, when I do not send it, then nothing is sent; no account, article, or usage data is added.
 - **AC-28.3.** Given a phone with no mail app, when I select `문제 신고`, then the report text is copied to the clipboard.
+
+### FR-29. Read the privacy notice and delete my account
+
+**User story.** As a reader who no longer uses FrameLESS, I want to see how my data is handled and delete my account with its records, so that my personal data does not stay in the service.
+
+**Acceptance criteria.**
+
+- **AC-29.1.** Given MY > `계정` > `개인정보 처리 안내` on Android or Web, when it opens, then it shows how account and usage records, service diagnostics, retention and deletion, and inquiries are handled.
+- **AC-29.2.** Given that I am signed in, when I open MY > `로그인 방법` > `회원 탈퇴`, then the screen states that the account and its saved articles, subscriptions, and reactions are deleted and cannot be restored, and deletion is possible only after I check the confirmation box and verify myself with my current password or a linked sign-in method.
+- **AC-29.3.** Given that deletion completes, when the app returns to MY, then I am signed out, my personal records are no longer shown on either client, and public articles stay readable.
+- **AC-29.4.** Given that the account has no usable sign-in method, when I open `회원 탈퇴`, then the screen shows the team contact address instead of a delete action.
 
 # 6. Non-Functional Requirements
 
@@ -375,18 +402,18 @@ The targets below are requirements, not claims that they have all been met. Reco
 | NFR-09 | The production API shall use HTTPS. External news-retrieval and LLM credentials shall not be in the Android or Web client. Saved-article, Following, and publisher-management endpoints shall be accessible only after account authentication; feed, search, article, and analysis reads are public and return no personal state without a session. | Review deployed API URL and Android repository; backend tests of public and authenticated endpoints. |
 | NFR-10 | The MVP shall run on the development Android emulator and the team’s Galaxy S22 test device. | Execute the end-to-end flow on both environments. |
 | NFR-11 | No read request shall start a model call. An article shall stay readable when its analysis is unavailable. | Code review and backend tests of the read endpoints; Reader state tests. |
-| NFR-12 | **100%** of paired-card text shall come from stored current/comparison evidence and stored publisher metadata; the card shall render **0** generated or reconstructed phrase strings. | Unit tests for pairing/trimming and code review of `ExpressionPair.kt`. |
-| NFR-13 | **100%** of paired cards with a missing current or compared phrase shall be withheld; the withheld state shall show **0** substitute phrases or generic reporter-expression labels. | Unit tests with missing-side fixtures and instrumentation visual assertion. |
-| NFR-14 | **100%** of Home/category artwork and paired-card divider motifs shall be excluded from screen-reader semantics; each paired-card side shall expose one coherent semantic unit. | Android instrumentation accessibility-semantics test. |
+| NFR-12 | *Retired in version 0.8. It covered the paired-expression card, retired with FR-13. The text in `다른 보도와 비교` is covered by NFR-22 and NFR-31.* | — |
+| NFR-13 | *Retired in version 0.8, with FR-14.* | — |
+| NFR-14 | **100%** of decorative Home/category artwork shall be excluded from screen-reader semantics; each outlet row in `다른 보도와 비교` shall expose one coherent semantic unit named by its publisher, with its selected state. | Android instrumentation accessibility-semantics test. |
 | NFR-15 | *Retired in version 0.7. It measured the Android reading-guide rail, retired with FR-12.* | — |
-| NFR-16 | For an expression exceeding the card width, its rendered phrase shall use at most **2 visual lines** and its context at most **1 visual line**; neither shall overlap the card border, connector, or article action area. | Instrumentation line-count test and manual 360 dp review. |
+| NFR-16 | *Retired in version 0.8. It measured line limits of the paired-expression card, retired with FR-13.* | — |
 | NFR-17 | Offline on Android, **100%** of displayed Saved rows shall open into the stored article and its analysis; **0** displayed rows shall be summary-only. | UAT-09 and UAT-10; Android repository and instrumentation tests. |
 | NFR-18 | A link-analysis caller that is not a developer account shall be limited to **3** new analyses per client address per day, and all such callers to **30** per day; usage records shall store **0** raw client addresses. | Backend tests of the daily limits and code review of the usage record. |
 | NFR-19 | **0** articles stored by a link analysis shall appear in the feed or feed search. | Backend tests of feed and search after a link import. |
 | NFR-20 | **100%** of economic-lens phrases, Frame box quotes and fact phrases, and issue-view wording shall be words of the stored article they belong to, and every outlet in an issue table shall be an article of the same event; a mismatch shall be rejected at import or left out at read time. | Import validation tests and per-article projection tests. |
 | NFR-21 | *Retired in version 0.7. It measured the removed Android Reader top `비교 포인트` section. See FR-21 for the current direct marker/dock entry behaviour.* | — |
 | NFR-22 | **100%** of displayed per-pair category-and-reason blocks shall come from the selected page's valid stored summary. A blank, malformed, or unsupported summary shall render **0** substitute category or generated reason strings. | Unit tests for summary parsing and Android/Web comparison-detail tests. |
-| NFR-23 | The comparison detail shall expose one selectable page for every eligible distinct publisher returned by the analysis and shall apply **0** client-side three-publisher caps. | API projection tests and Android/Web comparison-detail tests with more than three eligible publishers. |
+| NFR-23 | The comparison detail shall expose one selectable row for every eligible distinct publisher returned by the analysis and shall apply **0** client-side three-publisher caps. | API projection tests and Android/Web comparison-detail tests with more than three eligible publishers. |
 | NFR-24 | Given an economy article with reviewed view-card data, the Reader shall render the shared `이 기사의 시각` presentation and **0** separate below-body other-outlets tables. Given no view-card data and a reviewed economic lens, the lens remains available. | Android/Web Reader tests for view-card and lens fallback states. |
 | NFR-25 | **100%** of nonblank stored publisher names supplied to Reader perspective cards shall render as the current-article line; a blank stored publisher name shall produce **0** placeholder outlet names. | Compose/UI tests for political, society, and economy card variants, including blank-name fixtures. |
 | NFR-26 | Android telemetry shall record **0** account ids, user names, e-mail addresses, search texts, pasted links, article ids, titles, or bodies, and shall set no user id. Crash reports shall carry only the stack trace, device model, app version, and the screen and location keys. Telemetry shall run only in builds configured with the Firebase project file. | Code review of every analytics and crash-reporting call; unit tests of the event parameters. |
@@ -394,6 +421,8 @@ The targets below are requirements, not claims that they have all been met. Reco
 | NFR-28 | A comparison-data repair shall only add data: **0** existing findings or comparisons removed or changed. A new finding shall be added only when a pair-specific A–G explanation already exists and both phrases match the stored article texts exactly; the repair shall make **0** model calls. | Repair tests and a dry-run report before each shared-database write. |
 | NFR-29 | Weather and market cards shall request **0** location permissions and send **0** account data to the upstream providers. A market instrument that fails shall be left out (the endpoint returns an error only when all fail), a closed market shall keep its last quote, and the `실시간 트렌드` list shall be at most **15 minutes** old when shown. | Backend tests of the weather, markets, and trends endpoints; Android permission review. |
 | NFR-30 | **100%** of displayed article images shall be images registered for that article; **0** images shall be generated or taken from another article. A formatting range that does not match the stored text shall fall back to plain text in **100%** of cases without blocking reading. | Import validation tests and Reader formatting tests. |
+| NFR-31 | **100%** of passage text shown for a selected outlet in `다른 보도와 비교` shall be characters of that compared article's stored body or title, and its highlight shall cover exactly the stored expression range; **0** generated or reconstructed phrases shall be shown. | Unit tests of the passage excerpt (`ExpressionPairTest.kt`) and code review of the Web comparison panel. |
+| NFR-32 | Account deletion shall require the confirmation check and a current password or linked sign-in; after deletion, **0** saved articles, subscriptions, reactions, or recent-read records of that account shall remain readable, and public articles and analysis shall remain. | Backend tests of account deletion (`tests/test_account_deletion.py`). |
 
 # 7. User Interface Requirements
 
@@ -419,23 +448,21 @@ The interface uses evidence-oriented language.
 - **Partial result:** the system presents only the verified portion of the available result and makes the limitation visible.
 - **View card (`이 기사의 시각`):** one sentence on how the current article covers its event, and the other outlets grouped as this article's side, neutral or fact reporting, and the other side. The groups describe what each article puts in front, not whether it is right or which political side the outlet belongs to.
 - **Economic lens:** the event and an economy article's view of it in its own words. The label describes the wording (concern, optimism, limited effect, rise, fall, swing, or neutral), not whether the article is right.
-- **Frame box — This article (Web):** what the article puts in front in its headline and lead. It is the outlet's own position only for editorials and the reporter's own evaluation; otherwise it is the speaker and words the article foregrounds, or the fact its headline adds.
-- **Issue view (Web):** the positions taken on each issue of an event and the outlets taking them. A name in parentheses after an outlet is the speaker whose words the outlet quotes, not the outlet's own position.
-- **Reactions:** readers' own responses to an article. They are counts of reader choices, not a rating of the article by FrameLESS.
+- **Frame box — This article (Web):** what the article puts in front in its headline and lead. It is the outlet's own position only for editorials and the reporter's own evaluation; otherwise it is the speaker and words the article foregrounds, or the fact its headline adds.- **Reactions:** readers' own responses to an article. They are counts of reader choices, not a rating of the article by FrameLESS.
 
-## Iteration 5 Android UI update
+## Final Android UI (version 0.8)
 
-Android opens on a Home portal: a search field, `실시간 트렌드` (five topics, expandable), `이슈` and `속보` headlines, the Seoul weather card and a market card, and `주요 뉴스` with photos. The bottom navigation has `홈`, `뉴스`, `저장`, and `MY`. The News tab has `전체 뉴스`, `언론사`, `정치`, `사회`, and `경제`; topic tabs show each topic once as a photo card with its headline and publisher.
+Android opens on a Home portal: a search field, `실시간 트렌드` (five topics, expandable), `이슈` and `속보` headlines, the Seoul weather card (selecting it opens `날씨 정보`) and a market card, `주요 뉴스` with photos, and `구독한 언론사`. The header has no separate MY button. The bottom navigation has `홈`, `뉴스`, `저장`, and `MY`; selecting the current tab again scrolls it to the top, and every screen with a back arrow also goes back with an edge swipe. The News tab has `전체 뉴스`, `언론사`, `정치`, `사회`, and `경제`; topic tabs show each topic once as a photo card with its headline and publisher.
 
-The Reader header has the save action and the `표현 분석` toggle. Below the publisher line, the article title, and `원문 보기`, the Reader shows `이 기사의 시각` when the article has a reviewed view card; economy articles without one show the economic lens. The article body shows its own images, summary lines, captions, and A–G highlights. A fixed analysis dock at the bottom names the active finding's category, its expression, and a short reason, with `다른 보도 N곳 ›` when comparisons exist. Tapping a highlight or the dock opens the comparison sheet directly; the Reader has no `비교 포인트` section above the title. The article ends with the five reactions.
+The Reader header has the save action and the `표현 분석` toggle. Below the publisher line, the article title, and `원 기사 바로가기`, the Reader shows `이 기사의 시각` when the article has a reviewed view card; economy articles without one show the economic lens. The article body shows its own images, summary lines, captions, and A–G highlights. A fixed analysis dock at the bottom names the active finding's category, its expression, and a short reason, with `다른 보도 N곳 ›` when comparisons exist. Tapping a highlight or the dock opens the comparison sheet directly; the Reader has no `비교 포인트` section above the title. The article ends with the five reactions.
 
-The comparison sheet, `같은 내용을 다른 기사에서는`, begins with a glance list of the current article and every eligible compared outlet, each with its phrase and category. Selecting an outlet shows the `표현 비교` card (`현재 기사` and `다른 보도`), the selected pair's category and reason, the compared article's publisher, time, and title, the highlighted passage, a pager, `이 기사 읽기`, and `원문 보기`.
+The comparison sheet, `다른 보도와 비교`, begins with the current article (`<publisher> · 현재 기사`), its expression, and its reason. The other outlets follow, grouped by how their wording presents the same content (`다른 표현`, `비판·우려`, `옹호·기대`, `중립`), each heading with its number of outlets and each row with the publisher logo, name, and expression. Selecting a row expands, in place, its passage with the neighbouring sentences and the expression highlighted, the pair's reason, the article title, and `이 기사 읽기`; a horizontal swipe moves to the next or previous outlet.
 
-MY has sign-in, `구독한 언론사 관리`, `기본 분석 표시`, `진동 기능`, `화면 설정`, `튜토리얼 다시 보기`, and `문제 신고`.
+MY has `계정` (`개인정보 처리 안내`, and `로그인 또는 회원가입` or, signed in, `로그인 방법` with `회원 탈퇴`), `뉴스 설정` (`구독한 언론사 관리`, `기본 분석 표시`, `하이라이트 진동`), and `앱` (`화면 설정`, `튜토리얼 다시 보기`, `문제 신고`), with `로그아웃` when signed in.
 
 ## Web Reader
 
-For an event analysed across about ten outlets, the Web Reader shows a Frame box under the publisher line: the event in one line, what this article puts in front about it, and its frame. Articles with a reviewed view card show `이 기사의 시각` in that place, and economy articles without one show the Economic lens box. The analysis rail keeps the A–G findings and, below them, lists the event's issues: each position with the outlets taking it, the speaker in parentheses for a quoted position, this article's position tagged *This article*, and the outlets reporting the issue only as fact. Every outlet name opens that outlet's article in the same Reader, where the same issues appear from its side.
+For an event analysed across about ten outlets, the Web Reader shows a Frame box under the publisher line: the event in one line, what this article puts in front about it, and its frame. Articles with a reviewed view card show `이 기사의 시각` in that place, and economy articles without one show the Economic lens box. The analysis rail keeps the A–G findings and opens `다른 보도와 비교` for a selected finding. Since version 0.8 the Web follows the Android design: the news feed sits beside a briefing rail, and on phone-width screens the Reader, feed, MY, and Saved use the app's type sizes and spacing. The event issue view below the Reader was removed in version 0.8.
 
 ## Core User Flow
 
@@ -461,42 +488,106 @@ flowchart TD
     K -- "Yes" --> M["A–G highlights and analysis dock"]
     K -- "No" --> X["Article stays readable, with a message"]
     M -- "Tap highlight or dock" --> Q{"Comparison exists?"}
-    Q -- "Yes" --> R["Comparison sheet: glance list, 표현 비교 card, category and reason, passage"]
+    Q -- "Yes" --> R["다른 보도와 비교: current article first, grouped outlets, selected passage with neighbouring sentences"]
     Q -- "No" --> M
     R -- "이 기사 읽기" --> H
     H --> W["Reactions at the end of the article"]
 ```
 
-### Iteration 5 Android reading path
+### Android reading path
 
 ```mermaid
 flowchart TD
     A["Reader opens at the top"] --> B["Dock shows the first finding"]
-    B -->|"scroll"| C["Dock follows the active finding (tick if 진동 기능 is on)"]
-    C -->|"tap highlight or dock with comparisons"| D["Comparison sheet for that finding"]
+    B -->|"scroll"| C["Dock follows the active finding (tick if 하이라이트 진동 is on)"]
+    C -->|"tap highlight or dock with comparisons"| D["다른 보도와 비교 for that finding"]
     C -->|"tap highlight without comparisons"| E["Dock keeps its explanation; no sheet"]
-    D -->|"select an outlet in the glance list"| F["표현 비교 card, category and reason, passage for that outlet"]
-    F -->|"page"| G["Only the compared side changes"]
+    D -->|"select an outlet row"| F["Its passage with neighbouring sentences, reason, and title, in place"]
+    F -->|"swipe sideways"| G["Next or previous outlet expands"]
     D -->|"이 기사 읽기"| H["Compared article in the Reader, passage marked"]
-    D -->|"close or drag down"| C
+    D -->|"close or pull down"| C
 ```
 
 ## Screens and Interactions
 
 | Screen | Main elements and user actions | Resulting transition or error handling |
 | --- | --- | --- |
-| **1. Login and Registration** | Email registration with a one-time verification code, login with an email or username and password, and enabled social sign-in providers. Reached from MY or from a sign-in explanation. | Success returns to the screen the reader came from. Failed credentials, codes, or provider checks show a concise inline message and stay in the flow; too many attempts are refused. |
-| **2. Home (Android)** | Search field, `실시간 트렌드` (expand to see all five), `이슈` and `속보` headlines, weather card, market card, `주요 뉴스` photo cards, bottom navigation. | Selecting a trend, headline, or news card opens its article. A weather card or market instrument that cannot load is left out; the rest of Home stays usable. |
+| **1. Login and Registration** | `Google로 계속하기`, email registration with a one-time verification code, login with an email or username and password, `비밀번호를 잊었나요?`, `회원가입`, and `로그인 없이 둘러보기`. Reached from MY or from a sign-in explanation. | Success returns to the screen the reader came from. Failed credentials, codes, or provider checks show a concise inline message and stay in the flow; too many attempts are refused. |
+| **2. Home (Android)** | Search field, `실시간 트렌드` (expand to see all five), `이슈` and `속보` headlines, weather card, market card, `주요 뉴스` photo cards, `구독한 언론사` with `구독 관리`, bottom navigation. | Selecting a trend, headline, or news card opens its article; selecting the weather card opens `날씨 정보`. Without subscriptions, `로그인하고 구독하기` (signed out) asks for sign-in and `언론사 선택하기` (signed in) opens `구독 관리`. A weather card or market instrument that cannot load is left out; the rest of Home stays usable. |
 | **3. News (Android)** | `전체 뉴스`, `언론사`, `정치`, `사회`, `경제` tabs; topic photo cards with headline and publisher; publisher list then articles under `언론사`; search action. | Selecting a card opens that article. Loading, offline, and empty states show their own message and no invented card. |
 | **4. Search** | Query field, All, Politics, Society, and Economy filters, and article rows. | Clearing or closing search restores the previous screen and tab. No result shows an empty-state message. |
-| **5. Reader** | Save action, `표현 분석` toggle, publisher, time, category, title, `원문 보기`, `이 기사의 시각` or economic lens, article images, summary and caption lines, A–G highlights, fixed analysis dock, reactions. Web has an always-visible analysis rail with the Frame box and issue view. | Tapping a highlight or the dock with comparisons opens the comparison sheet; without comparisons the dock keeps its explanation. A publisher logo in `이 기사의 시각` opens that article. Unavailable analysis leaves the article readable with a message. |
-| **6. Comparison Sheet** | `같은 내용을 다른 기사에서는` header, glance list of the current article and every eligible compared outlet, `표현 비교` card, category and reason for the selected pair, compared article's publisher, time, title, highlighted passage, pager, `이 기사 읽기`, `원문 보기`. | Selecting an outlet or paging changes only the compared side. `이 기사 읽기` opens the compared article in the Reader with the passage marked; Back returns to the source article. A missing phrase removes only the card; a missing category and reason shows none. Closing returns to the same Reader state. |
+| **5. Reader** | Save action, `표현 분석` toggle, publisher, time, category, title, `원 기사 바로가기`, `이 기사의 시각` or economic lens, article images, summary and caption lines, A–G highlights, fixed analysis dock, reactions. Web has an always-visible analysis rail and, for an article with neither card, the Frame box. | Tapping a highlight or the dock with comparisons opens the comparison sheet; without comparisons the dock keeps its explanation. A publisher logo in `이 기사의 시각` opens that article. Unavailable analysis leaves the article readable with a message. |
+| **6. Comparison Sheet** | `다른 보도와 비교` header and close action; the current article (`<publisher> · 현재 기사`) with its expression and reason; the other outlets grouped under `다른 표현`, `비판·우려`, `옹호·기대`, or `중립` with counts, each row with logo, publisher, and expression; for the selected row, its passage with the neighbouring sentences, the pair's reason, the article title, and `이 기사 읽기`. | Selecting a row expands it in place and selecting it again collapses it; a sideways swipe moves to the next or previous outlet. `이 기사 읽기` opens the compared article in the Reader with the passage marked; Back returns to the source article. A row without a stored expression shows the article title; a missing reason shows none. Closing or pulling down returns to the same Reader state. |
 | **7. Reactions** | `이 기사를 어떻게 보셨나요?` with `추천해요`, `좋아요`, `감동이에요`, `화나요`, `슬퍼요` and their counts. | A signed-in reader's choice replaces their previous one, and choosing it again removes it. Without a session no count changes. |
 | **8. Saved** | Saved articles in recent-save order. On Android offline, only locally complete Saved articles, with an offline notice. | Saved state follows the account across clients. Without a session, Saved opens the sign-in explanation. |
-| **9. MY (Android)** | Sign-in entry (`저장·구독 동기화`), `구독한 언론사 관리`, `기본 분석 표시`, `진동 기능`, `화면 설정`, `튜토리얼 다시 보기`, `문제 신고`, and logout when signed in. | `튜토리얼 다시 보기` opens the tutorial. `문제 신고` opens the mail app with the report filled in, or copies it when no mail app exists. Logging out keeps public reading available. |
-| **10. Subscription Management (Android)** | `전체` and `구독` filters, `가나다순` or subscription order, publisher search, publisher list with logos and `+ 구독`. | Signed in, subscribing or removing updates the list and the 구독 view. Without a session, the screen says that sign-in is needed to save subscriptions. |
+| **9. MY (Android)** | `계정`: `개인정보 처리 안내`, and `로그인 또는 회원가입` or, signed in, `로그인 방법` (with `회원 탈퇴`). `뉴스 설정`: `구독한 언론사 관리`, `기본 분석 표시`, `하이라이트 진동`. `앱`: `화면 설정`, `튜토리얼 다시 보기`, `문제 신고`. `로그아웃` when signed in. | `튜토리얼 다시 보기` opens the tutorial. `회원 탈퇴` deletes the account after the confirmation check and a password or linked sign-in. `문제 신고` opens the mail app with the report filled in, or copies it when no mail app exists. Logging out keeps public reading available. |
+| **10. Subscription Management (Android)** | `구독 관리` title, `전체` and `구독` filters, `가나다순` or subscription order, publisher search, publisher list with logos and `+ 구독`. | Signed in, subscribing or removing updates the list and the 구독 view. Without a session, the screen says that sign-in is needed to save subscriptions, and `+ 구독` asks for sign-in first and subscribes after it. |
 
-## Current Iteration 5 Screens
+## Final Screens (version 0.8)
+
+All screenshots were taken on December 12, 2026 on a Galaxy phone running the final build installed from ONE Store (main `ae2f46a`).
+
+<img width="300" alt="Final Home portal" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/01-home.jpg" />
+
+**Figure F.1. Home portal.**  
+Search, `실시간 트렌드`, the Seoul weather card and the KOSPI market card aligned to the page margin, the `이슈` headline, and `주요 뉴스` photo cards. The header has no separate MY button; MY is in the bottom navigation.
+
+<img width="300" alt="Final weather detail" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/02-weather-detail.jpg" />
+
+**Figure F.2. Weather detail.**  
+Tapping the weather card opens `날씨 정보`: the current temperature and condition, `오늘 최고` and `오늘 최저`, the observation time, and the Open-Meteo and CC BY 4.0 attribution links.
+
+<img width="300" alt="Final News topics" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/03-news-topics.jpg" />
+
+**Figure F.3. News — `전체 뉴스`.**  
+Each topic appears once as a photo card with its headline and publisher. `언론사`, `정치`, `사회`, and `경제` are the other tabs.
+
+<img width="300" alt="Final search results" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/04-search.jpg" />
+
+**Figure F.4. Search.**  
+Results for `대법원` under `전체`, with `정치`, `사회`, and `경제` filters. Each row shows the title, publisher, category, and a matching excerpt.
+
+<img width="300" alt="Final Reader with view card" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/05-reader-view-card.jpg" />
+
+**Figure F.5. Reader with `이 기사의 시각`.**  
+The header has the save action and the `표현 분석` toggle. Below the title and `원 기사 바로가기`, the card states what this article puts in front, with the related outlets' logos and `다른 보도 5곳`. The analysis dock at the bottom shows the active expression «12·3 비상계엄 사태», its category `한쪽의 명명이 반영된 표현`, its reason, and `다른 보도 3곳 ›`.
+
+<img width="300" alt="Final view card groups" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/06-view-card-groups.jpg" />
+
+**Figure F.6. `이 기사의 시각` expanded.**  
+The other outlets are grouped as `이 기사와 같은 쪽`, `중립·사실 전달`, and `이 기사와 다른 쪽`, each line with what those outlets put in front and their publisher logos. A logo opens that outlet's article in the Reader.
+
+<img width="300" alt="Final comparison sheet" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/07-comparison-sheet.jpg" />
+
+**Figure F.7. Comparison sheet — `다른 보도와 비교`.**  
+The current article (매일경제 · 현재 기사) and its expression «12·3 비상계엄 사태» come first, with the reason. The other outlets follow, grouped by how their wording presents the same fact: `다른 표현` (세계일보) and `중립` (국민일보, 뉴시스, «내란 사태»).
+
+<img width="300" alt="Final comparison passage" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/08-comparison-passage.jpg" />
+
+**Figure F.8. Selected outlet in the comparison sheet.**  
+Selecting 국민일보 expands its passage with the neighbouring sentences and the compared expression highlighted, the reason, the article's title, and `이 기사 읽기`.
+
+<img width="300" alt="Final reactions" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/09-reactions.jpg" />
+
+**Figure F.9. End of the article and reactions.**  
+`이 기사를 어떻게 보셨나요?` with `추천해요`, `좋아요`, `감동이에요`, `화나요`, and `슬퍼요` and their counts. The analysis dock stays at the bottom.
+
+<img width="300" alt="Final login" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/10-login.jpg" />
+
+**Figure F.10. Login.**  
+`Google로 계속하기`, email or username login, `비밀번호를 잊었나요?`, `회원가입`, and `로그인 없이 둘러보기`.
+
+<img width="300" alt="Final MY" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/11-my.jpg" />
+
+**Figure F.11. MY (signed out).**  
+`계정` (`개인정보 처리 안내`, `로그인 또는 회원가입`), `뉴스 설정` (`구독한 언론사 관리`, the `기본 분석 표시` and `하이라이트 진동` switches), and `앱` (`화면 설정`, `튜토리얼 다시 보기`, `문제 신고`).
+
+<img width="300" alt="Final subscription management" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/final/12-subscription.jpg" />
+
+**Figure F.12. Subscription management (signed out).**  
+`구독 관리` with `전체` and `구독` filters, `가나다순`, publisher search, and the publisher list with `+ 구독`. Signed out, the screen notes that sign-in is needed to save subscriptions.
+
+## Iteration 5 Screens (History)
 
 <img width="300" alt="Iteration 5 Home portal" src="https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/images/iteration-5/01-home-portal.jpg" />
 

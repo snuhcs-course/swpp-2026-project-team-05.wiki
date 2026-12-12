@@ -448,7 +448,8 @@ The interface uses evidence-oriented language.
 - **Partial result:** the system presents only the verified portion of the available result and makes the limitation visible.
 - **View card (`이 기사의 시각`):** one sentence on how the current article covers its event, and the other outlets grouped as this article's side, neutral or fact reporting, and the other side. The groups describe what each article puts in front, not whether it is right or which political side the outlet belongs to.
 - **Economic lens:** the event and an economy article's view of it in its own words. The label describes the wording (concern, optimism, limited effect, rise, fall, swing, or neutral), not whether the article is right.
-- **Frame box — This article (Web):** what the article puts in front in its headline and lead. It is the outlet's own position only for editorials and the reporter's own evaluation; otherwise it is the speaker and words the article foregrounds, or the fact its headline adds.- **Reactions:** readers' own responses to an article. They are counts of reader choices, not a rating of the article by FrameLESS.
+- **Frame box — This article (Web):** what the article puts in front in its headline and lead. It is the outlet's own position only for editorials and the reporter's own evaluation; otherwise it is the speaker and words the article foregrounds, or the fact its headline adds.
+- **Reactions:** readers' own responses to an article. They are counts of reader choices, not a rating of the article by FrameLESS.
 
 ## Final Android UI (version 0.8)
 

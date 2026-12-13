@@ -1,6 +1,6 @@
 # FrameLESS Testing Documentation - Iteration 2 Onwards
 
-**Updated:** 12 December 2026 (KST)
+**Updated:** 13 December 2026 (KST)
 
 ## Final Testing Summary
 
@@ -42,7 +42,7 @@ Coverage measures which production lines the tests ran. Compose views and themes
 | **Heuristic evaluation** · four evaluators applied ten usability heuristics | 40 ratings included 2 minor and 9 cosmetic issue instances. Readers could lose their place when switching analysis off. | The Reader now preserves scroll position when the annotation dock hides. The regression passed on Galaxy S22. [HE findings](#53-heuristic-evaluation) · [Device regression](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/165) |
 | **UAT** · three testers executed scripted steps across five user stories | Cycle 1 accepted **109/128** executed steps. In the revised Cycle 2, **113/113** executed steps were accepted, with one planned step untested. Testers still asked for clearer separation of the current article and other coverage. | The comparison overview now separates the current article and groups other coverage. The cycles used different case mixes. [Cycle 1](#63-uat-cycle-1) · [Cycle 2](#91-uat-cycle-2) · [Comparison change](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/161) |
 | **Alpha** · four participants independently attempted five app scenarios each | **20/20** tasks completed, with a mean **76.3/100 SUS**. The recorded friction included unclear feedback when tapping an expression and missing comparison context. | Added clearer press feedback and restored comparison context. The alpha follow-up recorded **18 device cases passed**. [Alpha record and regressions](#92-in-class-alpha-and-follow-up) |
-| **Beta** · external readers tried the app; three completed the follow-up survey | Mean SUS **77.5/100**, compared with 76.25 in alpha. Readers valued quick cross-outlet comparison; highlight relevance and comparison labels still caused confusion. | Added Back to the tutorial, removed the handle, and gave guests a direct sign-in entry. [Five beta changes and verification scope](#beta-feedback-and-follow-through) |
+| **Beta** · external readers tried the app; three completed the follow-up survey | Mean SUS **77.5/100**, compared with 76.25 in alpha. Readers valued quick cross-outlet comparison; highlight relevance and comparison labels still caused confusion. | Added Back to the tutorial, removed the handle, and gave guests a direct sign-in entry. [Survey results](#beta-follow-up-survey) · [Beta changes](#beta-feedback-and-follow-through) |
 
 #### How the comparison UI changed
 
@@ -261,7 +261,7 @@ Use five source-backed events. For each, preserve the input article, retrieved c
 
 ### 3.2 Results
 
-Not run in Iteration 2. The source-backed human evaluation is planned for Iteration 3; no semantic-accuracy result is claimed here.
+At the Iteration 2 close, this evaluation had not run. The completed Iteration 3 pilot and its revised scope are recorded in [Section 5.2](#52-human-evaluation-of-ai-comparison-results); current-model evaluation is in [Sections 7–8](#7-iteration-5-humanllm-validation--2026-12-04).
 
 ### 3.3 Iteration 3 Scope Record
 
@@ -281,7 +281,7 @@ The six frozen user stories and their concrete acceptance criteria and procedure
 
 ### 4.3 Results
 
-Not run in Iteration 2. Per the course schedule, results for these frozen acceptance stories are due in Iteration 4.
+At the Iteration 2 close, acceptance testing had not run. The subsequent UAT results are recorded in [Cycle 1](#63-uat-cycle-1) and [Cycle 2](#91-uat-cycle-2), with their executed, accepted and untested counts.
 
 
 ## 5. Iteration 3 Results and Evaluation
@@ -654,7 +654,7 @@ No new frozen semantic-accuracy experiment was completed in Iteration 4. The
 release evidence supports schema validity, content-hash freshness, stored-text
 grounding, comparison provenance, and recoverable software behavior. It does not
 claim that every generated editorial label or explanation is correct; the human
-evaluation in Section 5.2 remains the latest semantic-quality evidence.
+evaluation in Section 5.2 was the latest semantic-quality evidence at the Iteration 4 close. Sections 7–8 record the later Iteration 5 evaluation.
 
 ## Iteration 5 overview
 
@@ -886,8 +886,9 @@ fixed events, parameter/privacy rules, targets and deterministic ViewModel tests
 No account details, search text, article IDs or article contents are recorded.
 Home/News/MY still share a legacy route code, and the portal category control
 does not emit `category_select`. The [beta plan](Beta-Testing-Plan#6-telemetry-performance-and-privacy)
-requires receipt checks on the distributed build; beta usage and interview
-results are tracked separately from this December 5 evidence. Android removed the external-original action after this snapshot. [Reader update](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/192)
+requires receipt checks on the distributed build. The completed beta survey is
+reported [separately in Section 10](#beta-follow-up-survey); the December 5
+debug evidence does not establish receipt from the distributed build. Android removed the external-original action after this snapshot. [Reader update](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/192)
 
 ### Follow-up device verification — 2026-12-05
 

@@ -121,7 +121,7 @@ The neutral-wording criterion is not evidenced.
 ### 3.2 Beta-use evidence
 
 - **Positive:** 12/12 users reached the comparison. Three of the four survey respondents named comparison as the most useful feature, specifically seeing other outlets at a glance, the short bottom-bar explanation, and moving directly to another outlet's article. One respondent with no background knowledge of a contested story said comparison helped them follow it and kept them reading longer than usual.
-- **Survey source:** [beta survey responses](https://docs.google.com/spreadsheets/d/1Qv7IFE7ZQUdfWtOcm8H6wWZxYCiQr5Xj95IY7rKm02I/edit) (n = 4). Respondents are referred to here as B1–B4; names are not reported.
+- **Survey source:** beta survey responses (n = 4). Respondents are referred to here as B1–B4; names are not reported.
 - **Main failure mode:** highlights with *little meaningful contrast* (near-synonyms). This matches the weak C2 score and lowers perceived usefulness.
 - **Secondary failure mode:** testers found the same-focus/different-focus grouping unclear when switching articles.
 - **Bias-verdict misreading (O2):** no respondent said that the app declared an article true, false or biased. However, one respondent (B2) said the *number of highlights* helped them judge an outlet's or article's leaning. This is an **unplanned finding**: readers may use highlight density as an implicit bias signal, even though the product makes no such claim. The planned yes/no verdict question and the 1–5 clarity/usefulness ratings were not in the survey, so the O2 criterion is **not formally evaluated**.

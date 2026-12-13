@@ -17,7 +17,7 @@ Testers | 19 new installs (first_open) and 21 total Analytics users; 4 completed
 </body></html># FrameLESS Release Readiness Report
 
 **Team:** Team 5 · **Application:** FrameLESS (Android) · **Report date:** 2026-12-13  
-**Related documents:** [[Beta Testing Plan](https://claude.ai/chat/Beta-Testing-Plan)](Beta-Testing-Plan) · [[Testing Documentation](https://claude.ai/chat/Testing-Documentation)](Testing-Documentation) · [[Iteration 5 AI Quality](https://claude.ai/chat/Iteration-5-AI-Quality)](Iteration-5-AI-Quality)
+**Related documents:** [Beta Testing Plan](https://claude.ai/chat/Beta-Testing-Plan) · [Testing Documentation](https://claude.ai/chat/Testing-Documentation) · [Iteration 5 AI Quality](https://claude.ai/chat/Iteration-5-AI-Quality)
 
 > Conventions: **Planned** = a measure defined in the Beta Testing Plan (2026-11-29). **Unplanned** = a finding or measure that was not in the plan. Every figure links to, or names, its source. Where the plan's small-sample rule applies (fewer than five valid participants for a task), raw counts are reported instead of rates.
 
@@ -27,7 +27,7 @@ Testers | 19 new installs (first_open) and 21 total Analytics users; 4 completed
 
 | Item | Value |
 | --- | --- |
-| Evaluated build | FrameLESS **1.0.0 (versionCode 26)**, signed release built at [`[b9c77c5](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48735772492)`](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48735772492); main CI verified at `ae2f46a` (Dec 11). APK SHA-256 `b1b48e61…5eedbb`. <!-- TODO: confirm the versionCode actually distributed to beta testers via One Store --> |
+| Evaluated build | FrameLESS **1.0.0 (versionCode 26)**, signed release built at [`b9c77c5`](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48735772492); main CI verified at `ae2f46a` (Dec 11). APK SHA-256 `b1b48e61…5eedbb`. <!-- TODO: confirm the versionCode actually distributed to beta testers via One Store --> |
 | Beta period | 2026-12-07 to 2026-12-11 (closed, invitation-based, One Store) |
 | Telemetry window | Firebase Analytics: Dec 7–13; Crashlytics and Performance: "Last 7 days" (Dec 7–13) |
 | Testers | **19** new installs (`first_open`) and **21** total Analytics users; **4** completed the follow-up survey (Dec 10–13). In-class testers: **[TODO]** · external testers: **[TODO]** |
@@ -54,7 +54,7 @@ These conditions follow from the small sample, the build-freeze deviation, and t
 
 ## 2. Quantitative Telemetry Analysis
 
-**Data sources.** Firebase Analytics event export (`Events: Event name`, Dec 7–13, all users); Firebase Crashlytics and Performance Monitoring console views ("Last 7 days", Dec 7–13), captured 2026-12-13. Event definitions follow [`[specs/features/telemetry.md](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/specs/features/telemetry.md)`](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/specs/features/telemetry.md).
+**Data sources.** Firebase Analytics event export (`Events: Event name`, Dec 7–13, all users); Firebase Crashlytics and Performance Monitoring console views ("Last 7 days", Dec 7–13), captured 2026-12-13. Event definitions follow [`specs/features/telemetry.md`](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/specs/features/telemetry.md).
 
 ### 2.1 Usage and task completion (Planned: O1, T1–T5, secondary measures)
 
@@ -97,7 +97,7 @@ App-start latency varies widely by version and day (the daily trend peaks around
 
 ### 2.4 Privacy (Planned: O4)
 
-The Analytics export contains only fixed event names and counts. Firebase receives no account ID, email address, search text, URL, article ID or body, and no user ID is set. The Dec 13 release check confirmed that events arrived in DebugView (7 types, 18 events) ([[evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/summary.json)](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/summary.json)). **O4: met.**
+The Analytics export contains only fixed event names and counts. Firebase receives no account ID, email address, search text, URL, article ID or body, and no user ID is set. The Dec 13 release check confirmed that events arrived in DebugView (7 types, 18 events) ([evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/summary.json)). **O4: met.**
 
 ### 2.5 Limitations
 
@@ -137,7 +137,7 @@ The neutral-wording criterion is not evidenced.
 ### 3.2 Beta-use evidence
 
 - **Positive:** 12/12 users reached the comparison. Three of the four survey respondents named comparison as the most useful feature, specifically seeing other outlets at a glance, the short bottom-bar explanation, and moving directly to another outlet's article. One respondent with no background knowledge of a contested story said comparison helped them follow it and kept them reading longer than usual.
-- **Survey source:** [[beta survey responses](https://docs.google.com/spreadsheets/d/1Qv7IFE7ZQUdfWtOcm8H6wWZxYCiQr5Xj95IY7rKm02I/edit)](https://docs.google.com/spreadsheets/d/1Qv7IFE7ZQUdfWtOcm8H6wWZxYCiQr5Xj95IY7rKm02I/edit) (n = 4). Respondents are referred to here as B1–B4; names are not reported.
+- **Survey source:** [beta survey responses](https://docs.google.com/spreadsheets/d/1Qv7IFE7ZQUdfWtOcm8H6wWZxYCiQr5Xj95IY7rKm02I/edit) (n = 4). Respondents are referred to here as B1–B4; names are not reported.
 - **Main failure mode:** highlights with *little meaningful contrast* (near-synonyms). This matches the weak C2 score and lowers perceived usefulness.
 - **Secondary failure mode:** testers found the same-focus/different-focus grouping unclear when switching articles.
 - **Bias-verdict misreading (O2):** no respondent said that the app declared an article true, false or biased. However, one respondent (B2) said the *number of highlights* helped them judge an outlet's or article's leaning. This is an **unplanned finding**: readers may use highlight density as an implicit bias signal, even though the product makes no such claim. The planned yes/no verdict question and the 1–5 clarity/usefulness ratings were not in the survey, so the O2 criterion is **not formally evaluated**.
@@ -150,19 +150,19 @@ The neutral-wording criterion is not evidenced.
 
 ## 4. Defects, Regression Evidence, and Test Readiness
 
-Severity follows the plan (S1 blocker – S4 minor). Sources: heuristic evaluation (HE), UAT, in-class alpha, beta Slack feedback ([[Dec 9](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796748399471839)](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796748399471839), [[Dec 11](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796974246932479)](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796974246932479)), and the beta survey.
+Severity follows the plan (S1 blocker – S4 minor). Sources: heuristic evaluation (HE), UAT, in-class alpha, beta Slack feedback ([Dec 9](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796748399471839), [Dec 11](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796974246932479)), and the beta survey.
 
 | # | Source | Issue | Sev. | Status | Link / verification |
 | --- | --- | --- | --- | --- | --- |
-| D1 | HE | Reader lost scroll position when analysis was switched off | S3 | Fixed | [[#165](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/165)](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/165); Galaxy S22 regression |
-| D2 | UAT | Current article not distinguished from other coverage | S3 | Fixed | [[#161](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/161)](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/161), [[#164](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/164)](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/164) |
+| D1 | HE | Reader lost scroll position when analysis was switched off | S3 | Fixed | [#165](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/165); Galaxy S22 regression |
+| D2 | UAT | Current article not distinguished from other coverage | S3 | Fixed | [#161](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/161), [#164](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/164) |
 | D3 | Alpha | Unclear tap feedback on an expression; missing comparison context | S3 | Fixed | Alpha follow-up: 18 device cases passed |
-| D4 | Beta | Tutorial controls unclear; no Back | S3 | Fixed | [[#189](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/189)](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/189); tutorial regression test; CI Dec 11 |
-| D5 | Beta | Confusing comparison handle; no scroll cue | S4 | Fixed | [[#189](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/189)](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/189); device rerun **unconfirmed** |
-| D6 | Beta | Guests saw sign-in only after trying to subscribe | S3 | Fixed | [[#191](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191)](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191); physical-device check |
-| D7 | Beta | Long tabs: no quick return to top | S4 | Fixed | [[#191](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191)](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191); device check |
-| D8 | Beta | Weather/market tiles misaligned | S4 | Fixed | [[#191](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191)](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191); device check |
-| D9 | Release | Signed build failed in the Gradle signing guard | S2 | Fixed | [[#192](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/192)](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/192); [[passing retry](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48728218514)](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48728218514) |
+| D4 | Beta | Tutorial controls unclear; no Back | S3 | Fixed | [#189](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/189); tutorial regression test; CI Dec 11 |
+| D5 | Beta | Confusing comparison handle; no scroll cue | S4 | Fixed | [#189](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/189); device rerun **unconfirmed** |
+| D6 | Beta | Guests saw sign-in only after trying to subscribe | S3 | Fixed | [#191](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191); physical-device check |
+| D7 | Beta | Long tabs: no quick return to top | S4 | Fixed | [#191](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191); device check |
+| D8 | Beta | Weather/market tiles misaligned | S4 | Fixed | [#191](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191); device check |
+| D9 | Release | Signed build failed in the Gradle signing guard | S2 | Fixed | [#192](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/192); [passing retry](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48728218514) |
 | D10 | Beta survey / AI eval | Highlights with little meaningful contrast | S3 | **Deferred** | C2 = 47.9%; see §5 P1 |
 | D11 | Beta survey | Same/different-focus grouping unclear: a fact-focused article still showed same/different-focus peers, and switching articles reclassified an outlet (B2) | S3 | **Unresolved** | — |
 | D12 | Beta survey | Publisher logos in "이 기사의 시각" hard to match to the current article and to other outlets (B3; tester suggested showing the logo in the header) | S3 | **Unresolved** | — |
@@ -172,15 +172,15 @@ Severity follows the plan (S1 blocker – S4 minor). Sources: heuristic evaluati
 
 **Release blockers:** none open (no S1; the one S2, D9, is fixed).
 
-**Regression evidence.** On Dec 13, the installed APK was pulled from a Galaxy S22 and matched the signed v26 distributable by SHA-256. A smoke test then passed covering Home/feed, Reader and analysis, comparison, related-article return, and search, with no crash or ANR ([[evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/summary.json)](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/summary.json)).
+**Regression evidence.** On Dec 13, the installed APK was pulled from a Galaxy S22 and matched the signed v26 distributable by SHA-256. A smoke test then passed covering Home/feed, Reader and analysis, comparison, related-article return, and search, with no crash or ANR ([evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/summary.json)).
 
-**Automated tests (Dec 11, `ae2f46a`, [[CI run](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48755638114)](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48755638114)):**
+**Automated tests (Dec 11, `ae2f46a`, [CI run](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48755638114)):**
 - Django: 570 passed, 15 skipped.
 - PostgreSQL: 79 passed.
 - Web: 51 passed.
 - Android JVM: 304 passed.
 - All six coverage gates passed. Line coverage ranged from 81.1% to 97.0%. Compose UI coverage is 37.4% and has no gate.
-- Details: [[Testing Documentation](https://claude.ai/chat/Testing-Documentation#automated-verification)](Testing-Documentation#automated-verification). AI module evaluation: [[Iteration 5 AI Quality](https://claude.ai/chat/Iteration-5-AI-Quality)](Iteration-5-AI-Quality).
+- Details: [Testing Documentation](https://claude.ai/chat/Testing-Documentation#automated-verification). AI module evaluation: [Iteration 5 AI Quality](https://claude.ai/chat/Iteration-5-AI-Quality).
 
 **Open verification gaps:**
 - One Store package identity is not verified.

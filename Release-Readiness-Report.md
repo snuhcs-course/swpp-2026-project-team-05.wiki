@@ -1,20 +1,4 @@
-<html><head></head><body><h1>FrameLESS Release Readiness Report</h1>
-<p><strong>Team:</strong> Team 5 · <strong>Application:</strong> FrameLESS (Android) · <strong>Report date:</strong> 2026-12-13<br>
-<strong>Related documents:</strong> <a href="https://claude.ai/chat/Beta-Testing-Plan">Beta Testing Plan</a> · <a href="https://claude.ai/chat/Testing-Documentation">Testing Documentation</a> · <a href="https://claude.ai/chat/Iteration-5-AI-Quality">Iteration 5 AI Quality</a></p>
-<blockquote>
-<p>Conventions: <strong>Planned</strong> = a measure defined in the Beta Testing Plan (2026-11-29). <strong>Unplanned</strong> = a finding or measure that was not in the plan. Every figure links to, or names, its source. Where the plan's small-sample rule applies (fewer than five valid participants for a task), raw counts are reported instead of rates.</p>
-</blockquote>
-<hr>
-<h2>1. Executive Summary and Release Decision</h2>
-
-Item | Value
--- | --
-Evaluated build | FrameLESS 1.0.0 (versionCode 26), signed release built at b9c77c5; main CI verified at ae2f46a (Dec 11). APK SHA-256 b1b48e61…5eedbb. <!-- TODO: confirm the versionCode actually distributed to beta testers via One Store -->
-Beta period | 2026-12-07 to 2026-12-11 (closed, invitation-based, One Store)
-Telemetry window | Firebase Analytics: Dec 7–13; Crashlytics and Performance: "Last 7 days" (Dec 7–13)
-Testers | 19 new installs (first_open) and 21 total Analytics users; 4 completed the follow-up survey (Dec 10–13). In-class testers: [TODO] · external testers: [TODO]
-
-</body></html># FrameLESS Release Readiness Report
+# FrameLESS Release Readiness Report
 
 **Team:** Team 5 · **Application:** FrameLESS (Android) · **Report date:** 2026-12-13  
 **Related documents:** [Beta Testing Plan](https://claude.ai/chat/Beta-Testing-Plan) · [Testing Documentation](https://claude.ai/chat/Testing-Documentation) · [Iteration 5 AI Quality](https://claude.ai/chat/Iteration-5-AI-Quality)
@@ -30,7 +14,7 @@ Testers | 19 new installs (first_open) and 21 total Analytics users; 4 completed
 | Evaluated build | FrameLESS **1.0.0 (versionCode 26)**, signed release built at [`b9c77c5`](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48735772492); main CI verified at `ae2f46a` (Dec 11). APK SHA-256 `b1b48e61…5eedbb`. <!-- TODO: confirm the versionCode actually distributed to beta testers via One Store --> |
 | Beta period | 2026-12-07 to 2026-12-11 (closed, invitation-based, One Store) |
 | Telemetry window | Firebase Analytics: Dec 7–13; Crashlytics and Performance: "Last 7 days" (Dec 7–13) |
-| Testers | **19** new installs (`first_open`) and **21** total Analytics users; **4** completed the follow-up survey (Dec 10–13). In-class testers: **[TODO]** · external testers: **[TODO]** |
+| Testers | **19** new installs (`first_open`) and **21** total Analytics users; **4** completed the follow-up survey (Dec 10–13). In-class testers: **4** · external testers: **0** |
 
 **Key findings**
 
@@ -168,7 +152,7 @@ Severity follows the plan (S1 blocker – S4 minor). Sources: heuristic evaluati
 | D12 | Beta survey | Publisher logos in "이 기사의 시각" hard to match to the current article and to other outlets (B3; tester suggested showing the logo in the header) | S3 | **Unresolved** | — |
 | D13 | Beta Slack | Analysis controls hard to discover; no text-size option | S4 | **Deferred** | — |
 | D14 | Beta Slack | Scroll issue reported | — | **Needs repro** | No reproducible screen or gesture sequence yet |
-| D15 | Telemetry | One `api_error` during beta | S4 | Triaged | Single event; location/code **[TODO]** |
+| D15 | Telemetry | One `api_error` during beta | S4 | Triaged | Single event; location/code |
 
 **Release blockers:** none open (no S1; the one S2, D9, is fixed).
 

@@ -134,7 +134,7 @@ The neutral-wording criterion is not evidenced.
 
 ## 4. Defects, Regression Evidence, and Test Readiness
 
-Severity follows the plan (S1 blocker – S4 minor). Sources: heuristic evaluation (HE), UAT, in-class alpha, beta Slack feedback ([Dec 9](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796748399471839), [Dec 11](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796974246932479)), and the beta survey.
+Severity follows the plan (S1 blocker – S4 minor). Sources: heuristic evaluation (HE), UAT, in-class alpha, beta Slack feedback (Dec 9, Dec 11), and the beta survey.
 
 | # | Source | Issue | Sev. | Status | Link / verification |
 | --- | --- | --- | --- | --- | --- |

@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Seoul",
+  "verification_window_kst": "19:12–19:17",
+  "apk": {
+    "package": "com.swpp.team5.frameless",
+    "version_code": 26,
+    "version_name": "1.0.0",
+    "debuggable": false,
+    "sha256": "b1b48e61b2efc8a1b48f70f56e472011da6894b5a6d142adb24f41b9335eedbb",
+    "installed_apk_matches_local_distributable": true,
+    "signature_verification": "apksigner verify: APK Signature Scheme v2 passed",
+    "certificate_sha256": "6535e5f394d2263412ed8ac27a9fb82f1c87ac24af8833363d9c4ee221c25c1e",
+    "firebase_project": "frameless-261e1",
+    "one_store_submission_hash_verified": false
+  },
+  "device": {
+    "model": "Samsung SM-S901N (Galaxy S22)",
+    "data_cleared": false,
+    "reinstalled": false
+  },
+  "smoke": {
+    "cold_activity_start": "pass; adb am start TotalTime 755 ms (not end-to-end render time)",
+    "home_and_feed": "pass",
+    "article_body_and_analysis": "pass",
+    "comparison_sheet_and_peer_evidence": "pass",
+    "open_related_article_and_back": "pass",
+    "search_and_open_result": "pass",
+    "crash_or_anr_observed_during_smoke": false
+  },
+  "firebase_console": {
+    "observation": "Manual read of authenticated Firebase Console through in-app browser; not an API export",
+    "debugview": {
+      "project": "frameless-261e1",
+      "observed_total": 18,
+      "events": {
+        "screen_view": 7,
+        "analysis_view": 4,
+        "article_open": 3,
+        "comparison_open": 1,
+        "search_result": 1,
+        "search_submit": 1,
+        "session_start": 1
+      },
+      "correlation": "Timeline matched device actions: article_open 19:12:59; comparison_open 19:13:08; search_submit 19:15:18; search_result 19:15:19"
+    },
+    "performance": {
+      "period": "2026-12-07–2026-12-13",
+      "percentile": 90,
+      "observed_rows": {
+        "analysis_display": {
+          "samples": 143,
+          "duration_seconds": 2.72
+        },
+        "_app_start": {
+          "samples": 36,
+          "duration_seconds": 2.75
+        }
+      },
+      "scope": "Existing project dashboard data, not attributed to this v26 smoke or to a controlled timing experiment; chart comparison auto-selected v27."
+    },
+    "crashlytics": {
+      "period": "2026-12-07–2026-12-13",
+      "filters": "open issues; crash events",
+      "observed": "No matching issues",
+      "forced_debug_crash_received": false,
+      "anr_delivery_verified": false
+    }
+  },
+  "cleanup": {
+    "analytics_debug_property": ".none.",
+    "verbose_log_properties_restored": true,
+    "app_restarted": true
+  },
+  "limitations": [
+    "One Store submitted APK identity not independently verified.",
+    "Separate debug-only forced-crash delivery test not run; no crash was deliberately induced in the release app.",
+    "Performance dashboard receipt is confirmed but current v26 trace attribution and formal latency targets are not established.",
+    "No account mutation, save-state mutation, network fault injection or complete-device regression matrix performed."
+  ]
+}

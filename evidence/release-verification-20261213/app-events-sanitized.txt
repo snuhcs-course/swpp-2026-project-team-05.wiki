@@ -1,0 +1,11 @@
+Application custom-event lines only; automatic GA identifiers removed. Times: KST, 2026-12-13.
+12-13 19:12:59.333 19386 27993 V FA-SVC  : Logging event: origin=app,name=article_open,params=Bundle[{source=feed}]
+12-13 19:12:59.869 19386 27993 V FA-SVC  : Logging event: origin=app,name=analysis_view,params=Bundle[{with_comparison=1, findings=1, ms=544, economic=true, publisher=outlet-a14c8fc59a}]
+12-13 19:13:08.935 19386 27993 V FA-SVC  : Logging event: origin=app,name=comparison_open,params=Bundle[{, pages=1}]
+12-13 19:14:36.078 19386 28594 V FA-SVC  : Logging event: origin=app,name=article_open,params=Bundle[{source=comparison}]
+12-13 19:14:36.439 19386 28594 V FA-SVC  : Logging event: origin=app,name=analysis_view,params=Bundle[{with_comparison=3, findings=3, ms=383, economic=true, publisher=outlet-117f5fa428}]
+12-13 19:14:45.217 19386 28594 V FA-SVC  : Logging event: origin=app,name=analysis_view,params=Bundle[{with_comparison=1, findings=1, economic=true, publisher=outlet-a14c8fc59a}]
+12-13 19:15:18.827 19386 28594 V FA-SVC  : Logging event: origin=app,name=search_submit,params=Bundle[{}]
+12-13 19:15:19.028 19386 28594 V FA-SVC  : Logging event: origin=app,name=search_result,params=Bundle[{, results=1-5}]
+12-13 19:15:36.623 19386 28594 V FA-SVC  : Logging event: origin=app,name=article_open,params=Bundle[{source=search}]
+12-13 19:15:36.635 19386 28594 V FA-SVC  : Logging event: origin=app,name=analysis_view,params=Bundle[{with_comparison=1, findings=1, economic=true, publisher=outlet-a14c8fc59a}]

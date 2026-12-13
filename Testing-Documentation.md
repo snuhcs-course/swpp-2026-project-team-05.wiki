@@ -61,7 +61,7 @@ UAT feedback highlighted the need to distinguish the current article from other 
 | --- | --- |
 | **Main CI** | December 11 Verify passed at `ae2f46a`. [Automated results](#automated-verification) |
 | **Signed APK build** | December 11 signed-release run passed at `b9c77c5` and produced `app-release.apk`. [Signed build and artifact](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/48735772492) |
-| **Submitted APK on device** | Install, core-flow smoke and production telemetry receipt await evidence tied to the exact submitted APK. The December 5 Galaxy S22 debug run observed seven event types and five accepted uploads. [Device evidence](#follow-up-device-verification--2026-12-05) |
+| **Signed APK on device and Firebase receipt** | December 13: the installed v26 APK matched the signed distributable by SHA-256; Reader, comparison, related-article return and search smoke passed. DebugView received 7 event types / 18 events. Exact One Store submission identity and a separate debug-crash delivery test remain unverified. [Release-device evidence](#signed-apk-and-console-follow-up--2026-12-13) |
 
 **Iteration 4 release baseline (CI and UAT cycle 1):** [ffc093c](https://github.com/snuhcs-course/swpp-2026-project-team-05/commit/ffc093c1301bf1ac3070e5925e74d8852fcdef9b) ([Verify run 44697780855](https://github.com/snuhcs-course/swpp-2026-project-team-05/actions/runs/44697780855))
 
@@ -81,6 +81,7 @@ UAT feedback highlighted the need to distinguish the current article from other 
 | 1.9 | 2026-12-12 | Added the final testing summary, December 11 CI and signed-build evidence, and beta feedback traced to merged changes. |
 | 2.0 | 2026-12-12 | Verified December 11 CI counts and coverage, added real AI evaluation cases and traced usability findings to comparison changes. |
 | 2.1 | 2026-12-13 | Added the completed beta follow-up survey, raw-response SUS calculation and a brief alpha comparison. |
+| 2.2 | 2026-12-13 | Verified signed-v26 device smoke and Firebase Console receipt; linked sanitized evidence and retained store-identity/crash-test limits. |
 
 FrameLESS helps readers compare how articles about the same event are expressed. This document records cumulative testing evidence from Iteration 2 onward.
 
@@ -907,8 +908,8 @@ the debug APK was installed on a physical Galaxy S22 without clearing app data.
 The [sanitized log](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.txt) and [build/test evidence](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/docs/evidence/iteration-5-telemetry-live-20261205.json) retain
 timestamps, APK hash and scope. The figure summarizes actual Android/GmsCore
 logs, not a Console screenshot. It establishes debug Analytics upload acceptance;
-Console DebugView, other event types, crash/ANR reports, Performance traces and
-the signed store build remain separate checks. These are manual test events;
+At that date, Console DebugView, other event types, crash/ANR reports, Performance traces and
+the signed store build remained separate checks. The [December 13 follow-up](#signed-apk-and-console-follow-up--2026-12-13) verifies signed-v26 smoke and Console receipt. These are manual test events;
 debug logging was turned off afterward. This December 5 follow-up is separate
 from the December 4 submission snapshot.
 
@@ -940,6 +941,21 @@ For the December 7–11 beta window, this review covers feedback posted in the t
 | The weather and market tiles were misaligned with the rest of Home. | The tiles now align with the page margins and snap to position. | [#191](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/191) records a device check for both alignment and snapping. |
 
 The December 11 feedback also raised discoverability of analysis controls and text-size flexibility. The reported scroll issue needs a reproducible screen or article and gesture sequence. [Tester report](https://swpp2026fall.slack.com/archives/C0CLYK4CLAK/p1796974246932479)
+
+### Signed APK and Console follow-up — 2026-12-13
+
+The installed Galaxy S22 APK was pulled back and matched byte-for-byte to the signed v26 distributable (version 1.0.0, SHA-256 `b1b48e61b2efc8a1b48f70f56e472011da6894b5a6d142adb24f41b9335eedbb`). APK v2 signature verification passed and the package was not debuggable. No reinstall or app-data reset was needed.
+
+| Check | Observed result |
+| --- | --- |
+| Signed APK smoke | Home/feed, article body and analysis, comparison evidence, related-article opening and Back, and search-result opening passed. No crash or ANR was observed during these checks. |
+| Analytics Console receipt | DebugView showed **18 events across 7 types**, including `article_open`, `analysis_view`, `comparison_open`, `search_submit` and `search_result`; event timestamps matched the device actions. |
+| Performance Console | The December 7–13 dashboard contained `analysis_display` (143 samples) and `_app_start` (36 samples). These existing project records are not attributed to this v26 run or treated as a controlled latency result. |
+| Cleanup | Restored verbose-log properties, disabled Analytics debug mode and restarted the app. |
+
+[Build/device and Console record](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/summary.json) · [Sanitized app-event log](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/app-events-sanitized.txt) · [Console observations and scope](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/console-observations.md) · [Reader](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/03-reader.png) · [Comparison](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/04-comparison.png) · [Search](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/release-verification-20261213/09-search.png)
+
+The exact One Store submission hash was unavailable, so this verifies the signed distributable, not store-package identity. Crashlytics showed no matching open crash issues for December 7–13; the separate debug-only forced-crash receipt and ANR delivery remain unverified. No deliberate crash was triggered in the release app. This targeted smoke does not replace the wider UAT or failure-state matrix.
 
 ### Release verification and open checks
 

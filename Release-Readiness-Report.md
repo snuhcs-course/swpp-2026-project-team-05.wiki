@@ -1,7 +1,7 @@
 # FrameLESS Release Readiness Report
 
 **Team:** Team 5 · **Application:** FrameLESS (Android) · **Report date:** 2026-12-13  
-**Related documents:** [Beta Testing Plan](https://claude.ai/chat/Beta-Testing-Plan) · [Testing Documentation](https://claude.ai/chat/Testing-Documentation) · [Iteration 5 AI Quality](https://claude.ai/chat/Iteration-5-AI-Quality)
+**Related documents:** [Beta Testing Plan](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Beta-Testing-Plan) · [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Testing-Documentation) · [Iteration 5 AI Quality](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Iteration-5-AI-Quality)
 
 > Conventions: **Planned** = a measure defined in the Beta Testing Plan (2026-11-29). **Unplanned** = a finding or measure that was not in the plan. Every figure links to, or names, its source. Where the plan's small-sample rule applies (fewer than five valid participants for a task), raw counts are reported instead of rates.
 
@@ -98,7 +98,7 @@ The evaluated AI feature is the stored **Expression Analysis** and its cross-out
 
 ### 3.1 Controlled evaluation (pre-beta, Dec 4)
 
-LLM-judged evaluation of **18 unseen events** (523 judgments), using a rubric validated against human raters on 12 events. [[Full results](https://claude.ai/chat/Iteration-5-AI-Quality)](Iteration-5-AI-Quality)
+LLM-judged evaluation of **18 unseen events** (523 judgments), using a rubric validated against human raters on 12 events. [[Full results](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Iteration-5-AI-Quality)](Iteration-5-AI-Quality)
 
 | Criterion | Yes / 4–5 rate | Human–LLM agreement | Status |
 | --- | ---: | ---: | --- |
@@ -164,7 +164,7 @@ Severity follows the plan (S1 blocker – S4 minor). Sources: heuristic evaluati
 - Web: 51 passed.
 - Android JVM: 304 passed.
 - All six coverage gates passed. Line coverage ranged from 81.1% to 97.0%. Compose UI coverage is 37.4% and has no gate.
-- Details: [Testing Documentation](https://claude.ai/chat/Testing-Documentation#automated-verification). AI module evaluation: [Iteration 5 AI Quality](https://claude.ai/chat/Iteration-5-AI-Quality).
+- Details: [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Testing-Documentation). AI module evaluation: [Iteration 5 AI Quality](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Iteration-5-AI-Quality).
 
 **Open verification gaps:**
 - One Store package identity is not verified.

@@ -98,7 +98,7 @@ The evaluated AI feature is the stored **Expression Analysis** and its cross-out
 
 ### 3.1 Controlled evaluation (pre-beta, Dec 4)
 
-LLM-judged evaluation of **18 unseen events** (523 judgments), using a rubric validated against human raters on 12 events. [Full results](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Iteration-5-AI-Quality)
+LLM-judged evaluation of **18 unseen events** (523 judgments), using a rubric validated against human raters on 12 events. [Full results](https://github.com/snuhcs-course/swpp-2026-project-team-05/wiki/Iteration-5-AI-Quality)(Iter 5 AI Quality).
 
 | Criterion | Yes / 4–5 rate | Human–LLM agreement | Status |
 | --- | ---: | ---: | --- |

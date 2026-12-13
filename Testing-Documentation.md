@@ -42,7 +42,7 @@ Coverage measures which production lines the tests ran. Compose views and themes
 | **Heuristic evaluation** · four evaluators applied ten usability heuristics | 40 ratings included 2 minor and 9 cosmetic issue instances. Readers could lose their place when switching analysis off. | The Reader now preserves scroll position when the annotation dock hides. The regression passed on Galaxy S22. [HE findings](#53-heuristic-evaluation) · [Device regression](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/165) |
 | **UAT** · three testers executed scripted steps across five user stories | Cycle 1 accepted **109/128** executed steps. In the revised Cycle 2, **113/113** executed steps were accepted, with one planned step untested. Testers still asked for clearer separation of the current article and other coverage. | The comparison overview now separates the current article and groups other coverage. The cycles used different case mixes. [Cycle 1](#63-uat-cycle-1) · [Cycle 2](#91-uat-cycle-2) · [Comparison change](https://github.com/snuhcs-course/swpp-2026-project-team-05/pull/161) |
 | **Alpha** · four participants independently attempted five app scenarios each | **20/20** tasks completed, with a mean **76.3/100 SUS**. The recorded friction included unclear feedback when tapping an expression and missing comparison context. | Added clearer press feedback and restored comparison context. The alpha follow-up recorded **18 device cases passed**. [Alpha record and regressions](#92-in-class-alpha-and-follow-up) |
-| **Beta** · external readers tried the app and reported usability issues | Testers flagged tutorial navigation, the comparison sheet handle, and sign-in friction while subscribing. | Added Back to the tutorial, removed the handle, and gave guests a direct sign-in entry. [Five beta changes and verification scope](#beta-feedback-and-follow-through) |
+| **Beta** · external readers tried the app; three completed the follow-up survey | Mean SUS **77.5/100**, compared with 76.25 in alpha. Readers valued quick cross-outlet comparison; highlight relevance and comparison labels still caused confusion. | Added Back to the tutorial, removed the handle, and gave guests a direct sign-in entry. [Five beta changes and verification scope](#beta-feedback-and-follow-through) |
 
 #### How the comparison UI changed
 
@@ -80,6 +80,7 @@ UAT feedback highlighted the need to distinguish the current article from other 
 | 1.8 | 2026-12-05 | Rechecked source figures; corrected the HE evaluator and severity counts, linked the original alpha sheet, and aligned its SUS results ([source audit](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-05/evidence/iteration-5/numeric-source-audit-20261205.json)). |
 | 1.9 | 2026-12-12 | Added the final testing summary, December 11 CI and signed-build evidence, and beta feedback traced to merged changes. |
 | 2.0 | 2026-12-12 | Verified December 11 CI counts and coverage, added real AI evaluation cases and traced usability findings to comparison changes. |
+| 2.1 | 2026-12-13 | Added the completed beta follow-up survey, raw-response SUS calculation and a brief alpha comparison. |
 
 FrameLESS helps readers compare how articles about the same event are expressed. This document records cumulative testing evidence from Iteration 2 onward.
 
@@ -911,6 +912,19 @@ debug logging was turned off afterward. This December 5 follow-up is separate
 from the December 4 submission snapshot.
 
 ## 10. Post-iteration beta feedback and release verification
+
+### Beta follow-up survey
+
+The December 7–11 beta concluded with three survey responses, submitted on December 10–11. The survey reused the ten SUS statements in the same order and with the same five-point scale as alpha, translated into Korean, and added usage frequency and two open-ended questions. [Beta responses](https://docs.google.com/spreadsheets/d/1Qv7IFE7ZQUdfWtOcm8H6wWZxYCiQr5Xj95IY7rKm02I/edit?gid=1479161725) · [Alpha responses](https://docs.google.com/spreadsheets/d/1plC3651gxnpU3YBc_uMQ7_2s5A5JSP1W2W0dU7i33dU/edit)
+
+| Survey | Responses | Mean SUS / 100 |
+| --- | ---: | ---: |
+| Alpha · November 30 | 4 | 76.25 |
+| Beta · December 10–11 | 3 | 77.50 |
+
+Beta scores were 57.5, 82.5 and 92.5. These were recalculated from the ten raw answers: sum `(rating − 1)` for odd-numbered items and `(5 − rating)` for even-numbered items, then multiply by 2.5. The small, partly overlapping samples and different usage settings support a descriptive comparison only; the 1.25-point increase does not establish a usability improvement. Two respondents reported 2–3 uses that week and one reported one use or fewer.
+
+Respondents valued seeing other outlets at a glance, short explanations in the bottom bar, and direct navigation to related reports. Remaining feedback concerned highlights with little meaningful contrast, unclear same/different-focus grouping when switching articles, identifying the current publisher among logos, and first-time guidance. These remain follow-up findings unless separately verified as resolved; the merged beta changes below record their own scope.
 
 ### Beta feedback and follow-through
 
